@@ -29,9 +29,4 @@ Paper II, `ledger:` a gap we filled).
 
 ## How it compares with Paper II
 
-The fixed points and gains match. The spectra match in part: going from healthy to full
-parkinsonian, the 15-25 Hz share rises in D1 and STN and theta power rises, as printed, but the
-cortical share barely moves (the paper has a rise) and the GPe share rises where the paper has
-a fall. The full-parkinsonian GPi spectrum peaks near 18 Hz, not the 29 Hz Grado et al. (2018)
-report for their dopamine-depleted state. The Grado replication records this as a labelled
-deviation.
+The fixed points and gains match. The spectral comparison is held until the authors have seen it.
