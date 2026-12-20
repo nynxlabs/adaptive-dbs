@@ -257,7 +257,7 @@ def ip_pi(config: dict, seed: int) -> dict:
             out[k] = out[k - 1] + kp_ * (e3[k] - e3[k - 1]) + h * ki_ * e3[k]
         return out
 
-    # Eq. 3 with the difference estimator gives kp and ki the same sign (ledger gap.eq7_sign):
+    # the two sign readings of Eq. 7 (ledger gap.eq7_sign):
     u_pi_same = sampled_pi(kp, -ki)
     u_pi_printed = sampled_pi(kp, ki)
     feats = {

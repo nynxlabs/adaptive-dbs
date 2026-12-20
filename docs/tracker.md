@@ -17,7 +17,7 @@ paper's pawtrace spec (`.pawtrace/papers/<paper>/spec.yaml`, private), never her
 | Fleming 2020 circuit as a closed-loop `Plant` (`extras/fleming2020/plant.py`, patch 0003) | done: amplitude control every 20 ms over a pipe to the authors' script, bounded memory (~1.1 GB at 130 s), cortical drive high/low; smoke on the real model passed (seed 0) |
 | Fleming, Orłowski, Lowery & Chaillet 2020 self-tuning controller (Table 2) | spec, ledger and audit done (clean room, 69 items, 8 questions for the maintainers); controller `controllers/parkinsons/baselines/self_tuning.py` and scenario runner `adapters/scenarios/fleming2020_selftuning.py` done with mock-plant tests; closed-loop plant `extras/fleming2020/plant.py` done; Table 2 runs (12 x 130 s, seed 0) running, results in a follow-up |
 | Biswas & An 2024 neuromorphic LIF controllers (arXiv 2407.17756) | spec, ledger and audit done (42 items, 9 questions: 7 for the authors, 2 for the maintainers); on-off and dual LIF controllers `controllers/parkinsons/neuromorphic/lif.py`, comparison runner `adapters/scenarios/biswas2024.py`, beta ARV readout `adapters/beta_arv.py` (reproduces the PESD dataset's ARV to about 1e-4), PESD loader `adapters/datasets/pesd.py`; panels `onoff-lif`, `dual-lif` (30 s runs, seed 0: on-off 7/8 and dual 6/7 required gates; both misses are one fact, on-off isn't more efficient than open loop, because it ramps to 2.56 mA and holds there, 94% of open-loop power against the printed 81%) and `pesd-beta-arv` (passes) |
-| Join, Orłowski, Chaillet, Lowery, Mounier & Fliess 2026 model-free iP controller on the Holgado STN-GPe rate model (HAL hal-05551494, CC BY) | paper-only stage frozen (tag `join2026-paper-only-first-pass`): plant `plants/parkinsons/holgado2010/`, controller `controllers/parkinsons/baselines/model_free_ip.py`, readout `adapters/beta_p2p.py`, panels `adapters/join2026_panels.py`; 24 of 29 text gates (seed 0; Scenario 3, the only noisy one, also on seed 1; the paper prints no result numbers). Beta suppressed and the 50 Hz gamma kept in all three scenarios; our closed loop doesn't reach the setpoint within 5 s (the F-estimator's form isn't printed: reading Eq. 2 as an 800 ms window instead gives 28/29). Figure comparisons wait for a maintainer review; questions wait for the authors |
+| Join, Orłowski, Chaillet, Lowery, Mounier & Fliess 2026 model-free iP controller on the Holgado STN-GPe rate model (HAL hal-05551494, CC BY) | paper-only stage frozen (tag `join2026-paper-only-first-pass`): plant `plants/parkinsons/holgado2010/`, controller `controllers/parkinsons/baselines/model_free_ip.py`, readout `adapters/beta_p2p.py`, panels `adapters/join2026_panels.py`. Results are held until the authors have seen them. Figure comparisons wait for a maintainer review |
 | Other controllers on the Fleming circuit | not started: baselines and SEA-DBS can now pair with `FlemingPlant` |
 | Adapter interfaces, mock plant (a test double), baselines, SEA-DBS skeleton | done: `adapters/`, `plants/mock/`, `controllers/parkinsons/baselines/`, `controllers/parkinsons/rl/sea_dbs/` (skeleton, no training) |
 | Detorakis 2015 delayed neural field STN-GPe plant + proportional controller (`plants/parkinsons/detorakis2015/`, `FieldProportional`) | paper-only stage frozen (tag `pawtrace/detorakis2015/paper-only/best-effort` in .pawtrace); code stage frozen as `pawtrace/detorakis2015/code/informed` and `code/as-run` (paper + gap-fills from the authors' code, commit 178b784). Results are held until the authors have seen them |
@@ -90,9 +90,7 @@ test, or a run, and then moved to the paper's ledger.
   predictive model takes, and where the action enters the critic
   (`controllers/parkinsons/rl/sea_dbs/README.md` § Gaps found). Candidates for spec items or ledger
   questions.
-- **Join 2026 striatal sign.** Eq. 8b prints `+ b2 u2`; with it the Holgado model has no beta at the
-  cortical input the paper says oscillates. Fleming et al. 2020 print the same model with `- b2 u2`, which
-  reproduces the paper's regimes. Hypothesis to check with the authors: the plus sign is a slip.
+- **Join 2026 striatal sign.** Held until the authors have seen it.
 
 ## Exploratory seed sweeps
 
@@ -103,44 +101,10 @@ snapshot. Wilson 95% intervals.
 
 | Paper, panels | Seeds | Config | Result |
 | --- | --- | --- | --- |
-| Join 2026, `join-s3` | 1000-1199 | `adopted` (= `paper_only`) | all 10 gates on 1/200 seeds. `suppressed` 11/200 (6%, [3%, 10%]; beta ratio median 0.33, 5-95% 0.24-0.42, gate ≤ 0.25), `tracks_setpoint` 1/200 (median 0.21, gate ≤ 0.1), `u_not_growing` 197/200, the other 7 gates 200/200 |
-| Join 2026, `join-s3` | 1000-1199 | `alt_estimator_algebraic` (Eq. 2 as an 800 ms window; a labelled sensitivity, not adopted) | all 10 gates on 89/200 (45%, [38%, 51%]). `suppressed` 159/200 (80%), `tracks_setpoint` 89/200 (45%; median 0.105, right at the 0.1 gate), the other 8 gates 200/200 |
+| Join 2026, `join-s3` | 1000-1199 | `adopted` (= `paper_only`) | held until the authors have seen it |
+| Join 2026, `join-s3` | 1000-1199 | `alt_estimator_algebraic` (Eq. 2 as an 800 ms window; a labelled sensitivity, not adopted) | held until the authors have seen it |
 | Detorakis 2015 paper-only best effort, `nominal`, `protB`-`protE` | 1000-1199 | `adopted` (= `paper_only`) | held until the authors have seen it |
-
-What it changes: Scenario 3's two misses on seed 0 are the typical outcome, not bad luck. Under the
-adopted reading, Scenario 3 essentially never tracks the setpoint within 5 s. The 800 ms reading's
-28/29 on seed 0 was a lucky draw for Scenario 3: across seeds it passes every gate on about half of
-them, and `tracks_setpoint` sits on its threshold. Report both readings as pass rates, not as one
-seed's count.
 
 ### Join 2026 Scenario 3: every reading across seeds
 
-Each reading changes one ambiguity from `paper_only` (the `alt_*` configs in `join-s3`; the stage
-note lists them). All are labelled sensitivities, never adopted, scored on seeds 1000-1199 (burned,
-as above). Cells are passes out of 200 seeds with Wilson 95% intervals; `open_beta`,
-`low_setpoint_drives_u_up` and `finite` pass on every seed under every reading, so they're left out.
-
-| Reading | All 10 gates | `suppressed` | `tracks_setpoint` | `activity_kept` | `gamma_kept` | `selective` | `low_setpoint_unattainable` | `u_not_growing` | beta ratio, tracking error (medians) |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `adopted` | 1 [0-3%] | 11 [3-10%] | 1 [0-3%] | 200 [98-100%] | 200 [98-100%] | 200 [98-100%] | 200 [98-100%] | 197 [96-99%] | 0.33, 0.215 |
-| `alt_estimator_algebraic` | 89 [38-51%] | 159 [73-85%] | 89 [38-51%] | 200 [98-100%] | 200 [98-100%] | 200 [98-100%] | 200 [98-100%] | 200 [98-100%] | 0.22, 0.105 |
-| `alt_u2_printed` | 0 [0-2%] | 0 [0-2%] | 81 [34-47%] | 200 [98-100%] | 200 [98-100%] | 199 [97-100%] | 200 [98-100%] | 138 [62-75%] | 0.95, 0.126 |
-| `alt_estimator_difference` | 0 [0-2%] | 200 [98-100%] | 200 [98-100%] | 0 [0-2%] | 0 [0-2%] | 19 [6-14%] | 0 [0-2%] | 148 [68-80%] | 0.13, 0.021 |
-| `alt_time_ms` | 2 [0-4%] | 15 [5-12%] | 2 [0-4%] | 200 [98-100%] | 200 [98-100%] | 200 [98-100%] | 200 [98-100%] | 197 [96-99%] | 0.32, 0.212 |
-| `alt_gain_center` | 1 [0-3%] | 11 [3-10%] | 1 [0-3%] | 200 [98-100%] | 200 [98-100%] | 200 [98-100%] | 200 [98-100%] | 197 [96-99%] | 0.33, 0.215 |
-| `alt_gain_none` | 1 [0-3%] | 11 [3-10%] | 1 [0-3%] | 200 [98-100%] | 200 [98-100%] | 200 [98-100%] | 200 [98-100%] | 197 [96-99%] | 0.33, 0.215 |
-| `alt_fir_1001` | 0 [0-2%] | 21 [7-16%] | 0 [0-2%] | 200 [98-100%] | 200 [98-100%] | 200 [98-100%] | 200 [98-100%] | 196 [95-99%] | 0.32, 0.210 |
-| `alt_fir_4001` | 2 [0-4%] | 20 [7-15%] | 2 [0-4%] | 200 [98-100%] | 200 [98-100%] | 200 [98-100%] | 200 [98-100%] | 194 [94-99%] | 0.32, 0.212 |
-| `alt_delay_hold` | 1 [0-3%] | 16 [5-13%] | 1 [0-3%] | 200 [98-100%] | 200 [98-100%] | 200 [98-100%] | 200 [98-100%] | 199 [97-100%] | 0.33, 0.215 |
-| `alt_history_fixed_point` | 1 [0-3%] | 11 [3-10%] | 1 [0-3%] | 200 [98-100%] | 200 [98-100%] | 200 [98-100%] | 200 [98-100%] | 197 [96-99%] | 0.33, 0.214 |
-
-- Only the 800 ms window (`alt_estimator_algebraic`) lifts Scenario 3 off the floor. Every other
-  reading of the filter, solver, history or time unit stays at the adopted 0-2 of 200: those
-  ambiguities don't decide this panel.
-- `alt_gain_center` gives the same runs as `adopted` to the last bit: for this filter the band peak
-  is the band centre (21.5 Hz is on the peak search's grid), so the two factors coincide.
-- `alt_estimator_difference` (the one-sample estimate) tracks y* = 5 and cuts beta on every seed,
-  but by silencing the STN: activity and the 50 Hz gamma are lost on every seed, and even the
-  y* = 0.1 setpoint becomes reachable, against the paper's claim.
-- `alt_u2_printed` (Eq. 8b's `+ b2 u2`) never suppresses beta (median ratio 0.95), consistent with
-  the striatal-sign question already open with the authors.
+Held until the authors have seen it.

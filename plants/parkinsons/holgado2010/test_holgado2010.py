@@ -42,7 +42,7 @@ def test_fixed_point_history_stays_put():
 
 
 def test_claim_s1_regimes():
-    # claim.s1_regimes with the adopted sign (ledger gap.u2_sign): p = 27 settles, p = 42 oscillates in beta
+    # claim.s1_regimes with u2_sign = -1 (ledger gap.u2_sign): p = 27 settles, p = 42 oscillates in beta
     p = Params(u2_sign=-1.0)
     lo = _run(p, 27.0, 1000.0)[-3000:]
     hi = _run(p, 42.0, 1000.0)[-6000:]
