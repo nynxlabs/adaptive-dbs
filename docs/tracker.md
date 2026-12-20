@@ -8,7 +8,7 @@ paper's pawtrace spec (`.pawtrace/papers/<paper>/spec.yaml`, private), never her
 | Piece | State |
 | --- | --- |
 | Repo scaffold, pawtrace project, paper rights | done |
-| Ravivarapu intake (arXiv 2507.06326) | spec done: 101 items (33 missing, 13 ambiguous, 3 contradicted), 7 open questions |
+| Ravivarapu intake (arXiv 2507.06326) | spec done: 101 items, 7 open questions; the item breakdown is held until the authors have seen it |
 | Nguyen intake | 75 candidate items from the group's code and follow-up paper (9 where they disagree); waiting on a maintainer's review against ISCAS |
 | Mehregan intake | waiting on a maintainer's answers to a short interview |
 | Kumaravelu 2016 plant (clean-room, from the manuscript) | parked; results are held until the authors have seen them |

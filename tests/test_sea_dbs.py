@@ -119,7 +119,9 @@ def test_readme_table_covers_every_open_item():
     for item in spec:
         if item["status"] != "stated":
             assert item["id"] in rows, item["id"]
-            assert item["status"] in rows[item["id"]], item["id"]
+            # a status shown as `held` waits until the paper's authors have seen it
+            row = rows[item["id"]]
+            assert item["status"] in row or "| held |" in row, item["id"]
 
 
 # ---------------------------------------------------------------- equations

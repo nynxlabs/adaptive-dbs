@@ -17,7 +17,7 @@ def gpi_beta_power(*_args, **_kwargs):
 
 def q_target_eq3(*_args, **_kwargs):
     """The plain DDPG target (Eq. 3), used only without the predictive model."""
-    raise not_built("algo.q_target.eq3", "contradicted: Q_actor vs the critic target")
+    raise not_built("algo.q_target.eq3", "not built yet")
 
 
 def ablation_variant(name: str):

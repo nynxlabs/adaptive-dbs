@@ -6,7 +6,7 @@ structure the spec states (actor, critic and predictive model; Gumbel-Softmax ex
 Eq. (7) reward; the Alg. 1 update), and nothing the spec leaves open is filled in.
 
 - Every stated piece cites its spec item id in a code comment.
-- Every `missing`, `ambiguous` or `contradicted` item is either a **required** `SeaDbsConfig`
+- Every open item (`missing`, `ambiguous` or otherwise) is either a **required** `SeaDbsConfig`
   field (no default) or raises `NotImplementedError` naming the item. Gap values get decided in
   `.pawtrace/papers/ravivarapu/ledger.yaml`, not here.
 - No training runs and no GPU. The tests run a few 60 ms episodes on the mock plant (a test
@@ -29,12 +29,13 @@ already includes it).
 
 Every non-`stated` item in the spec, checked by `tests/test_sea_dbs.py`. "Required field"
 means `SeaDbsConfig` won't construct without it. "Raises" means that reading, or the whole
-piece, raises `NotImplementedError` with the item id.
+piece, raises `NotImplementedError` with the item id. `held` means the item's status is held
+until the paper's authors have seen it.
 
 | Item | Status | Where | Handling |
 | --- | --- | --- | --- |
 | `plant.model` | missing | plant side | not here: the controller runs on whichever plant the adapter pairs it with |
-| `plant.neurons_per_population` | contradicted | plant side | not here |
+| `plant.neurons_per_population` | held | plant side | not here |
 | `plant.connectivity` | ambiguous | plant side | not here |
 | `plant.synapses` | missing | plant side | not here |
 | `plant.equations` | missing | plant side | not here |
@@ -54,7 +55,7 @@ piece, raises `NotImplementedError` with the item id.
 | `action.eval_mode` | missing | `eval_mode` | required: `sample` or `greedy` |
 | `reward.energy_term` | ambiguous | `energy_term` | required: `none` (reading 1) is built; `unstated_cost` (reading 2) raises |
 | `reward.timing` | missing | `reward_from` | required: `next_window` or `current_window` |
-| `algo.q_target.eq3` | contradicted | `not_built.q_target_eq3` | raises; SEA-DBS itself uses Eq. (9) (stated) |
+| `algo.q_target.eq3` | held | `not_built.q_target_eq3` | raises; SEA-DBS itself uses Eq. (9) (stated) |
 | `algo.rhat_source` | ambiguous | `rhat_source` | required: `stored` (reading 1) or `recomputed` (reading 2) |
 | `algo.target_action` | missing | `target_action` | required |
 | `algo.terminal` | missing | `terminal` | required: `mask` or `bootstrap` |
@@ -81,7 +82,7 @@ piece, raises `NotImplementedError` with the item id.
 | `eval.inference_steps` | missing | `not_built.evaluate` | raises |
 | `eval.fig4_aggregation` | missing | `not_built.evaluate` | raises |
 | `eval.ptq_fp16` | missing | `not_built.quantize_fp16` | raises |
-| `panel.fig3` | contradicted | `gs_order` | required: `caption` (reading 1, matching Eq. 11-13) is built; `boxes` (reading 2) raises |
+| `panel.fig3` | held | `gs_order` | required: `caption` (reading 1, matching Eq. 11-13) is built; `boxes` (reading 2) raises |
 
 ## Gaps found while building
 
