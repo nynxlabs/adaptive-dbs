@@ -572,154 +572,16 @@ self-tuning, and `gaptests.py reruns` reports their difference from the stored r
 
 ## Biswas & An 2024: gap tests (pre-registered dec 18 2026)
 
-Written and committed with the parity pre-registration (`PARITY.md` § Biswas & An 2024 on the twin),
-before any twin Biswas run. **Runs only after that parity verdict is a pass.** Each test flips one
-paper-only reading of the Biswas ledger (`.pawtrace/papers/biswas2024/ledger.yaml`) and records how
-the comparison moves. Every variant is a labelled sensitivity record: none is adopted, and no ledger
-value or panel changes (that stays the maintainers' call).
-
-**Main question.** The on-off LIF sits near its cap: on NEURON's seeds 0-4 it uses 97 % of open-loop
-power, where the paper prints 81 %. Which readings move it?
-
-**Reruns** (`studies/biswas2024.py run --variants studies/biswas2024_variants.json`, twin seeds
-0-15, double-single, one batch with the in-batch first-pass control: all five controllers):
-- B1 `tau_m` unit (gap.lif_tau_unit): 5 s (first pass, a 1 mA/s ramp) vs 0.1 s (five 20 ms controller
-  periods, 1 mA a call) vs 5 ms (the ledger rules it out by the printed power; run as a bracket) vs
-  25 s (a probe of the ramp rate, not a reading of the paper). On-off, dual and dual reset.
-- B2 Eq. (2)'s law (gap.lif_law): the rate reading (first pass) vs the literal level reading.
-- B3 starting current (gap.lif_initial): 0 mA (first pass) vs 2.5 mA, the open-loop level.
-- B4 cortical drive (gap.beta_drive): the script's 0.245 nA (first pass) vs constant 0.240, 0.235
-  and 0.230 nA, each with all five controllers (its own DBS-off and open-loop runs score it). The
-  PESD-matched level is the one whose DBS-off mean ARV is nearest PESD's parkinsonian 0.18 uV
-  (gap.pesd), picked from the DBS-off copies by that rule alone; the other two levels are reported
-  too. The beta-burst modulation the ledger mentions needs a plant change, so it is not tested here.
-
-**Re-scores** of the first pass (no new runs): B5 the dual controller's decrease, ramp (first pass)
-vs reset (gap.lif_decrease, the dual reset copies); B6 the MSE error, rectified vs signed
-(gap.mse_error); B7 SE's eight readings, numerator x denominator (gap.se_reading, gap.power_reading;
-the power % of open loop is the same in both power readings).
-
-**Not tested:** gap.lif_units (in any consistent units the ARV term is about 1e-4 of R I, so the
-rate stays I / tau_m); gap.seeds (16 seeds here); the control period (adopted, 20 ms).
-
-**Numbers compared** (each per seed, then the mean over seeds): MSE % of off (rectified), power %
-of open loop, and SE (printed, %/uW pulse) for on-off, dual and dual reset; for B4 also open loop's
-SE. The paper's printed values: MSE 11 % (on-off) and 30 % (dual); power 81 % and 44 %; SE 1.8
-(open loop), 6.5 and 8.57 %/uW (§IV text; open loop's 0.13 % MSE is a bar label only and isn't
-used). Dual reset is compared with the dual's printed values.
-
-**Rule** (as the Fleming gap tests). Each variant paired by seed with the in-batch first pass.
-*Matters*: |mean paired difference| > that number's seed sd in the in-batch first pass (16 seeds).
-*Closer*: a smaller |log(twin mean / printed value)|. Verdicts per question:
-- *settled by test*: no reading matters, or one reading is closer on every number that matters;
-- *narrowed*: readings matter and one is closer on most but not all of them, or a reading is ruled
-  out (farther on every number that matters);
-- *authors only*: readings matter but the twin can't rank them, or the question can't be tested on
-  the twin.
-
-These say what the twin shows, not what we adopt. Every reading matching a printed number is
-reported as a candidate for the authors, with the evidence, in the author-question list that
-follows the run.
-
-**Budget.** 35 copies a seed (5 first pass, 15 for B1-B3, 15 for B4), 560 copies for 16 seeds, run as
-two 8-seed batches of 280 (checkpointed). A float64 spot check: the first pass and B1 on seeds
-0-3, reported only.
+Held until the paper's authors have seen it.
 
 ### Biswas & An 2024: gap-test results (dec 19 2026)
 
-Run after the parity pass (`PARITY.md` § Biswas & An 2024 on the twin), as pre-registered above:
-`parity/biswas_gaps_gpu.sh` on 54e815f (the judged twin code, unchanged), twin seeds 0-15 in two
-280-copy batches (8,377 s and 8,389 s on the GPU), then the float64 spot check (first pass and B1,
-seeds 0-3, 4,433 s); every stage rc 0 (`runs/biswas-gaps/` in the `fleming-biswas-run` worktree).
-
-**The in-batch first pass** (16 seeds, mean +- sd; printed in parentheses): on-off power 98.2 +- 4.0 %
-of open loop (81), dual 49.1 +- 3.0 (44); MSE on-off 5.2 +- 0.9 % of off (11), dual 7.7 +- 1.3 (30);
-SE open loop 1.08 (1.8), on-off 1.03 (6.5), dual 3.51 (8.57) %/uW.
-
-| question | verdict (pre-registered rule) | what moved (variant - first pass, 16 seeds) |
-|---|---|---|
-| B1 tau_m unit | authors only (best: 0.1 s, closest on 4 of 9) | 5 ms and 0.1 s make the ramp near bang-bang: on-off power 144 %, dual 69-74 %, MSE of on-off near 0. The 25 s probe slows it: on-off 49.6 %, dual 35.7 %, MSE up to 21 and 22, SE 4.2 and 6.3. The printed 81 % lies between the 5 s and 25 s ramps |
-| B2 Eq. (2) law | narrowed: first pass closest on 4 of 6 | the literal level reading holds about 1 mA: power 15 %, MSE about 60 % for both |
-| B3 starting current | settled: first pass closest on all 6; 2.5 mA ruled out | starting at 2.5 mA only raises power (on-off 115 %) |
-| B4 cortical drive | narrowed: 0.230 nA closest on 6 of 10 | see below |
-| B5 dual decrease (re-score) | narrowed: ramp closest on 2 of 3 | reset: power 13.9 % (44), SE 26.4 (8.57) farther; MSE 65 % (30) closer |
-| B6 MSE error (re-score) | settled: signed closest on both numbers that matter | signed: on-off 23.3 % (11), dual 14.9 % (30); both closer in ratio, neither near |
-| B7 SE reading (re-score) | narrowed: suppression over uW (pulse) closest on 2 of 4; the envelope, % and fraction-of-open-loop forms with the suppression numerator, and the printed numerator over uW (envelope), ruled out | suppression / uW: open loop 3.0, on-off 3.2, dual 4.9: the paper's order (open loop < on-off < dual), which the printed numerator misses (1.08, 1.03, 3.51), but not its 3.6x ratio |
-
-**The main question: why the on-off LIF sits near its cap.** Two readings move on-off power to the
-paper's 81 %, and nothing else does:
-- **A lower cortical drive (B4).** At 0.230 nA (DBS-off ARV 0.136 uV against 0.240 at the script's
-  0.245 nA) the on-off LIF uses 83.3 % of open-loop power, and several printed numbers come close at
-  once: open loop's SE 1.82 %/uW (1.8), the dual's SE 9.2 (8.57) and MSE 23.8 % (30), the on-off's MSE
-  7.1 % (11). The dual's power falls to 34 % (44), and the on-off's SE stays low (2.3; 6.5). The
-  pre-registered PESD-matched level is 0.235 nA (DBS-off ARV 0.186 uV, nearest PESD's 0.18): there the
-  on-off still uses 95 % (within its seed sd) and the dual 40.8 %. So the response is steep between
-  0.235 and 0.230 nA, and PESD's 0.18 uV alone doesn't bring on-off down.
-- **A slower ramp (B1).** On-off power falls from 98 % at the 5 s reading (1 mA/s) to 50 % at the 25 s
-  probe (0.2 mA/s); 81 % lies between. That rate isn't a reading of the printed tau_m = 5, so it is a
-  question, not a candidate.
-
-Everything here is a labelled sensitivity record on the twin, which passed parity at the first pass's
-settings only; nothing is adopted and no ledger value or panel changes. The float64 spot check (seeds
-0-3) agrees on B1 (on-off power 144, 144 and 49 % against a 99.6 % first pass) and gives the same B1,
-B5 and B7 verdicts; on B6 it reads "authors only" (one of two numbers matters at 4 seeds).
+Held until the paper's authors have seen it.
 
 ### Biswas & An 2024: questions for the authors (from the gap tests)
 
-Each comes with what the twin shows; ledger question ids in brackets.
-1. **What beta level drove the network during the controller runs?** [q.beta_drive] The script's
-   default bias puts DBS-off beta at about 0.24 uV, and there the on-off LIF ramps to its cap (98 % of
-   open-loop power). A constant drive of 0.230 nA (DBS-off 0.136 uV) gives 83 % and brings the open
-   loop's and the dual's SE and the dual's MSE close to the printed values at once. Was the drive lower,
-   burst-modulated (PESD's "Beta Burst Modulation Scale"), or something else?
-2. **How fast does the LIF current change while beta is above target?** [q.lif_law, gap.lif_tau_unit]
-   With tau_m = 5 read in seconds, the current climbs 1 mA/s (20 uA a 20 ms call). Milliseconds or
-   controller periods give 144 % power; a 5x slower ramp gives 50 %. What unit, and what step per call?
-3. **Is the MSE error rectified?** [q.mse] Rectified: on-off 5.2 %, dual 7.7 %; signed: 23 % and 15 %
-   (printed 11 % and 30 %). Open loop's 0.13 % fits a rectified error (0.6 %), not a signed one (13 %).
-4. **Which form is Eq. (6)?** [q.se] As printed (remaining beta over power) open loop comes out above
-   the on-off LIF (1.08 vs 1.03 %/uW), against the text's ranking; with the suppressed fraction on top
-   the ranking holds (3.0, 3.2, 4.9) but not the 3.6x ratio. Which numerator, and power in uW of the
-   pulse train or of the amplitude?
-5. **Below the lower target, does the dual LIF's current ramp down or reset?** [q.decrease] Ramp:
-   power 49 % (44 printed); reset: 14 %. The ramp fits the printed power and SE, the reset the MSE.
+Held until the paper's authors have seen it.
 
 ## Biswas & An 2024: drive x ramp sensitivity map (pre-registered dec 19 2026)
 
-Written and committed before any run of it. The gap tests left two readings that move the on-off
-LIF's power toward the printed 81 %: a lower cortical drive (B4) and a slower LIF ramp (B1). This
-map crosses the two on a finer grid to show **how the printed numbers move together across both**,
-for the author questions 1 and 2 above. It is a sensitivity map on the twin, not a fit: **every cell
-is reported, no cell is picked as "best", nothing is adopted**, and no ledger value or panel
-changes. The twin passed parity at the first pass's settings only, so each cell is a labelled twin
-reading.
-
-**Grid** (`studies/biswas2024_grid.json`): constant drive 0.225, 0.2275, 0.230, 0.2325 and 0.235 nA
-x tau_m 5 s (the first pass's reading, a 1 mA/s ramp), 7.5, 10 and 15 s (0.67, 0.5 and 0.33 mA/s):
-20 cells. Each cell runs on-off, dual and dual reset; each drive level also runs DBS off and open
-loop once, which score every cell at that level (same seed). The in-batch first pass (0.245 nA, 5 s,
-all five controllers) rides along. 75 copies a seed.
-
-**Seeds:** twin seeds 0-15, the gap tests' seeds, double-single. The map reuses them on purpose:
-the cells at 0.230 and 0.235 nA with tau_m 5 s, and the first pass, repeat runs of the gap tests,
-so they check the run (reported: the largest difference from the gap tests' numbers; identical is
-expected, and a difference beyond one seed sd is a bug to explain before the map is reported).
-
-**Numbers per cell** (per seed, then mean and seed sd over the 16 seeds): power % of open loop
-(pulse) and MSE % of off (rectified, the first pass's reading) for on-off and dual: the **four
-headline numbers**, printed 81, 44, 11 and 30. Also reported, outside the headline: SE (printed
-numerator, %/uW pulse) for open loop, on-off and dual (printed 1.8, 6.5, 8.57); the signed MSE (the
-B6 reading); dual reset against the dual's printed numbers (the B5 reading); the DBS-off mean ARV
-and the LIF mean amplitude.
-
-**Hit rule.** A printed number is *hit* by a cell when |cell mean - printed| <= that number's seed
-sd in that cell (one typical single run could print it; the paper reports one run), and *near* when
-within two seed sd. A cell *hits all four* when it hits all four headline numbers. The output lists
-every cell in grid order with its hits; it has no ranking and no best-cell line. If no cell hits all
-four, that is the result.
-
-**Budget and safety.** 1,200 copies in four 4-seed batches of 300 (about 2.5 h each from the gap
-tests' rate of 280 copies in 8,380 s), checkpoints every 30 min with only the newest kept, each run
-stopping cleanly (checkpoint, exit 75) if free disk falls under 10 GB, and refusing to start under
-it. A float64 spot check, reported only: the first pass and the 0.230 nA row (all four ramps), seeds
-0-3.
+Held until the paper's authors have seen it.

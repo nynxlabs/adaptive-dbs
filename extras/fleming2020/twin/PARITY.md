@@ -682,8 +682,8 @@ pre-roll, `to_uV` 1000).
 - **NEURON development set: seeds 0-4.** Looked at before this was written (per-seed means and sds
   of the measures below, scored with the core's `measures()`). We use them to debug the twin runner.
 - **NEURON held-out set: seeds 5-9.** Not looked at per seed. What we have seen of them: the pooled
-  10-seed means in the brief that started this work (on-off power 97.3 % of open loop, on-off MSE
-  5.5 %, dual power 50.1 %, dual SE 3.45 %/uW). They are judged once, below.
+  10-seed means in the brief that started this work (values held until the paper's authors have
+  seen them). They are judged once, below.
 - **Twin development: seeds 0-15** (steady-state keys 1000 + s, as every twin study), double-single,
   against NEURON 0-4. Development may fix bugs in the twin runner or its scoring. It may not change
   the twin's model code, the deltas, the metrics or the test.
@@ -765,11 +765,9 @@ controllers).
 Twin seeds 0-4 in float64 on the CPU (a3f6791's code; five 5-copy chunks, `runs/biswas-dev-f64-cpu/`,
 2 threads each, 2.6-3.7 h of wall time per seed) against NEURON's development seeds 0-4, with the
 pre-registered test (`compare --neuron-seeds 0-4`): **all 19 primary numbers inside their deltas**, the
-widest relative to its delta being the dual LIF's power (twin 47.6 % of open loop vs NEURON 49.5 %,
-90 % interval [-9.2, +5.2] points against +-12.4). The on-off LIF sits at its cap on the twin too
-(100.0 % of open-loop power vs NEURON's 97.1 %; mean current 2.45 vs 2.42 mA). The dual reset's MSE
-runs highest (66.3 % vs 59.8 % of off, interval [+1.0, +12.2] against +-14.9). This look found
-nothing to fix in the runner. It is development only, n = 5 on each side, and decides nothing; the
+widest relative to its delta being the dual LIF's power (twin minus NEURON, 90 % interval
+[-9.2, +5.2] points against +-12.4). The dual reset's MSE difference runs highest (interval
+[+1.0, +12.2] against +-14.9). This look found nothing to fix in the runner. It is development only, n = 5 on each side, and decides nothing; the
 double-single development batch and the judgment are the GPU job's. (Four of the chunks record
 `code_changed_during_run`: documentation commits landed in this worktree, their `--root`, while they
 ran; the twin code and `adapters/`, `controllers/` were unchanged.)
@@ -787,13 +785,8 @@ inside their deltas, nothing to fix in the runner. Then the judgment, once.
 **The judgment: pass.** Twin seeds 100-131 (`f64+cableds`) against the held-out NEURON seeds 5-9,
 all 19 primary numbers equivalent (`heldout-ds/VERDICT-heldout.json`):
 
-| number | off | open loop | on-off LIF | dual LIF | dual reset |
-|---|---|---|---|---|---|
-| beta, uV (twin / NEURON) | 0.2399 / 0.2394 | 0.0580 / 0.0587 | 0.0530 / 0.0536 | 0.0910 / 0.0918 | 0.194 / 0.196 |
-| current, mA | | | 2.43 / 2.42 | 1.73 / 1.75 | 0.768 / 0.769 |
-| power, % of open loop | | | 98.3 / 97.5 | 49.7 / 50.6 | 13.9 / 13.9 |
-| MSE, % of off (rectified) | | 0.66 / 0.72 | 4.6 / 6.1 | 7.2 / 8.6 | 64.3 / 68.1 |
-| SE, %/uW (printed, pulse) | | 1.09 / 1.09 | 1.02 / 1.01 | 3.46 / 3.35 | 26.6 / 26.5 |
+The per-number twin and NEURON values are held until the paper's authors have seen them; the
+intervals here and below are twin minus NEURON.
 
 The widest intervals relative to their deltas are the on-off and dual MSE (twin 1.5 and 1.4 points
 lower, 90 % intervals [-3.1, +0.1] and [-2.9, +0.1] against +-5) and the dual reset's MSE ([-9.1,
