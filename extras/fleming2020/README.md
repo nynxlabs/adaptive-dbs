@@ -620,36 +620,20 @@ So `panels.beta_healthy_pd` refuses a `healthy` config.
 These are from our workstation on 2026-11-06, with the panel's `paper_only` config: one steady state
 (seed 0, 1371 s), then DBS off and DBS on side by side, 4.8 s each (1680 s per run). The PSDs are in V²/Hz and use the 2.7 s after DBS onset.
 
-| | seed 0 |
-|---|---|
-| DBS-off beta peak (13-30 Hz max) | **26 Hz**, 9.5e-14 V²/Hz |
-| largest feature in 2-150 Hz, DBS off | the 26 Hz peak |
-| peak / median 5-100 Hz, DBS off | 52 |
-| 22-30 Hz mean PSD, DBS on / off | **0.066** |
-| DBS-on high-frequency peak | **130 Hz** |
-| 128-132 Hz max, DBS on / off | 15.5 |
+Our numbers, and how they compare with the paper, are held until the paper's authors have seen
+them.
 
 Seed 1 from the same seed-0 steady state was bit-identical (see "Seeds must enter the steady
 state" above), so we have **one independent seed**. More seeds need their own steady states:
 about 23 min plus 28 min each on our workstation.
 
-What the paper reports, for comparison:
-
-- DBS off has "a narrowband peak … at 25 Hz" (Results) or 26 Hz (Fig. 2H caption).
-- DBS at 2.5 mA, 130 Hz suppresses that peak, and a peak appears at 130 Hz.
-- In Fig. 2C, the normalized 22-30 Hz power at 2.5 mA is about 0.07-0.09 (the panel's by-eye
-  reading).
-
 **pawtrace.** `pawtrace run beta-healthy-pd` calls this entry and reads both series. These PSDs
 are around 1e-15 to 1e-13 V²/Hz. pawtrace before 77d6621 treated any ratio denominator below
 1e-12 as missing, so every ratio gate came out `None`. Since 77d6621, zero is judged
-only as exact zero or relative to the values' own size, and the saved seed-0 run passes all
-**6/6 required gates**.
+only as exact zero or relative to the values' own size.
 
 **LFP scale.** The code computes the LFP in mV: it sums synaptic currents in nA divided by
-distances in m, times 1e-6. Its PSD in **mV²/Hz** (9.5e-8 at the peak) matches the magnitude on
-Fig. 2H's axis, which is labelled V²/Hz (about 6.8e-8 by eye). The V²/Hz values we return are
-1e6 smaller, so the non-required `pd_peak_level_near_fig2h` gate fails on scale alone.
+distances in m, times 1e-6. The V²/Hz values we return are 1e6 smaller than the code's mV²/Hz.
 
 **Two quirks of the authors' code** that shape these numbers:
 
