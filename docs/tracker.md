@@ -20,7 +20,7 @@ paper's pawtrace spec (`.pawtrace/papers/<paper>/spec.yaml`, private), never her
 | Join, Orłowski, Chaillet, Lowery, Mounier & Fliess 2026 model-free iP controller on the Holgado STN-GPe rate model (HAL hal-05551494, CC BY) | paper-only stage frozen (tag `join2026-paper-only-first-pass`): plant `plants/parkinsons/holgado2010/`, controller `controllers/parkinsons/baselines/model_free_ip.py`, readout `adapters/beta_p2p.py`, panels `adapters/join2026_panels.py`; 24 of 29 text gates (seed 0; Scenario 3, the only noisy one, also on seed 1; the paper prints no result numbers). Beta suppressed and the 50 Hz gamma kept in all three scenarios; our closed loop doesn't reach the setpoint within 5 s (the F-estimator's form isn't printed: reading Eq. 2 as an 800 ms window instead gives 28/29). Figure comparisons wait for a maintainer review; questions wait for the authors |
 | Other controllers on the Fleming circuit | not started: baselines and SEA-DBS can now pair with `FlemingPlant` |
 | Adapter interfaces, mock plant (a test double), baselines, SEA-DBS skeleton | done: `adapters/`, `plants/mock/`, `controllers/parkinsons/baselines/`, `controllers/parkinsons/rl/sea_dbs/` (skeleton, no training) |
-| Detorakis 2015 delayed neural field STN-GPe plant + proportional controller (`plants/parkinsons/detorakis2015/`, `FieldProportional`) | paper-only stage frozen (tag `pawtrace/detorakis2015/paper-only/best-effort` in .pawtrace): 25 of 31 text/table gates on two seeds; beta rhythm at ~17 Hz vs the paper's ~19; protocols B, C, D pass. Code stage, opened from the first paper-only pass (tag `pawtrace/detorakis2015/paper-only/first-pass`, 19/31 on seed 0) and frozen as `pawtrace/detorakis2015/code/informed` and `code/as-run`, same gates and seeds: code_informed (paper + gap-fills from the authors' code, commit 178b784) 21/31 on seed 0, 21/31 on seed 1; code_as_run (also the code's contradictions of the print) 27/31 and 26/31. The code's sigma-as-std Gaussian is the main difference. Author questions open: q.gaussian_form, q.code_contradictions, q.amplitude (narrowed) |
+| Detorakis 2015 delayed neural field STN-GPe plant + proportional controller (`plants/parkinsons/detorakis2015/`, `FieldProportional`) | paper-only stage frozen (tag `pawtrace/detorakis2015/paper-only/best-effort` in .pawtrace); code stage frozen as `pawtrace/detorakis2015/code/informed` and `code/as-run` (paper + gap-fills from the authors' code, commit 178b784). Results are held until the authors have seen them |
 | van Albada 2009 mean-field plant (clean-room, from the arXiv postings) | built: fixed points and gains match Paper I/II; the spectral comparison is held until the authors have seen it; 16 derived Table 2 values wait on a maintainer's check against the journal table |
 | Grado 2018 Bayesian adaptive dual controller | built: inner loop, GP-LCB, Nelder-Mead and DIRECT (`controllers/parkinsons/adc/`). First full runs done (dec 8); results are held until the authors have seen them. The plant state waits on a maintainer review |
 | Baseline paper presets, Mehregan and Nguyen controllers, RL training | not started (presets come from each paper's spec; training waits on a real plant) |
@@ -84,16 +84,7 @@ test, or a run, and then moved to the paper's ledger.
   stimulated biomarker never returns: on the mock plant, a 25th-75th percentile dual-threshold
   band lies above every stimulated level, so amplitude mode only ramps down. Check each plant
   before using the default percentiles, and prefer a paper's own preset when its spec has one.
-- **Detorakis 2015 loop delay.** With the kernel widths read on each population's own length our
-  neural field oscillates at ~17 Hz at the printed velocities, not ~19. The gap is one Euler step of
-  loop delay: rounding delays down or reading the delayed term at t + dt - d gives 17.5 or 18.6 Hz.
-  Hypothesis to check with the authors: how delays were turned into steps on the 60-node grid.
-  In the code stage (built on the first paper-only pass, which oscillates at 15 Hz) the authors'
-  grid and delay discretization (floor, read one step early) give 17 Hz; their Gaussian (sigma as a
-  standard deviation, against the printed variance) gives 19 Hz and on its own makes k_c = 2
-  disrupt the rhythm almost completely. Open for the authors: which Gaussian they meant
-  (q.gaussian_form). The earlier delay-scaling idea (every delay x 0.65, dev.delay_scale) is no
-  longer proposed; it stays a side check in the code stage (the maintainers' call, dec 9).
+- **Detorakis 2015 loop delay.** Held until the authors have seen it.
 - **SEA-DBS gaps outside the spec.** Building the skeleton turned up three details the spec
   doesn't list yet: the order of the three gradient steps in an update, the form of a_t the
   predictive model takes, and where the action enters the critic
@@ -114,7 +105,7 @@ snapshot. Wilson 95% intervals.
 | --- | --- | --- | --- |
 | Join 2026, `join-s3` | 1000-1199 | `adopted` (= `paper_only`) | all 10 gates on 1/200 seeds. `suppressed` 11/200 (6%, [3%, 10%]; beta ratio median 0.33, 5-95% 0.24-0.42, gate ≤ 0.25), `tracks_setpoint` 1/200 (median 0.21, gate ≤ 0.1), `u_not_growing` 197/200, the other 7 gates 200/200 |
 | Join 2026, `join-s3` | 1000-1199 | `alt_estimator_algebraic` (Eq. 2 as an 800 ms window; a labelled sensitivity, not adopted) | all 10 gates on 89/200 (45%, [38%, 51%]). `suppressed` 159/200 (80%), `tracks_setpoint` 89/200 (45%; median 0.105, right at the 0.1 gate), the other 8 gates 200/200 |
-| Detorakis 2015 paper-only best effort, `nominal`, `protB`-`protE` | 1000-1199 | `adopted` (= `paper_only`) | every gate gives the same verdict on all 200 seeds as on seeds 0 and 1 (24 of the 28 gates in these panels on every seed). Its 10 noise realizations per condition leave nothing seed-dependent at these tolerances. `detorakis-sweep` not rerun |
+| Detorakis 2015 paper-only best effort, `nominal`, `protB`-`protE` | 1000-1199 | `adopted` (= `paper_only`) | held until the authors have seen it |
 
 What it changes: Scenario 3's two misses on seed 0 are the typical outcome, not bad luck. Under the
 adopted reading, Scenario 3 essentially never tracks the setpoint within 5 s. The 800 ms reading's
