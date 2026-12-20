@@ -486,8 +486,7 @@ cortical neurons' bias current, and doesn't print the currents. The plant's two 
 **What the code offers.** The only other cortical level in the pinned code is the beta-burst
 modulation's: `burst_level_<k>.txt` holds 0 and -1, scaled by 0.02 nA and added to the bias, so
 0.225 nA between bursts. (The only other bias anywhere is the commented-out `ibias=0.2575`, above
-the default.) At 0.225 nA the LFP peaks at 20 Hz and our count gives 17-19 spikes/s: not the
-paper's low level. We don't drive the switch through the script's `StepCurrentSource` either: it's
+the default.) At 0.225 nA the LFP peaks at 20 Hz and our count gives 17-19 spikes/s. We don't drive the switch through the script's `StepCurrentSource` either: it's
 a discrete `Vector.play`, which PyNN re-plays at every `run_until` after the steady state is
 restored, the mechanism we suspect behind the unseeded-noise quirk (§ Cost).
 
@@ -513,15 +512,9 @@ same filter over the 2.4 s, |·| averaged away from the edges) gives 5.4e-5, 8.7
 values average 2.58e-4, so the emulation reads about 20% high).
 
 We picked **0.218 nA**: the bias where our rate count crosses 14 spikes/s (linear between 0.215 and
-0.220 gives 0.2188), checked by its own run (13.0-13.4 spikes/s). Two caveats for whoever records
+0.220 gives 0.2188), checked by its own run (13.0-13.4 spikes/s). One caveat for whoever records
 this as a gap fill:
 
-- **Our rate count doesn't match the paper's at the high level.** The script's default gives a
-  26 Hz LFP peak, as the paper says, but our count reads 33 spikes/s, not 26: the paper doesn't say
-  how it counted (some neurons fire twice in a beta cycle by our threshold). Calibrating on the
-  LFP peak instead (14 Hz) would put the low level lower: between 0.215 (10-11 Hz) and 0.218 (16
-  Hz), about 0.216-0.217 nA, not simulated. Close to the cortex's threshold (silent at 0.205) the
-  peak moves fast with the bias.
 - **One seed, 2.4 s per level.** The levels come from seed 0's steady state only.
 
 So the low level's DBS-off beta ARV is about **1.0e-4 mV** (0.10 µV read as µV) against

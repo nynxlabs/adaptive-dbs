@@ -548,7 +548,7 @@ default, and its build must stay bit-identical to before (`parity/build_ab.py` o
    settings (`studies/selftuning.py run`, 208 copies) under `f64+cableds`, against the stored float64
    first pass (`runs/table2-f64/table2`), paired by seed. For each of the 20 numbers (MSE % and mean
    power in the 10 cells), |mean over seeds of (cableds - f64)| must be at most 1.5x that number's
-   float64 seed sd (16 seeds; the table in `studies/README.md` § Gap tests). Why 1.5: two chaotic runs
+   float64 seed sd (16 seeds; `studies/gaptests.py`'s `FIRST_SD`). Why 1.5: two chaotic runs
    of one seed are nearly independent, so with no real effect the mean difference has an sd of about
    0.35 seed sd; 1.5 seed sd is about 4 standard errors, so a false fail on any of the 20 numbers is
    under 0.1 %, and a bias of 1.5 seed sd or more is caught. The gap tests' null flip (float64 against

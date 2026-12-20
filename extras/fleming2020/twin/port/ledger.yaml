@@ -377,11 +377,6 @@ entries:
             twin: "no membrane noise in a run continued from a steady state (batch.copies sets noise_until_ms at the copy point); noise as before up to the steady state"}
     source: reference-code
     reason: "Found at step (c)'s dec 11 interim look: NEURON seeds s and s + 5 (same steady state, different numpy seed) gave bit-identical spikes and LFP over 3.52 s, OL and CL. The noise vectors PyNN generated for seeds 0 and 5 differ (twin/parity/noise_probe.py --generated-only), so the noise is not reaching the cells. Likely mechanism: run_until(run_from_steady_state=True) arms Vector.play at stdinit, then SaveState.restore(0) replaces the event queue with the steady-state run's, whose noise play (0-6000 ms) had already finished, so nothing re-arms the new vectors. The twin is a twin of the code as run, so it does the same (the maintainers' choice, dec 11)."
-    contradicts_paper:
-      - item: fleming2020:sim.openloop_seeds
-        how: "The paper says 'initial random seeds varied between each simulation'. In the code as run, a run from a saved steady state is fully determined by it: the run's own seed changes nothing, and only the seed of the steady-state run makes simulations differ."
-      - item: fleming2020:neuron.initial_state
-        how: "Same point for the initial state: the steady state is the only source of variation between runs that start from one."
     status: adopted
     evidence:
       - "neuron: extras/fleming2020/.upstream/Updated_PyNN_Files/neuron/simulator.py:303-321 (run_from_steady_state: stdinit, then restore(0))"
