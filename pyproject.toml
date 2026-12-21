@@ -10,7 +10,7 @@ dependencies = [
     # the Kumaravelu 2016 plant: numba compiles its default integrator (fast.py), scipy gives
     # expit and the multitaper windows (plants/parkinsons/kumaravelu2016/)
     "numba>=0.68.1",
-    "numpy>=1.26",
+    "numpy>=2.0",
     "scipy>=1.17.1",
 ]
 

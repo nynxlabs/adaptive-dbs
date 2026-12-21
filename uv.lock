@@ -1039,7 +1039,7 @@ gpu = [
 [package.metadata]
 requires-dist = [
     { name = "numba", specifier = ">=0.68.1" },
-    { name = "numpy", specifier = ">=1.26" },
+    { name = "numpy", specifier = ">=2.0" },
     { name = "scipy", specifier = ">=1.17.1" },
     { name = "scipy", marker = "extra == 'bo'", specifier = ">=1.13" },
     { name = "scipy", marker = "extra == 'signal'", specifier = ">=1.13" },
