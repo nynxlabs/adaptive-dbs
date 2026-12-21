@@ -7,7 +7,11 @@ license = "Apache-2.0"
 license-files = ["LICENSE", "NOTICE"]
 requires-python = ">=3.11"
 dependencies = [
+    # the Kumaravelu 2016 plant: numba compiles its default integrator (fast.py), scipy gives
+    # expit and the multitaper windows (plants/parkinsons/kumaravelu2016/)
+    "numba>=0.68.1",
     "numpy>=1.26",
+    "scipy>=1.17.1",
 ]
 
 [project.optional-dependencies]
@@ -30,6 +34,12 @@ dev = [
     # and the signal readouts
     "rl-adaptive-dbs[signal]",
 ]
+# GPU backend of the Kumaravelu plant (backend: "jax"; plants/parkinsons/kumaravelu2016/jaxnet.py).
+# Optional: the core installs CPU-only and never imports jax. `uv sync --group gpu`.
+# JAX 0.12 needs Python >= 3.12, hence the marker (the core still supports 3.11).
+gpu = [
+    "jax[cuda12]>=0.12.1 ; python_full_version >= '3.12'",
+]
 
 # uv installs the CPU-only torch build (no CUDA download); pip users get torch from PyPI.
 [[tool.uv.index]]
@@ -49,3 +59,5 @@ packages = ["plants", "controllers", "adapters"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests", "plants"]
+markers = ["slow: multi-second network simulations; run with `timeout 1800 uv run pytest -m slow`"]
+addopts = "-m 'not slow'"

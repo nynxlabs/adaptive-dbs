@@ -32,7 +32,6 @@ components:
     path: plants/parkinsons/kumaravelu2016/
     spec: kumaravelu2016
     rights: {license: publisher-copyright, ai_tools: allowed}
-    note: Not on main yet.
 
   - id: code.modeldb206232
     name: Kumaravelu et al. ModelDB code (model 206232) and its GitHub mirror
@@ -79,7 +78,7 @@ components:
     mode: reference
     spec: so2012
     credit: So, Kent & Grill (2012)
-    note: Spec lands with the plant.
+    rights: {license: publisher-copyright, ai_tools: allowed}
 
   - id: paper.bronte-stewart2020
     name: Bronte-Stewart et al. 2020 (single- and dual-threshold adaptive DBS; cited by the baselines)
@@ -331,7 +330,7 @@ components:
     credit: NeuralEnsemble developers; python-quantities developers
 
   - id: dep.scipy
-    name: "SciPy (the core's optional `signal` and `bo` extras: the beta ARV readout and .mat datasets, the Grado 2018 optimizers; 1.4.1 in extras/fleming2020)"
+    name: "SciPy (the core: the Kumaravelu 2016 plant; the `signal` and `bo` extras: the beta ARV readout and .mat datasets, the Grado 2018 optimizers; 1.4.1 in extras/fleming2020)"
     kind: library
     mode: linked
     license: BSD-3-Clause
@@ -354,14 +353,32 @@ components:
     source: https://numpy.org
     credit: NumPy developers
 
+  - id: dep.numba
+    name: "Numba (the core: the Kumaravelu 2016 plant's default integrator)"
+    kind: library
+    mode: linked
+    license: BSD-2-Clause
+    source: https://numba.pydata.org
+    credit: Numba developers
+    note: "Pulls in llvmlite (BSD-2-Clause, with LLVM under Apache-2.0 WITH LLVM-exception)."
+
   - id: dep.jax
-    name: "JAX 0.12.1 with the CUDA 12 plugin (extras/fleming2020/twin only: the GPU twin of the Fleming 2020 circuit)"
+    name: "JAX 0.12.1 with the CUDA 12 plugin (the core's optional `gpu` dependency group: the Kumaravelu 2016 plant's GPU backend; and extras/fleming2020/twin: the GPU twin of the Fleming 2020 circuit)"
     kind: library
     mode: linked
     license: Apache-2.0
     source: https://github.com/jax-ml/jax
     credit: The JAX authors
-    note: "Installed by uv into the twin's own environment (extras/fleming2020/twin/pyproject.toml); not redistributed. jax[cuda12] pulls in jaxlib, ml_dtypes, opt_einsum (Apache-2.0 / MIT) and NVIDIA's CUDA runtime wheels (nvidia-*-cu12, NVIDIA's own license), which stay in that environment."
+    note: "Installed by uv, only on request: `uv sync --group gpu` for the plant (Python >= 3.12; the core never imports jax), and into the twin's own environment (extras/fleming2020/twin/pyproject.toml); not redistributed. jax[cuda12] pulls in jaxlib, ml_dtypes, opt_einsum (Apache-2.0 / MIT) and NVIDIA's CUDA runtime wheels (dep.nvidia_cuda12), which stay in those environments."
+
+  - id: dep.nvidia_cuda12
+    name: NVIDIA CUDA 12 runtime libraries (nvidia-*-cu12 wheels pulled in by jax[cuda12]; the optional `gpu` group and the Fleming 2020 twin only)
+    kind: library
+    mode: linked
+    license: LicenseRef-NVIDIA-Software-License
+    source: https://docs.nvidia.com/cuda/eula/
+    credit: NVIDIA Corporation
+    note: Installed from PyPI by uv on request; never redistributed or vendored.
 
   - id: dep.torch
     name: PyTorch (optional `rl` extra, for the RL controllers)
