@@ -207,6 +207,17 @@ yet. Paired differences, the secondary readout, are in `runs/k16_parity/c_stats.
 It is not a comparison with the paper. A labelled candidate gets its own (c)-style check before its
 JAX numbers are used for anything beyond a screen.
 
+### Held-out float32 judgment: pass
+
+Run once as pre-registered (base seed 2017, streams 0..15, reference numba). **JAX float32 on the
+GPU: 33 of 33 metrics equivalent, none inconclusive or failed.** float32 has matched the reference
+on data it never saw; whether it serves screens and sweeps is the maintainers' call, and float64
+stays the default.
+
+**The seed_streams fix.** (c) and the held-out judgment ran before the fix that makes `seed_streams`
+repeat the same networks: their PD + DBS networks were not the same networks as their PD ones. Both
+backends shared the builder, so the backend-against-backend comparisons are unaffected.
+
 ### Speed
 
 `parity/speed.py`, bf48e8b, RTX 3070, 1 s of simulated time after a compile/warm-up run.
