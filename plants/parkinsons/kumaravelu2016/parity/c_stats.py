@@ -18,7 +18,7 @@ the same population and band, 1e-9). Both sides zero variance: the CI is the poi
 Verdict: pass when every metric is equivalent; CI contains 0 but crosses delta: inconclusive;
 CI excludes 0 and crosses delta: fail. Paired differences reported as secondary.
 
-    scruff --gpu timeout 3600 uv run --group gpu python -m plants.parkinsons.kumaravelu2016.parity.c_stats
+    uv run --group gpu python -m plants.parkinsons.kumaravelu2016.parity.c_stats
 """
 from __future__ import annotations
 

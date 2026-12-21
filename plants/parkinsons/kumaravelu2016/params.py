@@ -127,8 +127,8 @@ DEFAULTS: dict[str, Any] = dict(
     record_v=False, record_every_ms=1.0,  # optional voltage traces in step()
     # Labelled candidates: alternate readings of ambiguous/contradicted items, OFF by default.
     # Never the default without the maintainers' OK (ledger: cand.*).
-    candidate_alpha_no_tau=False,  # cand.alpha_no_tau: S = gbar (t-td) e^{-(t-td)/tau} (syn.strength_vs_results)
-    candidate_alpha_peak_norm=False,  # cand.alpha_peak_norm: alpha amplitude x e, so the alpha peaks at gbar_syn (syn.strength_vs_results)
+    candidate_alpha_no_tau=False,  # cand.alpha_no_tau: S = gbar (t-td) e^{-(t-td)/tau} (syn.alpha, a labelled reading)
+    candidate_alpha_peak_norm=False,  # cand.alpha_peak_norm: alpha amplitude x e, so the alpha peaks at gbar_syn (syn.alpha, a labelled reading)
     candidate_syn_scale="product",  # cand.syn_g_only: "g_only" drops gbar_syn from S (syn.units)
     candidate_kinetics="tables",  # cand.prose_kinetics: "text" uses §2.3-2.4's kinetics (syn.gpe_stn, syn.stn_gpe_ampa, syn.stn_gpi)
     overrides={},  # e.g. {"gm": 1.5, "gcostr_direct": 0.026, "ggege": 0.5, "g_cosn_nmda": 0.0}

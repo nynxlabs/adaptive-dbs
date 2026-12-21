@@ -14,7 +14,7 @@ Amended, post-hoc (PARITY.md § Amendment, dec 20 2026): the floor adds t_div(nu
 measured in the same run; pass when t_div(JAX, NumPy) >= 0.75 x t_div(numba, NumPy) in every
 condition, CPU and GPU. The JSON carries verdict_preregistered and verdict_amended_posthoc.
 
-    scruff --gpu timeout 3600 uv run --group gpu python -m plants.parkinsons.kumaravelu2016.parity.b_network
+    uv run --group gpu python -m plants.parkinsons.kumaravelu2016.parity.b_network
 """
 from __future__ import annotations
 

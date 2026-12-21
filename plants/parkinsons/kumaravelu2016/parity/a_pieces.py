@@ -15,7 +15,7 @@ max(1e-9, 10 x gate floor). The amended bounds are never tighter than the pre-re
 kernel case that passes as pre-registered passes amended too (no kernel floor is needed).
 The JSON carries both verdicts: verdict_preregistered and verdict_amended_posthoc.
 
-    scruff timeout 1800 uv run --group gpu python -m plants.parkinsons.kumaravelu2016.parity.a_pieces
+    uv run --group gpu python -m plants.parkinsons.kumaravelu2016.parity.a_pieces
 """
 from __future__ import annotations
 

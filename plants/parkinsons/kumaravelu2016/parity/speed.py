@@ -3,7 +3,7 @@ stimulation), JAX float64 and float32 on the GPU against numba (`threads` 8, net
 Numba warms up with a short step; JAX runs the full `--sim-ms` once (compiling every chunk length),
 resets, and is timed on the second run.
 
-    scruff --gpu timeout 3600 uv run --group gpu python -m plants.parkinsons.kumaravelu2016.parity.speed
+    uv run --group gpu python -m plants.parkinsons.kumaravelu2016.parity.speed
 """
 from __future__ import annotations
 

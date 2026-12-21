@@ -109,7 +109,7 @@ float32 passed (c) on seeds 2016/0..15, which § (c) says makes it eligible for 
   exists before this, and nothing in the JAX backend is tuned on it.
 - **Runs, metrics, test, deltas, verdict rules:** those of (c), unchanged: the four conditions, 500 ms
   transient, 10 s analysed, the 33 primary metrics, Welch 90 % CI inside +-delta. Reference: numba.
-  Judged: JAX float32 on the GPU, once, at the commit the run records (`jaxnet.py` as at bf48e8b).
+  Judged: JAX float32 on the GPU, once, at the commit its run record names (run records kept privately).
 - **What a pass means:** float32 has matched the reference on data it never saw. It is reported;
   whether float32 then serves screens and sweeps is the maintainers' call, and float64 stays the
   default either way. A fail or inconclusive leaves float64 the only judged precision.
@@ -128,15 +128,15 @@ Scripts: `parity/a_pieces.py`, `parity/b_network.py`, `parity/c_stats.py`, `pari
 - **(c), unchanged from the pre-registration, passes:** JAX float64 on the GPU is equivalent to the
   numba reference on all 33 primary metrics. float32 also passes all 33, so it is eligible for the
   held-out judgment; float64 stays the default.
-- The (a) and (b) reruns under the amendment ran from the harness edits that became bf48e8b
-  (recorded as 6774c90, dirty); (c) ran at bf48e8b, clean.
+- The (a) and (b) reruns under the amendment ran from uncommitted harness edits that were committed
+  right after; (c) ran from a clean tree (run records kept privately).
 
 ### (a) Each piece alone: FAIL, 65 of 66 cases
 
-The first run (backend at 4e58f3e) passed 64 of 66. FSI under a +10 uA/cm2 step put a spike one
+The first run passed 64 of 66. FSI under a +10 uA/cm2 step put a spike one
 step apart at 378 ms. The cause was XLA's CPU backend fusing a*b + c into one rounding (FMA), so one
 Izhikevich step differed bitwise from NumPy in about 5 % of cells and the difference grew. Since
-47656c0 the CPU path caps XLA at AVX (no FMA). After that fix the cortex traces are bit-identical to
+the fix, the CPU path caps XLA at AVX (no FMA). After that fix the cortex traces are bit-identical to
 NumPy over 1 s (max |dv| = 0, 820 FSI spikes), and every kernel S is bit-identical too. The second run:
 
 - passing cells (32 of 33): max |dv| <= 1.9e-8 mV (STN, no input), max |dgate| <= 2.4e-10, spike step
@@ -195,7 +195,7 @@ they sit to each other. In both PD conditions all three agree for the whole 3 s.
 
 ### (c) Statistics over seeds: pass (float64 and float32)
 
-`parity/c_stats.py`, bf48e8b, 16 networks per side (base seed 2016, streams 0..15), 500 ms
+`parity/c_stats.py` (run records kept privately), 16 networks per side (base seed 2016, streams 0..15), 500 ms
 transient, 10 s analysed. Reference: numba. Judged: JAX float64 on the GPU; float32 reported.
 
 **Verdict: float64 33 of 33 equivalent, float32 33 of 33 equivalent; no inconclusive, no fail.**
@@ -220,7 +220,7 @@ backends shared the builder, so the backend-against-backend comparisons are unaf
 
 ### Speed
 
-`parity/speed.py`, bf48e8b, RTX 3070, 1 s of simulated time after a compile/warm-up run.
+`parity/speed.py` (run records kept privately), RTX 3070, 1 s of simulated time after a compile/warm-up run.
 Network-seconds simulated per wall-second:
 
 | batch | numba (2 CPU threads) | JAX f64, GPU | JAX f32, GPU |
