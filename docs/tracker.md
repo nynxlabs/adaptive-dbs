@@ -11,7 +11,7 @@ paper's pawtrace spec (`.pawtrace/papers/<paper>/spec.yaml`, private), never her
 | Ravivarapu intake (arXiv 2507.06326) | spec done: 101 items, 7 open questions; the item breakdown is held until the authors have seen it |
 | Nguyen intake | 75 candidate items from the group's code and follow-up paper (where they differ is held until the authors have seen it); waiting on a maintainer's review against ISCAS |
 | Mehregan intake | waiting on a maintainer's answers to a short interview |
-| Kumaravelu 2016 plant (clean-room, from the manuscript) | parked; results are held until the authors have seen them |
+| Kumaravelu 2016 plant (clean-room, from the manuscript) | paper-only rebuild in `plants/parkinsons/kumaravelu2016/`, with NumPy, numba and JAX/GPU backends held to one another (`PARITY.md`: pre-registered checks pass in float64 and float32); the maintainers ruled on its judgment calls (Dec 20-21 2026). Results against the paper's figures are held until the authors have seen them |
 | Kumaravelu 2016 model, run privately (the authors' model through a private port we never publish; numbers only, see `LICENSES.md`) | runs: the baselines and SEA-DBS pair with it and run end to end (smoke, Dec 7 2026); open gaps below. Next on it: Zhu et al. 2021's supervisory RBF controller (not started) |
 | Fleming 2020 circuit (the authors' GPL-3.0 code, linked, `extras/fleming2020/`) | in progress |
 | Fleming 2020 circuit as a closed-loop `Plant` (`extras/fleming2020/plant.py`, patch 0003) | done: amplitude control every 20 ms over a pipe to the authors' script, bounded memory (~1.1 GB at 130 s), cortical drive high/low; smoke on the real model passed (seed 0) |
