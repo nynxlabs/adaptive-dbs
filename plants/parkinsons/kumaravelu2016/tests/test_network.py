@@ -145,3 +145,28 @@ def test_candidates_are_off_by_default_and_do_what_the_ledger_says():
     assert (k["gpe_stn"]["tau_r"], k["gpe_stn"]["tau_d"]) == (1.1, 7.8)
     assert k["stn_gpi"]["kernel"] == "biexp" and k["stn_gpi"]["td"] == 1.5
     assert SYNAPSES["stn_gpi"]["kernel"] == "alpha"  # the module table is never mutated
+
+
+def _leaves(d, b):
+    """Every array of a nested dict of (B, ...) arrays, at network b."""
+    for k in sorted(d):
+        v = d[k]
+        if isinstance(v, dict):
+            yield from _leaves(v, b)
+        elif isinstance(v, np.ndarray) and v.ndim and v.shape[0] > b:
+            yield k, v[b]
+
+
+def test_seed_streams_repeat_the_same_networks():
+    """With seed_streams = n, network b + n is network b again: wiring, conductances, initial state."""
+    p = build({"state": "pd", "n_networks": 4, "seed_streams": 2}, 7)
+    for b in (0, 1):
+        for d in (p.W, p.g, p.st):
+            for (k, x), (_, y) in zip(_leaves(d, b), _leaves(d, b + 2)):
+                np.testing.assert_array_equal(x, y, err_msg=k)
+    # and the first n networks are the ones built without seed_streams
+    q = build({"state": "pd", "n_networks": 2}, 7)
+    for b in (0, 1):
+        for d_p, d_q in ((p.W, q.W), (p.g, q.g), (p.st, q.st)):
+            for (k, x), (_, y) in zip(_leaves(d_p, b), _leaves(d_q, b)):
+                np.testing.assert_array_equal(x, y, err_msg=k)

@@ -212,10 +212,15 @@ class Plant:
         self.n_step = 0
 
     def _seed_children(self) -> list:
-        """One SeedSequence per network; network b uses stream b % seed_streams (default: its own)."""
+        """One SeedSequence per network; network b uses stream b % seed_streams (default: its own).
+
+        Each network gets its own copy of its stream's SeedSequence. ``spawn()`` advances the object
+        it's called on, so handing networks b and b + seed_streams the same object would give the
+        second one different children: different wiring, conductances and initial state."""
         n = int(self.config["seed_streams"] or self.B)
         kids = np.random.SeedSequence(self.seed).spawn(n)
-        return [kids[b % n] for b in range(self.B)]
+        return [np.random.SeedSequence(kids[b % n].entropy, spawn_key=kids[b % n].spawn_key)
+                for b in range(self.B)]
 
     @property
     def t_ms(self) -> float:
