@@ -16,7 +16,7 @@ Several simulated circuits now run, each with tests and a README that says what 
 - the mean-field model of van Albada & Robinson (2009);
 - the network of Fleming, Dunn & Lowery (2020), run from its authors' own code through an opt-in GPL-3.0 module ([extras/fleming2020](extras/fleming2020/README.md)), with a JAX rewrite for GPUs [checked against the original](extras/fleming2020/twin/PARITY.md).
 
-The Fleming network runs behind the shared interface, so any controller that fits can drive it. The others have their own interfaces for now. There's also a toy plant for tests, which models nothing.
+The Kumaravelu and Fleming networks run behind the shared interface, so any controller that fits can drive them. The others have their own interfaces for now. There's also a toy plant for tests, which models nothing.
 
 **Controllers** (`controllers/parkinsons/`)
 
@@ -25,6 +25,16 @@ The Fleming network runs behind the shared interface, so any controller that fit
 - reinforcement learning: the structure of SEA-DBS (Ravivarapu et al., [arXiv:2507.06326](https://arxiv.org/abs/2507.06326)), not trained yet. The controllers of Mehregan et al. (2024), IEEE MobileCloud, and Nguyen et al. (2025), IEEE ISCAS, aren't built yet.
 
 **`adapters/`** pairs each controller with the circuits its signals line up with. [docs/tracker.md](docs/tracker.md) has the details and the open questions. Our pawtrace project for these papers (each paper's spec, its ledger and the gates it has to pass) is kept separately for now.
+
+## Compare your work with ours
+
+You don't need to know our code, and you don't need to share yours. [docs/compare.md](docs/compare.md) has a short example for each case: you have a controller, you have a simulated circuit, or you only have traces or a table of numbers. They run on a laptop in seconds:
+
+```bash
+git clone https://github.com/nynxlabs/rl-adaptive-dbs.git && cd rl-adaptive-dbs
+uv sync
+uv run python examples/your_controller.py
+```
 
 ## License
 
