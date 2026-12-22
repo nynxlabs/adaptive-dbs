@@ -1,0 +1,25 @@
+{
+  "format": "rl-adaptive-dbs-results/1",
+  "label": "Template: made-up numbers, as a paper's table gives them",
+  "controller": {"name": "my controller", "config": {"threshold": 0.5}},
+  "plant": {"name": "my plant", "config": {}},
+  "protocol": {"duration_s": 5.0},
+  "code": {"name": "my code", "version": "1.0"},
+  "precision": "unknown",
+  "metrics": {
+    "suppression": {
+      "units": "1",
+      "definition": "1 - mean(beta_power) / mean(beta_power) without stimulation, same plant and seed",
+      "mean": 0.42,
+      "sd": 0.05,
+      "n": 10
+    },
+    "time_on_fraction": {
+      "units": "1",
+      "definition": "share of the run with stimulation on",
+      "mean": 0.55,
+      "sd": 0.08,
+      "n": 10
+    }
+  }
+}

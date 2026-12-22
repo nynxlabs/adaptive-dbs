@@ -7,6 +7,9 @@ framework.
 A controller runs on a plant only where its signals and stimulation line up with that plant.
 Each side declares what it has or needs, and the adapter refuses a pair that doesn't fit.
 
+New here? [docs/compare.md](../docs/compare.md) starts from three short examples: your controller,
+your plant, or only your numbers.
+
 ## Pieces
 
 | Module | Holds |
@@ -15,6 +18,7 @@ Each side declares what it has or needs, and the adapter refuses a pair that doe
 | `pairing.py` | `check_pair` (lists every mismatch), `Adapter` (refuses mismatched pairs, then runs them), `Trace` |
 | `pulses.py` | `PulseClock`: pulse times from a stimulation state, phase kept across steps |
 | `metrics.py` | the shared metrics: biomarker mean and suppression against no stimulation, time-on fraction, mean frequency / amplitude while on, pulse rate, energy (Σ I²·PW per second over delivered pulses) |
+| `results.py` | result files with units, seeds, settings and code version, and the command that compares two of them ([docs/compare.md](../docs/compare.md)) |
 | `beta_arv.py` | the beta ARV readout from an LFP stream (Chebyshev band-pass centred on the spectral peak, rectified, averaged over an epoch), every detail a keyword; needs the `signal` extra (scipy) |
 | `beta_p2p.py` | the beta peak-to-peak readout of Join et al. 2026, streaming: causal windowed-sinc FIR band-pass (13-30 Hz), gain compensation, max - min over a sliding 1/13 s window; numpy only |
 | `join2026_panels.py` | the pawtrace panel entries for Join et al. 2026: the three scenarios (open and closed loop, iP controller, Holgado plant) and the iP / sampled-PI checks |

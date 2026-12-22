@@ -1,0 +1,183 @@
+{
+  "format": "rl-adaptive-dbs-results/1",
+  "label": "SingleThreshold on MockPlant",
+  "controller": {
+    "name": "SingleThreshold",
+    "config": {
+      "threshold_percentile": 50.0,
+      "calibrated_on": "a no-stimulation run on the scored seed"
+    }
+  },
+  "plant": {
+    "name": "MockPlant",
+    "config": {
+      "rate_hz": 1000.0,
+      "pop_rate_hz": 100.0,
+      "beta_off": 1.0,
+      "max_suppression": 0.8,
+      "freq_half_hz": 60.0,
+      "freq_hill": 2.0,
+      "drive_half": 1.5,
+      "pw_ref_ms": 0.06,
+      "lag_s": 0.2,
+      "process_noise": 0.05,
+      "measurement_noise": 0.02,
+      "pop_rate_base_hz": 20.0,
+      "pop_rate_gain_hz": 10.0,
+      "freq_range_hz": [
+        1.0,
+        250.0
+      ],
+      "amp_range": [
+        0.0,
+        5.0
+      ],
+      "pw_range_ms": [
+        0.02,
+        0.5
+      ],
+      "initial_stim": {
+        "frequency_hz": 130.0,
+        "amplitude": 2.0,
+        "pulse_width_ms": 0.06,
+        "on": false
+      }
+    }
+  },
+  "protocol": {
+    "duration_s": 5.0,
+    "discard_s": 0.0,
+    "control_period_s": 0.01
+  },
+  "code": {
+    "name": "rl-adaptive-dbs",
+    "version": "0.0.1",
+    "commit": null,
+    "note": "tests/test_examples.py reruns this and holds it to the code beside it"
+  },
+  "precision": "float64",
+  "metrics": {
+    "biomarker_mean": {
+      "units": "a.u.",
+      "definition": "mean of all samples of beta_power over the scored run",
+      "values": [
+        0.9700564331111069,
+        0.9529431497079615,
+        0.9666461303014675,
+        0.9758395997293549,
+        0.9813020465732599,
+        0.9872371200923692,
+        0.9649246428104561,
+        0.9596069656078297
+      ]
+    },
+    "suppression": {
+      "units": "1",
+      "definition": "1 - mean(beta_power) / mean(beta_power) without stimulation, same plant and seed",
+      "values": [
+        0.039901417906168635,
+        0.04046533410250275,
+        0.03936702771992173,
+        0.03775678521330439,
+        0.041619369225093794,
+        0.03393059272732235,
+        0.040868321711624134,
+        0.039310108285851575
+      ]
+    },
+    "time_on_fraction": {
+      "units": "1",
+      "definition": "share of the scored run with stimulation on and frequency, amplitude and width above 0",
+      "values": [
+        0.11200000000000002,
+        0.10800000000000001,
+        0.10600000000000001,
+        0.10200000000000001,
+        0.11400000000000002,
+        0.094,
+        0.11000000000000001,
+        0.11000000000000001
+      ]
+    },
+    "mean_frequency_hz": {
+      "units": "Hz",
+      "definition": "time-weighted mean frequency while stimulation is on",
+      "values": [
+        129.99999999999997,
+        130.0,
+        130.0,
+        130.0,
+        130.0,
+        130.0,
+        130.0,
+        130.0
+      ]
+    },
+    "mean_amplitude": {
+      "units": "mA (toy)",
+      "definition": "time-weighted mean amplitude while stimulation is on",
+      "values": [
+        2.0,
+        2.0,
+        2.0,
+        2.0,
+        2.0,
+        2.0,
+        2.0,
+        2.0
+      ]
+    },
+    "mean_pulse_width_ms": {
+      "units": "ms",
+      "definition": "time-weighted mean pulse width while stimulation is on",
+      "values": [
+        0.05999999999999999,
+        0.05999999999999999,
+        0.05999999999999999,
+        0.06,
+        0.059999999999999984,
+        0.05999999999999999,
+        0.059999999999999984,
+        0.059999999999999984
+      ]
+    },
+    "pulse_rate_hz": {
+      "units": "1/s",
+      "definition": "delivered pulses / length of the scored run",
+      "values": [
+        17.4,
+        17.2,
+        17.4,
+        15.8,
+        17.8,
+        16.0,
+        17.6,
+        17.2
+      ]
+    },
+    "energy_per_s": {
+      "units": "(mA (toy))^2*ms/s",
+      "definition": "sum of amplitude^2 * pulse width over delivered pulses / length of the scored run",
+      "values": [
+        4.175999999999998,
+        4.127999999999998,
+        4.175999999999998,
+        3.791999999999998,
+        4.272,
+        3.8400000000000007,
+        4.224000000000001,
+        4.127999999999998
+      ]
+    }
+  },
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ]
+}
