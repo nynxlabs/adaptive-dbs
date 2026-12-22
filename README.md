@@ -1,6 +1,6 @@
 # rl-adaptive-dbs
 
-A shared testbed for adaptive deep brain stimulation (DBS) controllers. We want reinforcement learning (RL) controllers and the conventional controllers they're measured against to run on the same simulated brain circuits, scored the same way, so their results can be compared directly.
+An open testbed for comparing adaptive deep brain stimulation (DBS) methods on simulated brain circuits, starting with Parkinson's disease. We want reinforcement learning (RL) controllers and the conventional controllers they're measured against to run on the same simulated brain circuits, scored the same way, so their results can be compared directly.
 
 ## Status
 
