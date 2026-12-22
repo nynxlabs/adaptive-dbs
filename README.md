@@ -6,23 +6,25 @@ A shared testbed for adaptive deep brain stimulation (DBS) controllers. We want 
 
 We're rebuilding this project from scratch, together with [pawtrace](https://github.com/nynxlabs/pawtrace), our pipeline for rebuilding and checking published computational research. An earlier version of this repository has been retired; this one starts over.
 
-No simulated circuit runs yet. The interfaces, the conventional baselines and a SEA-DBS skeleton run on a toy test plant that models nothing. We're starting with one simulated circuit and three published RL controllers:
+Several simulated circuits now run, each with tests and a README that says what comes from the paper and what we had to choose. They're rebuilds in progress: running isn't the same as matching the paper, and we don't claim that here.
 
-- **Circuit:** the cortex–basal ganglia–thalamus model of Kumaravelu, Brocker & Grill (2016), J Comput Neurosci, which we rebuild from the paper itself.
-- **RL controllers:**
-  - Mehregan et al. (2024), IEEE MobileCloud
-  - Nguyen et al. (2025), IEEE ISCAS
-  - Ravivarapu et al., SEA-DBS ([arXiv:2507.06326](https://arxiv.org/abs/2507.06326))
+**Circuits** (`plants/parkinsons/`)
 
-## What it will hold
+- the cortex–basal ganglia–thalamus network of Kumaravelu, Brocker & Grill (2016), rebuilt from the paper, on CPU (NumPy, numba) or GPU (JAX);
+- the delayed STN–GPe rate model of Nevado-Holgado, Terry & Bogacz (2010);
+- the delayed STN–GPe neural field of Detorakis et al. (2015);
+- the mean-field model of van Albada & Robinson (2009);
+- the network of Fleming, Dunn & Lowery (2020), run from its authors' own code through an opt-in GPL-3.0 module ([extras/fleming2020](extras/fleming2020/README.md)), with a JAX rewrite for GPUs [checked against the original](extras/fleming2020/twin/PARITY.md).
 
-- **`plants/`** — simulated circuits, each rebuilt from its paper, with tests and a record of where every parameter comes from.
-- **`controllers/parkinsons/rl/`** — the published RL controllers.
-- **`controllers/parkinsons/neuromorphic/`** — spiking and leaky integrate-and-fire (LIF) controllers, starting with the on-off and dual LIF controllers of Biswas & An (2024).
-- **`controllers/parkinsons/baselines/`** — conventional controllers: no stimulation, continuous DBS, and closed-loop rules such as threshold and proportional–integral control.
-- **`adapters/`** — the glue that lets each controller run on every circuit its signals line up with.
+The Fleming network runs behind the shared interface, so any controller that fits can drive it. The others have their own interfaces for now. There's also a toy plant for tests, which models nothing.
 
-Our pawtrace project for these papers (each paper's spec, its ledger and the gates it has to pass) is kept separately for now.
+**Controllers** (`controllers/parkinsons/`)
+
+- conventional: no stimulation, continuous DBS, threshold rules, and proportional and proportional–integral control;
+- from papers: the self-tuning controller of Fleming et al. (2020), the model-free controller of Join et al. (2026), the leaky integrate-and-fire (LIF) controllers of Biswas & An (2024), the adaptive dual controller of Grado et al. (2018), and the proportional field stimulation of Detorakis et al. (2015);
+- reinforcement learning: the structure of SEA-DBS (Ravivarapu et al., [arXiv:2507.06326](https://arxiv.org/abs/2507.06326)), not trained yet. The controllers of Mehregan et al. (2024), IEEE MobileCloud, and Nguyen et al. (2025), IEEE ISCAS, aren't built yet.
+
+**`adapters/`** pairs each controller with the circuits its signals line up with. [docs/tracker.md](docs/tracker.md) has the details and the open questions. Our pawtrace project for these papers (each paper's spec, its ledger and the gates it has to pass) is kept separately for now.
 
 ## License
 
