@@ -1,0 +1,136 @@
+# AGENTS.md
+
+Instructions for coding agents working in this repository, whoever you work for. People may find
+it useful too.
+
+## What this is
+
+A testbed for adaptive deep brain stimulation (DBS) controllers. Published brain-circuit models
+(**plants**) and published **controllers** are rebuilt from their papers, paired through one
+interface and scored the same way. It's research software for simulations, not a medical device.
+Start with [README.md](README.md).
+
+The value of this repository is that every number traces to a source and every rebuild shows how
+far its paper alone gets you. Code that works but breaks a rule below can't be used, so read
+[the rules](#rules-that-protect-the-science) before you open any paper or anyone's code.
+
+## Layout
+
+| Path | Holds |
+| --- | --- |
+| `adapters/` | the plant and controller interfaces, pairing, metrics, readouts, result files, scenario runners ([README](adapters/README.md)) |
+| `plants/parkinsons/<model>/` | simulated circuits, each with its README and tests |
+| `plants/mock/` | a toy plant for tests. It models nothing: never report a result from it |
+| `controllers/parkinsons/` | `baselines/`, `adc/`, `neuromorphic/`, `rl/` |
+| `extras/<name>/` | opt-in modules under their own license, such as `fleming2020/` (GPL-3.0). The core never imports them |
+| `examples/` | short examples that run in the tests |
+| `docs/` | [compare.md](docs/compare.md) (comparing your work with ours) and [tracker.md](docs/tracker.md) (status, open questions) |
+| `licenses.yaml`, `tools/licenses.py` | the license map and its checker, which renders [LICENSES.md](LICENSES.md) |
+
+## Set up and test
+
+```bash
+uv sync                               # Python 3.11+, CPU only
+uv run pytest -q                      # about two minutes; leaves out the slow simulations
+uv run python tools/licenses.py       # the license map is complete and follows the rules
+```
+
+- Run the tests next to what you changed first, for example
+  `uv run pytest -q plants/parkinsons/holgado2010`. `-m slow` runs the long simulations.
+- Some tests skip on their own: the GPU ones, and those that need our pawtrace project (paper
+  specs and gates), which is kept separately.
+- GPU packages are optional: `uv sync --group gpu`.
+- Write run outputs under `runs/`, which git ignores.
+
+## Adding a piece
+
+Every new piece comes with tests, a README or a README row, and a `licenses.yaml` entry **in the
+same commit**. For anything big, [ask first](https://github.com/nynxlabs/rl-adaptive-dbs/discussions).
+
+- **A plant** goes in `plants/parkinsons/<firstauthor><year>/`, with its tests beside it. Keep
+  every constant in `params.py` with the section, equation or table it comes from, and list in the
+  README what the paper leaves open and what you chose. To run controllers on it, give it the
+  `Plant` interface: [examples/your_plant.py](examples/your_plant.py) is the short version,
+  `plants/parkinsons/kumaravelu2016/controlled.py` a real one.
+- **A controller** goes in the matching folder under `controllers/parkinsons/`, with tests in
+  `tests/`. It declares what it reads and sets (`ControllerNeeds`):
+  [examples/your_controller.py](examples/your_controller.py). Required settings the paper doesn't
+  give stay required arguments. Don't invent a default.
+- **An adapter piece** (a readout, a metric, an action map, a scenario) goes in `adapters/`.
+  Controllers and plants never import each other: they meet in the adapter. State units
+  everywhere. Don't change an existing metric's meaning: add a new one.
+- **A license entry** goes in [licenses.yaml](licenses.yaml), whose header explains the fields.
+  Then run `uv run python tools/licenses.py --write`.
+
+Keep existing behaviour identical unless changing it is the point, and then say so.
+
+## Comparing results
+
+[docs/compare.md](docs/compare.md) has the result file format, the metric definitions and the
+command:
+
+```bash
+uv run python -m adapters.results compare A.json B.json
+```
+
+Every result needs its seeds, plant and controller settings, code version and float precision. An
+interval that includes 0 means "no clear difference", never "the same".
+
+## Rules that protect the science
+
+**1. Check a paper's row in [LICENSES.md](LICENSES.md) before you open it.** The "AI tools" column
+binds you:
+
+- `never`: don't open the paper, its PDF, or notes, figures or digitized data made from it, from
+  any copy. A person reads it and tells you what it says. Work only from that.
+- `allowed`: read an open copy (arXiv, PubMed Central, an open-access page), not a paywalled one, and
+  take facts. Quote briefly. Never commit a paper's
+  PDF, text or figures.
+- Not listed: check its license and the site's terms first. Many publishers forbid AI tools even
+  for people with a subscription or a library login. If you can't tell, ask the person you work
+  for. Don't look for another way in.
+
+**2. Other people's code comes in only as its license allows.** Small permissive pieces may be
+copied with their license text. Copyleft code stays outside and is linked from `extras/`. Code
+with no license stays out entirely. Pieces marked `excluded` in LICENSES.md are off limits, and some
+papers' code we don't open at any stage: if nothing says you may, ask.
+
+**3. Clean room, one stage at a time.** Each paper goes through three stages, in this order:
+
+1. **paper-only:** a best effort from the paper and its open supplement;
+2. **code:** what the authors' code adds, once the paper-only work is committed and frozen;
+3. **authors:** questions only they can answer.
+
+So don't open the authors' code, their repository, its README, a port or a model-database entry
+while a paper's first stage is open, not even to check one value. Whoever has read a paper's code
+can't write its paper-only version, and from the code stage on, one party reads the code and
+writes down facts while another, who hasn't seen it, writes ours. If you've seen the code by
+accident, say so at once. Watch your own web searches: they often land on repositories.
+
+**4. No value read off a plot without a person's check.** Numbers printed in text, tables or
+captions are fine. A number you got from a curve, bar or scatter plot, by eye or with a tool, is a
+draft until a person has checked it against the figure. No run, gate, tolerance or default may
+depend on it before then. Never mark one as checked yourself.
+
+**5. Write it down before you run it.** Before a run that's meant to answer something, commit the
+question, the metric, the pass criteria, the seeds, how many, and when you'll stop. Don't change
+them after seeing results. If you must, say so and use fresh seeds. Seeds used for exploring or
+tuning are never used for the final result ([tracker.md](docs/tracker.md) lists the ones we've used
+up).
+
+**6. Report what happened.** A failed gate, a null result or a rebuild that doesn't match its paper
+is a result: report it as clearly as a success, with the seeds and settings. Never loosen a
+tolerance, drop a seed or pick a reading to make something pass. Every number comes from a run
+someone can repeat, never from memory or from a model's text. When a paper leaves something out,
+describe the gap. Don't say its authors were wrong.
+
+**If a rule and your task collide, stop and ask.** Say what you did and didn't read.
+
+## Style
+
+- Docs say "we", in plain words and short paragraphs. nynxlabs is lowercase. Decisions are credited
+  to "the maintainers".
+- Match the code around you: small modules, plain dataclasses and protocols, docstrings that name
+  the source (paper, section, equation) and the units. No new framework or heavy dependency.
+- Small commits on one topic. Say in the pull request which AI tools you used and for what, and
+  which papers and code were read. The person sending it answers for every line.

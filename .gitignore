@@ -15,8 +15,6 @@ artifacts/
 # nynxlabs/rl-adaptive-dbs.pawtrace; paper PDFs stay local inside it. A folder in a worktree, a
 # symlink in a checkout whose clone lives elsewhere, so no trailing slash (that matches folders only)
 .pawtrace
-# agent notes are private: AGENTS.md is a local symlink into master's vault, never committed here
-AGENTS.md
 # extras: fetched upstream code (never committed), its builds, and run outputs
 extras/*/.upstream/
 extras/*/.venv/

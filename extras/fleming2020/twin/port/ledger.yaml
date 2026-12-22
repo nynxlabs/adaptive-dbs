@@ -2,7 +2,7 @@
 #
 # One entry per choice we made while porting the authors' NEURON / NMODL / PyNN code to JAX. The entry
 # schema is the pawtrace ledger's (.pawtrace/papers/fleming2020/ledger.yaml). This file sits under
-# extras/fleming2020/ because it cites the authors' code (AGENTS.md rule 4: code facts live only
+# extras/fleming2020/ because it cites the authors' code (code facts live only
 # here, never in the paper-side spec or ledger).
 #
 #   type: translation  we reproduce what NEURON does, as closely as the arithmetic allows
