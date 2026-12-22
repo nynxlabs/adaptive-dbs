@@ -211,8 +211,12 @@ JAX numbers are used for anything beyond a screen.
 
 Run once as pre-registered (base seed 2017, streams 0..15, reference numba). **JAX float32 on the
 GPU: 33 of 33 metrics equivalent, none inconclusive or failed.** float32 has matched the reference
-on data it never saw; whether it serves screens and sweeps is the maintainers' call, and float64
-stays the default.
+on data it never saw.
+
+**The maintainers' ruling (Dec 21 2026):** float32 for GPU screens and sweeps, float64 for anything
+frozen or published. float64 stays the code's default. The float32 checks covered the default
+configuration, so a setting that changes the dynamics a lot gets a short float32-against-float64
+check first.
 
 **The seed_streams fix.** (c) and the held-out judgment ran before the fix that makes `seed_streams`
 repeat the same networks: their PD + DBS networks were not the same networks as their PD ones. Both
