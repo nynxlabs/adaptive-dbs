@@ -613,8 +613,7 @@ So `panels.beta_healthy_pd` refuses a `healthy` config.
 These are from our workstation on 2026-11-06, with the panel's `paper_only` config: one steady state
 (seed 0, 1371 s), then DBS off and DBS on side by side, 4.8 s each (1680 s per run). The PSDs are in V²/Hz and use the 2.7 s after DBS onset.
 
-Our numbers, and how they compare with the paper, are held until the paper's authors have seen
-them.
+Results: not published yet.
 
 Seed 1 from the same seed-0 steady state was bit-identical (see "Seeds must enter the steady
 state" above), so we have **one independent seed**. More seeds need their own steady states:

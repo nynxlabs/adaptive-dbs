@@ -29,8 +29,8 @@ already includes it).
 
 Every non-`stated` item in the spec, checked by `tests/test_sea_dbs.py`. "Required field"
 means `SeaDbsConfig` won't construct without it. "Raises" means that reading, or the whole
-piece, raises `NotImplementedError` with the item id. `held` means the item's status is held
-until the paper's authors have seen it.
+piece, raises `NotImplementedError` with the item id. `held` means the item's status is not
+published yet.
 
 | Item | Status | Where | Handling |
 | --- | --- | --- | --- |

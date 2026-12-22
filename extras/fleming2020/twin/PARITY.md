@@ -682,8 +682,8 @@ pre-roll, `to_uV` 1000).
 - **NEURON development set: seeds 0-4.** Looked at before this was written (per-seed means and sds
   of the measures below, scored with the core's `measures()`). We use them to debug the twin runner.
 - **NEURON held-out set: seeds 5-9.** Not looked at per seed. What we have seen of them: the pooled
-  10-seed means in the brief that started this work (values held until the paper's authors have
-  seen them). They are judged once, below.
+  10-seed means in the brief that started this work (values not published yet). They are
+  judged once, below.
 - **Twin development: seeds 0-15** (steady-state keys 1000 + s, as every twin study), double-single,
   against NEURON 0-4. Development may fix bugs in the twin runner or its scoring. It may not change
   the twin's model code, the deltas, the metrics or the test.
@@ -785,8 +785,8 @@ inside their deltas, nothing to fix in the runner. Then the judgment, once.
 **The judgment: pass.** Twin seeds 100-131 (`f64+cableds`) against the held-out NEURON seeds 5-9,
 all 19 primary numbers equivalent (`heldout-ds/VERDICT-heldout.json`):
 
-The per-number twin and NEURON values are held until the paper's authors have seen them; the
-intervals here and below are twin minus NEURON.
+The per-number twin and NEURON values are not published yet; the intervals here and below
+are twin minus NEURON.
 
 The widest intervals relative to their deltas are the on-off and dual MSE (twin 1.5 and 1.4 points
 lower, 90 % intervals [-3.1, +0.1] and [-2.9, +0.1] against +-5) and the dual reset's MSE ([-9.1,

@@ -57,7 +57,7 @@ bitwise the same traces), scored by `compare_table2.py --scenarios s2` against t
 partial logs (seed 0, read-only, stopped by the maintainers' call at ~70 s) over the window both cover,
 0-64.3 s. NEURON gives one value; the twin gives one per seed.
 
-The per-controller values are held until the paper's authors have seen them.
+The per-controller values are not published yet.
 
 Full per-segment rows: `compare_table2.py` output (`runs/s2-vs-table2/compare.json`).
 
@@ -111,52 +111,52 @@ Unsealed with the float64 step (c) verdict (`runs/verdict-c/f64.json`: pass, 16 
 `selftuning.py summary --unseal ...` and `compare_table2.py --unseal ...`. Outputs are in
 `runs/table2-f64/scores/`.
 
-Held until the paper's authors have seen it.
+Results: not published yet.
 
 ## Exploratory re-scores (dec 14 2026)
 
-Held until the paper's authors have seen it.
+Results: not published yet.
 
 ## Paper-only pass 2 (filed dec 15 2026)
 
-Held until the paper's authors have seen it.
+Results: not published yet.
 
 ## Gap tests (pre-registered dec 15 2026)
 
-Held until the paper's authors have seen it.
+Not published yet.
 
 ### Gap tests: re-score results (G1-G3, dec 15 2026)
 
-Held until the paper's authors have seen it.
+Results: not published yet.
 
 ### Gap tests: rerun results (G4-G11, dec 16 2026)
 
-Held until the paper's authors have seen it.
+Results: not published yet.
 
 ### Gap tests: the 16-seed sweep (pre-registered dec 17 2026)
 
-Held until the paper's authors have seen it.
+Not published yet.
 
 ### Gap tests: the 16-seed sweep results (dec 18 2026)
 
-Held until the paper's authors have seen it.
+Results: not published yet.
 
 ### Gap tests: the paper-only readings and how each is tested
 
-Held until the paper's authors have seen it.
+Not published yet.
 
 ## Biswas & An 2024: gap tests (pre-registered dec 18 2026)
 
-Held until the paper's authors have seen it.
+Not published yet.
 
 ### Biswas & An 2024: gap-test results (dec 19 2026)
 
-Held until the paper's authors have seen it.
+Results: not published yet.
 
-### Biswas & An 2024: questions for the authors (from the gap tests)
+### Biswas & An 2024: open questions (from the gap tests)
 
-Held until the paper's authors have seen it.
+Not published yet.
 
 ## Biswas & An 2024: drive x ramp sensitivity map (pre-registered dec 19 2026)
 
-Held until the paper's authors have seen it.
+Not published yet.

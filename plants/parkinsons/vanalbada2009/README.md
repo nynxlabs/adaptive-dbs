@@ -29,4 +29,4 @@ Paper II, `ledger:` a gap we filled).
 
 ## How it compares with Paper II
 
-The fixed points and gains match. The spectral comparison is held until the authors have seen it.
+The fixed points and gains match. Spectral results are not published yet.

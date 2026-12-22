@@ -52,5 +52,4 @@ topographic bands on the block diagonal). We read the kernel widths on each popu
 [0, 1] (2.5 mm): that is the scale on which the printed Gaussian reproduces the paper's printed
 GPe-GPe norm (0.954 against 0.95). Every value cites its item in our pawtrace spec; the choices,
 the other readings the text allows (each still runnable through a `Params` switch) and their
-effect are in the spec's ledger. How our build compares with the paper is held until the
-authors have seen it.
+effect are in the spec's ledger. Results: not published yet.

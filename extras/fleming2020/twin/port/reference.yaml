@@ -135,7 +135,7 @@ tiers:
     name: "scenario 2 vs the stopped Table 2 run's NEURON logs (not pre-registered)"
     what: "twin float32, 8 seeds, 0.218 nA low drive, the selftuning branch's own controllers (off, self-tuning, P10, P40), scored over 0-64.3 s against NEURON seed 0's logs"
     command: "twin/.venv/bin/python twin/studies/selftuning.py run --scenarios s2 --seeds 8 --low 0.218 --duration-s 64.3 --dtype f32; twin/.venv/bin/python twin/studies/compare_table2.py --scenarios s2"
-    result: "held until the paper's authors have seen it"
+    result: "not published yet"
     status: done
     pointers: ["extras/fleming2020/twin/studies/README.md"]
 
@@ -145,7 +145,7 @@ tiers:
     command: "bash twin/studies/table2_queue.sh <paper-only selftuning checkout> f64 (float64: seeds 0-1, then 8-seed chunks 2-9 and 10-15, s2 low-drive seeds 0-3 in one chunk; sealed; float64 since dec 12, when float32 failed step (c): its partial f32 runs were set aside unscored in twin/runs/table2-f32-discarded-dec12); after (c): selftuning.py summary --unseal <verdict.json>; compare_table2.py --unseal <verdict.json> [in our job queue: GPU, low priority]"
     sealed: "runs stored but not scored until step (c) has a verdict (the maintainers' rule, dec 11): f32 pass -> unseal and score; f32 fail and f64 pass -> discard, rerun in f64; (c) fail -> discard, fix, rerun. Enforced: SEALED file + --unseal check"
     scoring: "Table 2's: every 20 ms step of 130 s, relative signed MSE as % of the same seed's DBS-off run (scenario 3 against scenario 1's), pulse power at Z(t); mean, sd and range over seeds next to the paper's printed Table 2. NEURON's partial Table 2 logs (seed 0) over 0-52.6 s (s1, s3) and 0-70.4 s (s2)"
-    result: "scored dec 14 2026 (float64, 16 seeds, unsealed with the step (c) float64 verdict); results held until the paper's authors have seen them"
+    result: "scored dec 14 2026 (float64, 16 seeds, unsealed with the step (c) float64 verdict); results not published yet"
     status: done
 
   - id: speed
