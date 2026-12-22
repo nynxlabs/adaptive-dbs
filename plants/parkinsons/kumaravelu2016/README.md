@@ -44,6 +44,12 @@ res["signal"]["gpi"]                          # population spike counts per 1 ms
   paper's Fig. 6, 8 and 11E
   (`timeout 3600 uv run python -m plants.parkinsons.kumaravelu2016.validate --out runs/k16_validate.json`).
 
+To pair the network with a controller, use `controlled.ControlledPlant(config, seed)`: the same
+network behind the shared interface ([adapters/README.md](../../../adapters/README.md)). It reports
+the GPi 7-35 Hz band power over the last 1 s, every 0.1 s, and accepts frequency, amplitude, pulse
+width and on/off. The measure is the paper's; reading it online is our choice, and so are the
+limits on what a controller may ask for.
+
 Speed and backends. `backend: "numba"` (default, `fast.py`) and `backend: "numpy"` (the
 reference path in `network.py`) run the same equations, parameters, update order and exact
 kernel propagation. `test_fast.py` holds them together: identical spike times and every state
@@ -73,6 +79,7 @@ robust only for "peak oscillatory frequencies".
 | `dbs.py` | pulse trains for STN DBS and cortical pulses | `dbs.*`, `ctxstim.*` |
 | `fast.py` | the compiled integrator (numba), held to the NumPy path | as `network.py` |
 | `jaxnet.py` | the JAX integrator (GPU, batched), held to the NumPy path | as `network.py` |
+| `controlled.py` | the network behind the shared `Plant` interface, for controllers | `out.band_power`, `out.spectrum` |
 | `panels.py` | pawtrace panel contracts for the exit gates | `out.*`, `claim.*` |
 | `analysis.py`, `run.py`, `validate.py` | outcome measures, `simulate()`, a comparison run | `out.*`, `psth.*` |
 
