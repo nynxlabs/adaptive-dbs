@@ -170,3 +170,58 @@ def test_seed_streams_repeat_the_same_networks():
         for d_p, d_q in ((p.W, q.W), (p.g, q.g), (p.st, q.st)):
             for (k, x), (_, y) in zip(_leaves(d_p, b), _leaves(d_q, b)):
                 np.testing.assert_array_equal(x, y, err_msg=k)
+
+
+def _pulses(calls, dt=0.01):
+    """(onset ms, width in steps) of every pulse of one train over [(duration ms, frequency[, pulse
+    width ms]), ...], configured call by call as Plant.step() does."""
+    pt, n0, x = PulseTrain(1, 300.0, 0.3), 0, []
+    for ms, hz, *width in calls:
+        n = int(round(ms / dt))
+        pt.configure({"freq_hz": hz, "width_ms": width[0] if width else 0.3}, n0 * dt)
+        x.append(pt.current((n0 + np.arange(n)) * dt, dt)[:, 0] > 0)
+        n0 += n
+    d = np.diff(np.concatenate([[0], np.concatenate(x).astype(int), [0]]))
+    on, off = np.flatnonzero(d > 0), np.flatnonzero(d < 0)
+    return [(round(a * dt, 2), int(b - a)) for a, b in zip(on, off)]
+
+
+@pytest.mark.parametrize("change_ms, last_onset", [
+    (100.0, 100.0),  # the 10 Hz pulse is due exactly at the change
+    (100.1, 100.0),  # it started 0.1 ms before the change
+])
+def test_frequency_change_keeps_the_pulse_due_or_in_progress(change_ms, last_onset):
+    """dbs.onset -> gap.dbs_onset: every pulse up to the change is delivered whole, and the next one
+    comes one new period after the last onset."""
+    got = _pulses([(change_ms, 10.0), (200.0 - change_ms, 50.0)])
+    want = [0.0] + [t for t in np.arange(last_onset, 200.0, 20.0) if t < 200.0]
+    assert [t for t, _ in got] == pytest.approx(want, abs=0.011)
+    assert all(29 <= w <= 30 for _, w in got)
+
+
+def test_frequency_change_one_step_after_an_onset_between_steps():
+    """130 Hz: the pulse due at 7.692 ms starts on the 7.70 ms step. A change at 7.70 ms, before
+    that step runs, must not lose it."""
+    got = _pulses([(7.7, 130.0), (42.3, 50.0)])
+    assert [t for t, _ in got] == pytest.approx([0.0, 7.7, 27.7, 47.7], abs=0.011)
+
+
+def test_frequency_change_long_after_a_pulse_keeps_the_phase():
+    assert [t for t, _ in _pulses([(150.0, 10.0), (200.0, 5.0)])] == pytest.approx([0.0, 100.0, 300.0], abs=0.011)
+
+
+def test_faster_frequency_when_the_next_pulse_is_overdue_pulses_at_once():
+    assert [t for t, _ in _pulses([(60.0, 10.0), (60.0, 50.0)])] == pytest.approx([0.0, 60.0, 80.0, 100.0], abs=0.011)
+
+
+def test_frequency_and_width_change_together_leaves_a_finished_pulse_off():
+    """The 0.3 ms pulse at 100.0 ms is over at 100.5; asking for 1 ms pulses then must not restart it."""
+    got = _pulses([(100.5, 10.0), (30.0, 50.0, 1.0)])
+    assert [t for t, _ in got] == pytest.approx([0.0, 100.0, 120.0], abs=0.011)
+    assert [w for _, w in got] == [30, 30, 100]
+
+
+def test_pulse_due_at_the_change_survives_round_off():
+    """60 Hz: the pulse due at the change at 250.0 ms is computed a hair later than the clock says."""
+    got = _pulses([(250.0, 60.0), (30.0, 40.0)])
+    assert got[-2:] == [(250.0, 30), (275.0, 30)]

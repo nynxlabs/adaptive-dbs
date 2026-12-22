@@ -2,8 +2,9 @@
 
 DBS: monophasic rectangular +300 uA/cm2, 0.3 ms, the same instants in every STN cell
 (dbs.waveform -> gap.dbs_waveform). The first pulse comes when a train starts; the train's
-phase carries over between Plant.step() calls, and a frequency change keeps the last pulse
-as the reference (dbs.onset -> gap.dbs_onset).
+phase carries over between Plant.step() calls, and a change to another frequency keeps the last
+pulse as the reference and doesn't lose it, even if it's due at the change (dbs.onset ->
+gap.dbs_onset). Switching off stops at once.
 """
 from __future__ import annotations
 
@@ -30,6 +31,7 @@ class PulseTrain:
         spec = spec or {}
         freq = np.broadcast_to(np.asarray(spec.get("freq_hz", 0.0), dtype=float), (self.n,))
         self.amp = np.broadcast_to(np.asarray(spec.get("amp", self.default_amp), dtype=float), (self.n,)).copy()
+        old_width = self.width
         self.width = np.broadcast_to(np.asarray(spec.get("width_ms", self.default_width), dtype=float), (self.n,)).copy()
         new_period = np.where(freq > 0, 1000.0 / np.where(freq > 0, freq, 1.0), np.inf)
         for b in range(self.n):
@@ -41,7 +43,12 @@ class PulseTrain:
                     # keep the phase: the next onset is one new period after the last onset
                     k = np.floor((t_now - self.origin[b]) / self.period[b] + 1e-9)
                     last = self.origin[b] + k * self.period[b]
-                    self.origin[b] = max(last + new_period[b], t_now)
+                    if t_now - last < old_width[b]:
+                        # that pulse is due now or still running: the train goes on from it
+                        # (last can exceed t_now by round-off)
+                        self.origin[b] = min(last, t_now)
+                    else:
+                        self.origin[b] = max(last + new_period[b], t_now)
                 # same frequency: the train continues unchanged
             else:
                 self.origin[b] = t_now  # train starts now with a pulse

@@ -163,3 +163,27 @@ def test_core_never_imports_jax():
             "build({'backend': 'numpy'}, 0).step(1.0); build({}, 0).step(1.0); "
             "assert 'jax' not in sys.modules, 'jax imported'")
     subprocess.run([sys.executable, "-c", code], check=True)
+
+
+@pytest.mark.parametrize("backend", [
+    {"backend": "numpy"}, {"backend": "numba"},
+    pytest.param(JAX, marks=needs_jax),
+])
+def test_pulse_due_at_a_frequency_change_fires_the_stn(backend):
+    """A pulse due exactly when a controller changes the frequency is delivered on every backend:
+    each DBS pulse evokes one STN spike (dbs.model), network 1 with no change as the control."""
+    p = build({"state": "pd", "n_networks": 2, **backend}, 3)
+    outs = [p.step(20.0, {"dbs": {"freq_hz": [50.0, 50.0]}}), p.step(5.0, {"dbs": {"freq_hz": [40.0, 50.0]}})]
+    t = np.concatenate([o["spikes"]["stn"]["t"] for o in outs])
+    net = np.concatenate([o["spikes"]["stn"]["net"] for o in outs])
+    n = [int(((net == b) & (t > 20.0) & (t < 23.0)).sum()) for b in (0, 1)]
+    assert n == [10, 10]
+
+
+@pytest.mark.parametrize("backend", [{"backend": "numba"}, pytest.param(JAX, marks=needs_jax)])
+def test_backends_agree_across_frequency_changes(backend):
+    """Changes while a pulse is due, running and over: the same currents, spikes and state as NumPy."""
+    steps = [(20.0, {"dbs": {"freq_hz": [50.0, 130.0]}}), (20.1, {"dbs": {"freq_hz": [100.0, 45.0]}}),
+             (15.0, {"dbs": {"freq_hz": [155.0, 180.0]}}), (10.0, {"dbs": {"freq_hz": [0.0, 60.0]}})]
+    cfg = {"state": "pd", "n_networks": 2, "record_v": True}
+    _assert_same(_run(cfg, {"backend": "numpy"}, steps), _run(cfg, backend, steps))
