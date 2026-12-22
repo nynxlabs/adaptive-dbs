@@ -1,12 +1,12 @@
-"""Subthalamic nucleus cells (Otsuka et al. 2004 model as printed in Table 5): stn.* items.
+"""Subthalamic nucleus cells (Otsuka et al. 2004 model as printed in Table 5).
 
 Cm dv/dt = -INa - IK - Ia - IL - IT - ICaK - Il - Isyn + Idbs; dx/dt = (x_inf - x)/tau_x;
 d[Ca]i/dt = -5.18e-6 (IL + IT) - 2e-3 [Ca]i.
 
 Table 5 prints r_inf (ICaK) and d2_inf (IL) as functions of vSTN although §2.3 calls ICaK
-calcium-dependent (stn.icak, stn.d2_gate). ``ca_gates`` picks the reading:
+calcium-dependent. ``ca_gates`` picks the reading:
 "voltage" = Table 5 literally; "calcium" = the same constants applied to [Ca]i with the
-half-point sign that makes them activation/inactivation in uM (gap.stn_ca_gates).
+half-point sign that makes them activation/inactivation in uM (our reading, the default).
 """
 from __future__ import annotations
 
@@ -15,25 +15,25 @@ from scipy.special import expit
 
 from .params import CM, STN
 
-# stn.ina
+# INa, Table 5
 def m_inf(v): return expit((v + 40.0) / 8.0)
 def tau_m(v): return 0.2 + 3.0 * expit(-(v + 53.0) / 0.7)
 def h_inf(v): return expit(-(v + 45.5) / 6.4)
 def tau_h(v): return 24.5 / (np.exp((v + 50.0) / 15.0) + np.exp(-(v + 50.0) / 16.0))
-# stn.ik
+# IK, Table 5
 def n_inf(v): return expit((v + 41.0) / 14.0)
 def tau_n(v): return 11.0 / (np.exp((v + 40.0) / 40.0) + np.exp(-(v + 40.0) / 50.0))
-# stn.ia
+# Ia, Table 5
 def a_inf(v): return expit((v + 45.0) / 14.7)
 def tau_a(v): return 1.0 + expit(-(v + 40.0) / 0.5)
 def b_inf(v): return expit(-(v + 90.0) / 7.5)
 def tau_b(v): return 200.0 / (np.exp((v + 60.0) / 30.0) + np.exp(-(v + 40.0) / 10.0))
-# stn.it
+# IT, Table 5
 def p_inf(v): return expit((v + 56.0) / 6.7)
 def tau_p(v): return 5.0 + 0.33 / (np.exp((v + 27.0) / 10.0) + np.exp(-(v + 102.0) / 15.0))
 def q_inf(v): return expit(-(v + 85.0) / 5.8)
 def tau_q(v): return 400.0 / (np.exp((v + 50.0) / 15.0) + np.exp(-(v + 50.0) / 16.0))
-# stn.il_ca
+# IL, Table 5
 def c_inf(v): return expit((v + 30.6) / 5.0)
 def tau_c(v): return 45.0 + 10.0 / (np.exp((v + 27.0) / 20.0) + np.exp(-(v + 50.0) / 15.0))
 def d1_inf(v): return expit(-(v + 60.0) / 7.5)
@@ -41,21 +41,21 @@ def tau_d1(v): return 400.0 + 500.0 / (np.exp((v + 40.0) / 15.0) + np.exp(-(v + 
 
 
 def d2_inf(v, ca, ca_gates: str):
-    """stn.d2_gate: Table 5 1/(1+exp((vSTN+0.1)/0.02)); 'calcium' reading 1/(1+exp(([Ca]i-0.1)/0.02))."""
+    """d2 gate of IL: Table 5 1/(1+exp((vSTN+0.1)/0.02)); 'calcium' reading 1/(1+exp(([Ca]i-0.1)/0.02))."""
     if ca_gates == "voltage":
         return expit(-(v + 0.1) / 0.02)
     return expit(-(ca - 0.1) / 0.02)
 
 
 def r_inf(v, ca, ca_gates: str):
-    """stn.icak: Table 5 1/(1+exp(-(vSTN+0.17)/0.08)); 'calcium' reading 1/(1+exp(-([Ca]i-0.17)/0.08))."""
+    """r gate of ICaK: Table 5 1/(1+exp(-(vSTN+0.17)/0.08)); 'calcium' reading 1/(1+exp(-([Ca]i-0.17)/0.08))."""
     if ca_gates == "voltage":
         return expit((v + 0.17) / 0.08)
     return expit((ca - 0.17) / 0.08)
 
 
 def e_ca(ca):
-    """stn.eca: 12.84 ln([Ca]o/[Ca]i) (natural log: gap.stn_eca_log)."""
+    """Table 5: 12.84 ln([Ca]o/[Ca]i) (natural log: our reading; the base is not printed)."""
     return STN["eca_k"] * np.log(STN["ca_o"] / np.maximum(ca, 1e-9))
 
 
@@ -63,7 +63,7 @@ _GATES = ("m", "h", "n", "a", "b", "p", "q", "c", "d1")
 
 
 def init_state(v: np.ndarray, ca_gates: str) -> dict[str, np.ndarray]:
-    """Gates at steady state for v, [Ca]i = 0.005 (stn.eca; gap.initial_conditions)."""
+    """Gates at steady state for v, [Ca]i = 0.005 (Table 5; starting at steady state is our choice)."""
     ca = np.full_like(v, STN["ca_i0"])
     st = {"v": v.copy(), "ca": ca}
     for g in _GATES:

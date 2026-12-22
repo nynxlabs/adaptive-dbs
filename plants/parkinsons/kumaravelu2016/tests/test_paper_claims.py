@@ -18,10 +18,10 @@ def rates():
     return out
 
 
-def test_gpe_rate_falls_in_pd(rates):  # claim.rate_gpe (§3.5, Fig. 6)
+def test_gpe_rate_falls_in_pd(rates):  # §3.5, Fig. 6
     assert rates["pd"]["gpe"] < rates["healthy"]["gpe"]
 
 
-def test_gpi_rate_rises_in_pd(rates):  # claim.rate_gpi
+def test_gpi_rate_rises_in_pd(rates):  # §3.5, Fig. 6
     assert rates["pd"]["gpi"] > rates["healthy"]["gpi"]
 

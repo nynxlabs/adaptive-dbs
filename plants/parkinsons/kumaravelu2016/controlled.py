@@ -3,16 +3,16 @@ can run on it (adapters/README.md). One network per plant, on the CPU.
 
 It wraps `network.Plant` and adds nothing to the model. What a controller reads:
 
-- `gpi_beta_power`, (spikes/s)^2: the paper's band power (out.band_power: 7-35 Hz) of the GPi
+- `gpi_beta_power`, (spikes/s)^2: the paper's band power (§2.7: 7-35 Hz) of the GPi
   spike spectrum (`analysis.population_spectrum`), over the last 1 s, every 0.1 s. The window, the
-  step and the tapers are the paper's (out.spectrum). Reading it online, as a controller's
+  step and the tapers are the paper's (§2.7). Reading it online, as a controller's
   input, is our testbed's choice: the paper computes it after the run.
 
 What a controller sets: frequency, amplitude (uA/cm2), pulse width, on/off. `LIMITS` are testbed
 bounds on what we let a controller ask for, not values from the paper. The stimulation starts off,
-at 130 Hz and the paper's pulse (dbs.model).
+at 130 Hz and the paper's pulse (§2.6).
 
-`reset` runs the 500 ms transient (gap.transient) and one full 1 s window without stimulation, so
+`reset` runs the 500 ms transient (our choice; the paper gives no value) and one full 1 s window without stimulation, so
 the first observation already has a sample. Time 0 is after that.
 """
 from __future__ import annotations

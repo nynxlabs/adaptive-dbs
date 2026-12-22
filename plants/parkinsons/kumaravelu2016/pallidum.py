@@ -1,4 +1,4 @@
-"""GPe and GPi cells (same ionic model, Tables 3-4): gpe.*, gpi.ionic.
+"""GPe and GPi cells (same ionic model, Tables 3-4).
 
 Cm dv/dt = -Il - IK - INa - IT - ICa - Iahp - Isyn + Iapp; dn/dt = 0.1 (n_inf - n)/tau_n;
 dh/dt = 0.05 (h_inf - h)/tau_h; dr/dt = (r_inf - r)/tau_r; dCA/dt = 1e-4 (-ICa - IT - 15 CA).
@@ -10,18 +10,18 @@ from scipy.special import expit
 
 from .params import CM, GP
 
-def m_inf(v): return expit((v + 37.0) / 10.0)                 # gpe.ina
-def h_inf(v): return expit(-(v + 58.0) / 12.0)                # gpe.ina
-def tau_h(v): return 0.05 + 0.27 * expit(-(v + 40.0) / 12.0)  # gpe.ina: 0.05 + 0.27/(1+exp(-(v+40)/-12))
-def n_inf(v): return expit((v + 50.0) / 14.0)                 # gpe.ik
-def tau_n(v): return 0.05 + 0.27 * expit(-(v + 40.0) / 12.0)  # gpe.ik
-def a_inf(v): return expit((v + 57.0) / 2.0)                  # gpe.it
-def r_inf(v): return expit(-(v + 70.0) / 2.0)                 # gpe.it
-def s_inf(v): return expit((v + 35.0) / 2.0)                  # gpe.ica
+def m_inf(v): return expit((v + 37.0) / 10.0)                 # INa, Table 3
+def h_inf(v): return expit(-(v + 58.0) / 12.0)                # INa, Table 3
+def tau_h(v): return 0.05 + 0.27 * expit(-(v + 40.0) / 12.0)  # INa, Table 3: 0.05 + 0.27/(1+exp(-(v+40)/-12))
+def n_inf(v): return expit((v + 50.0) / 14.0)                 # IK, Table 3
+def tau_n(v): return 0.05 + 0.27 * expit(-(v + 40.0) / 12.0)  # IK, Table 3
+def a_inf(v): return expit((v + 57.0) / 2.0)                  # IT, Table 3
+def r_inf(v): return expit(-(v + 70.0) / 2.0)                 # IT, Table 3
+def s_inf(v): return expit((v + 35.0) / 2.0)                  # ICa, Table 3
 
 
 def init_state(v: np.ndarray) -> dict[str, np.ndarray]:
-    """Gates at steady state for v; CA = 0 (gap.gp_ca_init)."""
+    """Gates at steady state for v; CA = 0 (our choice; the paper gives no value)."""
     return {"v": v.copy(), "h": h_inf(v), "n": n_inf(v), "r": r_inf(v), "ca": np.zeros_like(v)}
 
 

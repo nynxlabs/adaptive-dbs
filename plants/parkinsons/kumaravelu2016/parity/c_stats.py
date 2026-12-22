@@ -7,9 +7,9 @@ DBS. The three PD conditions run as one batch with seed_streams = 16 (network b 
 b % 16, as panels.fig11e_dbs does), so every condition has the same 16 networks.
 
 Primary metrics per network and condition:
-  1. mean rate (spikes/s per neuron): Str (all 20 MSNs, gap.str_rate_pooling), STN, GPe, GPi, TH, RS
+  1. mean rate (spikes/s per neuron): Str (all 20 MSNs), STN, GPe, GPi, TH, RS
   2. healthy and PD: 13-30 Hz power of the STN, GPe, GPi spectra (mean of per-neuron multitaper
-     spectra, analysis.population_spectrum, gap.spectrum_pooling)
+     spectra, analysis.population_spectrum)
   3. PD, PD + 20 Hz, PD + 130 Hz: GPi 7-35 Hz band power (analysis.band_power)
 Test: Delta = mean(JAX) - mean(reference), Welch 90 % CI (TOST at alpha 0.05). Equivalent when the
 whole CI lies inside +-delta; rates delta = max(10 % of the reference mean, 1.0 spikes/s); band

@@ -72,7 +72,7 @@ def sig(x):
 
 
 def xexp(x, k):
-    """x / (1 - exp(-x/k)) with its limit k at x = 0 (gap.msn_rate_singularities)."""
+    """x / (1 - exp(-x/k)) with its limit k at x = 0 (Table 6 rates; our choice)."""
     nz = x != 0.0
     xs = jnp.where(nz, x, 1.0)
     return jnp.where(nz, xs / -jnp.expm1(-xs / k), k)
@@ -91,7 +91,7 @@ def ctx_step(st: dict, p: dict, isyn, iext, dt):
 
 
 def gaba_step(s, v, dt):
-    """Striatal collateral GABA gate (syn.str_str -> gap.str_gaba_form), driven by the MSN's own v."""
+    """Striatal collateral GABA gate (Table 6), driven by the MSN's own v."""
     return s + dt * (2.0 * (1.0 + jnp.tanh(v / 4.0)) * (1.0 - s) - s / STR_TAU_I)
 
 
@@ -121,7 +121,7 @@ def str_step(st: dict, gm, isyn, dt, thr):
 
 
 def stn_step(st: dict, isyn, idbs, dt, thr, ca_calcium: bool):
-    """STN (stn.advance); ca_calcium picks the [Ca]i reading of r_inf and d2_inf (gap.stn_ca_gates)."""
+    """STN (stn.advance); ca_calcium picks the [Ca]i reading of r_inf and d2_inf (stn.py)."""
     v, ca = st["v"], st["ca"]
     eca = S_ECA_K * jnp.log(S_CA_O / jnp.maximum(ca, 1e-9))
     m, h, n, a, bb = st["m"], st["h"], st["n"], st["a"], st["b"]

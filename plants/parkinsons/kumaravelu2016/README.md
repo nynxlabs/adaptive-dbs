@@ -2,9 +2,8 @@
 
 A clean-room NumPy rebuild of the cortex-basal ganglia-thalamus network of Kumaravelu, Brocker &
 Grill (2016), *J Comput Neurosci* 40:207, doi 10.1007/s10827-016-0593-9, built from the PMC
-author manuscript (PMC4975943) only. Every parameter is a spec item in our pawtrace spec
-(`kumaravelu2016`: `spec.yaml`, readable view `SPEC.md`) with its section, and every value we had
-to choose is an entry in its ledger (`ledger.yaml`). Comments in the code name those ids.
+author manuscript (PMC4975943) only. Comments in the code name the section, table or figure each
+parameter comes from, and say so where the paper gives no value and we chose one.
 
 **Status:** the model runs on three backends (NumPy reference, numba, JAX) held to one another
 (`test_fast.py`, `test_jax.py`, `PARITY.md`). Results against the paper's figures are not
@@ -66,67 +65,64 @@ robust only for "peak oscillatory frequencies".
 
 ## What's implemented
 
-| Module | Contents | Spec items |
+| Module | Contents | Paper |
 | --- | --- | --- |
-| `params.py` | every constant, the healthy/PD table, defaults | all `parameter` items |
-| `cortex.py` | Izhikevich RS and FSI | `rs.*`, `fsi.*` |
-| `striatum.py` | MSN (dStr, idStr) and the collateral GABA gate | `msn.*`, `syn.str_str` |
-| `stn.py` | STN (Otsuka-type: Na, K, A, L, T, Ca-K, Ca dynamics) | `stn.*` |
-| `pallidum.py` | GPe and GPi | `gpe.*`, `gpi.*` |
-| `thalamus.py` | TH | `th.*` |
-| `synapses.py` | alpha and bi-exponential kernels with delays, exact propagation | `syn.*` |
-| `network.py` | seeded wiring (paper or fully random), integrator, `Plant` | `conn.*`, `model.*`, `sim.*` |
-| `dbs.py` | pulse trains for STN DBS and cortical pulses | `dbs.*`, `ctxstim.*` |
+| `params.py` | every constant, the healthy/PD table, defaults | Tables 1-11 |
+| `cortex.py` | Izhikevich RS and FSI | §2.1, Tables 7 and 9 |
+| `striatum.py` | MSN (dStr, idStr) and the collateral GABA gate | §2.2, Table 6 |
+| `stn.py` | STN (Otsuka-type: Na, K, A, L, T, Ca-K, Ca dynamics) | §2.3, Table 5 |
+| `pallidum.py` | GPe and GPi | §2.4, Tables 3-4 |
+| `thalamus.py` | TH | §2.5, Table 2 |
+| `synapses.py` | alpha and bi-exponential kernels with delays, exact propagation | §2.1-2.3, Tables 1-10 |
+| `network.py` | seeded wiring (paper or fully random), integrator, `Plant` | §2, Fig. 1 |
+| `dbs.py` | pulse trains for STN DBS and cortical pulses | §2.6, §3 |
 | `fast.py` | the compiled integrator (numba), held to the NumPy path | as `network.py` |
 | `jaxnet.py` | the JAX integrator (GPU, batched), held to the NumPy path | as `network.py` |
-| `controlled.py` | the network behind the shared `Plant` interface, for controllers | `out.band_power`, `out.spectrum` |
-| `panels.py` | pawtrace panel contracts for the exit gates | `out.*`, `claim.*` |
-| `analysis.py`, `run.py`, `validate.py` | outcome measures, `simulate()`, a comparison run | `out.*`, `psth.*` |
+| `controlled.py` | the network behind the shared `Plant` interface, for controllers | §2.7 |
+| `panels.py` | pawtrace panel contracts for the exit gates | Fig. 6, 8, 11E |
+| `analysis.py`, `run.py`, `validate.py` | outcome measures, `simulate()`, a comparison run | §2.7, §3 |
 
-## Conventions and interpretations (ledger ids)
+## Conventions and interpretations
 
 Where the manuscript is silent, ambiguous or contradicts itself, we chose a value and
-recorded why. On dec 20 2026 the maintainers ruled on the 24 judgment calls the review form
-listed, from the paper alone (a `ruling:` block on each ledger entry, with its reason and evidence);
+recorded why. On dec 20 2026 the maintainers ruled on the 24 judgment calls, from the paper alone;
 every ruling keeps the existing default, and five are marked coin flips. The ones that matter most
 for behaviour:
 
-- `gap.spike_summation`: synaptic kernels superpose over all presynaptic spikes, as So, Kent &
-  Grill 2012 made them ("additive synaptic effects"; `cite.so2012_summation`).
-- `gap.stn_ca_gates`, `gap.stn_d2_gate`: Table 5 writes ICaK's `r` and the L-type `d2` gates
+- Summation over spikes: synaptic kernels superpose over all presynaptic spikes, as So, Kent &
+  Grill 2012 made them ("additive synaptic effects").
+- STN calcium gates: Table 5 writes ICaK's `r` and the L-type `d2` gates
   as functions of voltage; §2.3 calls ICaK calcium-dependent. We use [Ca]i (an isolated STN
   cell then fires 5.3 spikes/s, inside the stated 2-10; the literal form gives 18.7).
-  `stn_ca_gates: "voltage"` switches back. Open question `q.otsuka_ca_gates`.
-- `gap.str_gaba_tau_i`: the MSN collateral decay `tau_i` has no value; 13 ms by convention
-  (the cited McCarthy et al. 2011 SI was not reachable). Open question `q.str_gaba_tau_i`.
-- `gap.stn_gp_uniform_range`, `gap.randomized_params`: only the means of the uniform
-  STN-GPe/GPi conductances are printed; we use +/-50%. Open question `q.uniform_range`.
-- `gap.deterministic_pattern`, `gap.gp_stn_receivers`: ring-neighbour wiring for the
-  deterministic projections; 5 of 10 GPe and GPi cells get STN input (Fig. 1B's two groups).
+  `stn_ca_gates: "voltage"` switches back. An open question.
+- Striatal GABA decay: Table 6's `tau_i` has no value; 13 ms by convention (the cited McCarthy et
+  al. 2011 SI was not reachable). An open question.
+- Uniform conductances: only the means of the uniform STN-GPe/GPi conductances are printed
+  (Tables 3-4); we use +/-50%. An open question.
+- Wiring pattern: ring-neighbour wiring for the deterministic projections; 5 of 10 GPe and GPi
+  cells get STN input (Fig. 1B's two groups).
 - Contradictions settled by rule: synapse kinetics from the Appendix A tables over the prose
-  (`gap.gpe_stn_kinetics`, `gap.stn_gpe_ampa_kinetics`, `gap.stn_gpi_kinetics`), delays from
-  Table 1 because §2.1 says so (`gap.dstr_gpi_delay`), two cortical inputs per STN cell for
-  NMDA as for AMPA (`gap.stn_nmda_fan_in`), the Table 6 kinetic gate for striatal GABA
-  (`gap.str_gaba_form`).
-- Numerical conventions: initial conditions (-65 mV +/-5 mV jitter, gates at steady state;
-  `gap.initial_conditions`), spike detection at an upward -20 mV crossing
-  (`gap.spike_detection`), 500 ms transient (`gap.transient`), no noise (`gap.noise`),
-  monophasic DBS pulses on all STN cells at once (`gap.dbs_waveform`).
+  (GPe-STN, STN-GPe AMPA, STN-GPi), delays from Table 1 because §2.1 says so (dStr-GPi), two
+  cortical inputs per STN cell for NMDA as for AMPA (§2.3), the Table 6 kinetic gate for striatal
+  GABA.
+- Numerical conventions, where the paper gives no value or leaves it open: initial conditions
+  (-65 mV +/-5 mV jitter, gates at steady state), spike detection at an upward -20 mV crossing,
+  500 ms transient, no noise, monophasic DBS pulses on all STN cells at once.
 
 ## Exit gates (pawtrace panels)
 
-"Matches the paper" means these gates pass. They were committed before any candidate run
-(`papers/kumaravelu2016/panels/`); each gate's `why` names the manuscript sentence or figure
-reading it rests on. Run: `timeout 1800 uv run pawtrace run fig6-rates [--config <name>]`
-(10 networks per condition, 10 s each after 500 ms, seed 2016; Fig. 8 reuses the Fig. 6 runs).
+"Matches the paper" means these gates pass. They were committed before any candidate run,
+and each names the manuscript sentence or figure reading it rests on. Run:
+`timeout 1800 uv run pawtrace run fig6-rates [--config <name>]` (10 networks per condition, 10 s
+each after 500 ms, seed 2016; Fig. 8 reuses the Fig. 6 runs).
 
 | Panel | Gates | Grounding |
 | --- | --- | --- |
-| `fig6-rates` (13) | Str/STN/GPe/GPi level, healthy and PD, within 1.5 (Str) or 3 spikes/s of the Fig. 6 model bars; PD vs healthy direction for each population; every BG rate < 40 | §3.5 directions, §5.2 bound, Fig. 6 by eye (`digitization/fig6/`) |
+| `fig6-rates` (13) | Str/STN/GPe/GPi level, healthy and PD, within 1.5 (Str) or 3 spikes/s of the Fig. 6 model bars; PD vs healthy direction for each population; every BG rate < 40 | §3.5 directions, §5.2 bound, Fig. 6 by eye |
 | `fig8-beta` (9) | PD 13-30 Hz power > healthy (STN, GPe, GPi); PD 17-23 Hz power above both 13-15 and 25-28 Hz flanks | §4.1, Fig. 9 "20Hz"; the paper's tapers give a +/-3 Hz bandwidth |
-| `fig11e-dbs` (10) | 10, 20, 35 Hz within 75-125 % of PD; 50 Hz within 25-65 %; 50 > 80 > 130 Hz; 130 Hz <= 30 %; 155 and 180 Hz <= 25 % and within 10 points; 130 Hz < 20 Hz | §4.3 windows, Fig. 11E by eye (`digitization/fig11e/`) |
+| `fig11e-dbs` (10) | 10, 20, 35 Hz within 75-125 % of PD; 50 Hz within 25-65 %; 50 > 80 > 130 Hz; 130 Hz <= 30 %; 155 and 180 Hz <= 25 % and within 10 points; 130 Hz < 20 Hz | §4.3 windows, Fig. 11E by eye |
 
-Two gates were tightened on nov 6 2026 (stricter only, the maintainers' OK; history in each gate):
+Two gates were tightened on nov 6 2026 (stricter only, the maintainers' OK):
 `level_healthy_Str` now needs 0.5-2.5 spikes/s, and Fig. 8 has two STN floors (>= 5.5 healthy,
 >= 9.0 PD, half of the Fig. 6 bars) that its three STN spectral gates now depend on.
 
@@ -143,5 +139,5 @@ one another, smoke). The slow checks of qualitative claims the paper states (`te
 - PSTH protocol panels (Figs. 2-5, 12), the Fig. 8D-I robustness runs, the Fig. 9C-D NMDA
   block, and the Fig. 10 per-neuron DBS rates.
 - No labelled candidate is adopted; that needs the maintainers. The open questions
-  (`q.alpha_scale`, `q.spike_summation`, `q.uniform_range`, `q.otsuka_ca_gates`,
-  `q.str_gaba_tau_i`) are the next step.
+  (the scale of the alpha kernel, summation over spikes, the range of the uniform conductances, the
+  STN calcium gates, the striatal `tau_i`) are the next step.

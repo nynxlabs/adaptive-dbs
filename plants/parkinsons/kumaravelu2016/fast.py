@@ -43,7 +43,7 @@ def _sig(x):
 
 @njit(cache=True, inline="always")
 def _xexp(x, k):
-    """x / (1 - exp(-x/k)) with its limit k at x = 0 (gap.msn_rate_singularities)."""
+    """x / (1 - exp(-x/k)) with its limit k at x = 0 (Table 6 rates; our choice)."""
     if x == 0.0:
         return k
     return x / -math.expm1(-x / k)

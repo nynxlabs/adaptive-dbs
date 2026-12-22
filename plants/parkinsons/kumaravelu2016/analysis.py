@@ -1,9 +1,9 @@
 """Outcome measures: firing rates, multitaper spike spectra, 7-35 Hz band power, PSTHs.
 
-out.spectrum: the paper used Chronux (1 s window, 0.1 s step, tapers [3 5]) on spike times.
+§2.7: the paper used Chronux (1 s window, 0.1 s step, tapers [3 5]) on spike times.
 We bin spikes at 1 ms, subtract each window's mean, and apply 5 DPSS tapers with NW = 3;
-the population spectrum averages the per-neuron spectra (out.spectrum_pooling ->
-gap.spectrum_pooling) or, with pooling="pooled", uses the summed train.
+the population spectrum averages the per-neuron spectra (our reading; the paper does not say how
+it pools) or, with pooling="pooled", uses the summed train.
 """
 from __future__ import annotations
 
@@ -24,7 +24,7 @@ def spike_counts(sp: dict, n_networks: int, t0: float, t1: float, bin_ms: float 
 
 
 def rates(sp: dict, n_networks: int, t0: float, t1: float) -> np.ndarray:
-    """Mean rate per cell (n_networks, 10) in spikes/s over [t0, t1) ms (out.firing_rate)."""
+    """Mean rate per cell (n_networks, 10) in spikes/s over [t0, t1) ms (§3.5, Fig. 6)."""
     out = np.zeros((n_networks, N_CELLS))
     m = (sp["t"] >= t0) & (sp["t"] < t1)
     np.add.at(out, (sp["net"][m], sp["cell"][m]), 1.0)
@@ -55,7 +55,7 @@ def spectrogram(x: np.ndarray, fs: float, win_s: float = 1.0, step_s: float = 0.
 
 def population_spectrum(sp: dict, n_networks: int, t0: float, t1: float, pooling: str = "mean",
                         win_s: float = 1.0, step_s: float = 0.1) -> tuple[np.ndarray, np.ndarray]:
-    """Time-averaged spike spectrum per network (freqs, (n_networks, n_freq)) (out.spectrum)."""
+    """Time-averaged spike spectrum per network (freqs, (n_networks, n_freq)) (§2.7)."""
     counts = spike_counts(sp, n_networks, t0, t1, 1.0) * 1000.0  # spikes/s per 1 ms bin
     if pooling == "pooled":
         counts = counts.sum(axis=1, keepdims=True)
@@ -64,14 +64,14 @@ def population_spectrum(sp: dict, n_networks: int, t0: float, t1: float, pooling
 
 
 def band_power(freqs: np.ndarray, psd: np.ndarray, lo: float = 7.0, hi: float = 35.0) -> np.ndarray:
-    """Integral of psd over [lo, hi] Hz (out.band_power)."""
+    """Integral of psd over [lo, hi] Hz (§2.7, §4.3)."""
     m = (freqs >= lo) & (freqs <= hi)
     return np.trapezoid(psd[..., m], freqs[m], axis=-1)
 
 
 def psth(sp: dict, pulse_times: np.ndarray, n_networks: int, pre_ms: float = 100.0, post_ms: float = 400.0,
          bin_ms: float = 1.0) -> tuple[np.ndarray, np.ndarray]:
-    """Peri-stimulus histogram (psth.protocol; window gap.psth_window): spikes/s per cell,
+    """Peri-stimulus histogram (§3; the window is our choice, the paper gives none): spikes/s per cell,
     averaged over every cell of every network and every pulse. Returns (bin starts, rate)."""
     edges = np.arange(-pre_ms, post_ms + bin_ms / 2, bin_ms)
     counts = np.zeros(edges.size - 1)

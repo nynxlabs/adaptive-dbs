@@ -1,6 +1,6 @@
 """Cortical cells: Izhikevich regular-spiking (RS) and fast-spiking interneurons (FSI).
 
-rs.equation / fsi.equation: dv/dt = 0.04 v^2 + 5 v + 140 - u - Isyn + Iext,
+§2.1, Appendix A: dv/dt = 0.04 v^2 + 5 v + 140 - u - Isyn + Iext,
 du/dt = a (b v - u); v >= 30 mV -> v = c, u += d. No capacitance term (§2.1).
 """
 from __future__ import annotations
@@ -9,7 +9,7 @@ import numpy as np
 
 
 def init_state(p: dict, shape: tuple[int, ...]) -> dict[str, np.ndarray]:
-    """v at the reset value c, u = b*v (gap.initial_conditions)."""
+    """v at the reset value c, u = b*v (our choice; the paper gives no values)."""
     v = np.full(shape, p["c"])
     return {"v": v, "u": p["b"] * v}
 

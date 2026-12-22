@@ -76,7 +76,7 @@ def test_jax_matches_numpy(extra):
     pytest.param(JAX, marks=needs_jax),
 ])
 def test_alpha_peak_norm_candidate(backend):
-    """cand.alpha_peak_norm: every alpha amplitude x e (so the kernel peaks at gbar_syn), nothing else."""
+    """candidate_alpha_peak_norm: every alpha amplitude x e (so the kernel peaks at gbar_syn), nothing else."""
     base = build({"backend": backend["backend"]}, 0)
     cand = build({"backend": backend["backend"], "candidate_alpha_peak_norm": True}, 0)
     np.testing.assert_allclose(cand.alpha.scale, base.alpha.scale * math.e, rtol=1e-15)
@@ -171,7 +171,7 @@ def test_core_never_imports_jax():
 ])
 def test_pulse_due_at_a_frequency_change_fires_the_stn(backend):
     """A pulse due exactly when a controller changes the frequency is delivered on every backend:
-    each DBS pulse evokes one STN spike (dbs.model), network 1 with no change as the control."""
+    each DBS pulse evokes one STN spike (§2.6), network 1 with no change as the control."""
     p = build({"state": "pd", "n_networks": 2, **backend}, 3)
     outs = [p.step(20.0, {"dbs": {"freq_hz": [50.0, 50.0]}}), p.step(5.0, {"dbs": {"freq_hz": [40.0, 50.0]}})]
     t = np.concatenate([o["spikes"]["stn"]["t"] for o in outs])

@@ -1,10 +1,10 @@
-"""Pulse trains for STN DBS (dbs.model) and cortical stimulation (ctxstim.pulse).
+"""Pulse trains for STN DBS (§2.6) and cortical stimulation (§3).
 
 DBS: monophasic rectangular +300 uA/cm2, 0.3 ms, the same instants in every STN cell
-(dbs.waveform -> gap.dbs_waveform). The first pulse comes when a train starts; the train's
-phase carries over between Plant.step() calls, and a change to another frequency keeps the last
-pulse as the reference and doesn't lose it, even if it's due at the change (dbs.onset ->
-gap.dbs_onset). Switching off stops at once.
+(our reading of §2.6). The first pulse comes when a train starts; the train's phase carries over
+between Plant.step() calls, and a change to another frequency keeps the last pulse as the
+reference and doesn't lose it, even if it's due at the change (our choice; the paper gives no
+onset or phase). Switching off stops at once.
 """
 from __future__ import annotations
 

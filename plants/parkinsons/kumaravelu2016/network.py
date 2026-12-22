@@ -11,7 +11,7 @@ ctx = rs+fsi (cortex.py), str = dstr+idstr (striatum.py), stn (stn.py), gp = gpe
 (pallidum.py), th (thalamus.py). Every synaptic input is a column of S (kernel state per
 synapse type and presynaptic cell, plus the striatal GABA gates); two matrix products give
 each cell's total conductance and conductance-weighted reversal, so
-Isyn = Gsum * v - GE (syn.current_form, gap.input_summation).
+Isyn = Gsum * v - GE (Tables 2-10; summing over inputs is our reading).
 """
 from __future__ import annotations
 
@@ -41,7 +41,7 @@ def _sl(group: str) -> slice:
 
 # ------------------------------------------------------------------ connectivity
 def _pick(rng: np.random.Generator, k: int, exclude: int | None = None) -> np.ndarray:
-    """k distinct presynaptic indices out of 10 (conn.random_draw -> gap.random_draw)."""
+    """k distinct presynaptic indices out of 10 (§2.1-2.2; without replacement is our reading)."""
     pool = np.array([j for j in range(N) if j != exclude])
     return rng.choice(pool, size=k, replace=False)
 
@@ -56,11 +56,11 @@ def _matrix(rows: list) -> np.ndarray:
 def connectivity(rng: np.random.Generator, mode: str) -> dict[str, np.ndarray]:
     """Weight matrices W[post, pre] (0/1) for one network, keyed by projection.
 
-    mode "paper": conn.stochastic_scope -- random intra-CTX and intra-Str wiring, the rest
-    deterministic (conn.deterministic_pattern -> gap.deterministic_pattern).
-    mode "random": every projection drawn at random with the same fan-in (conn.stochastic_variant).
+    mode "paper": §2 -- random intra-CTX and intra-Str wiring, the rest deterministic
+    (ring neighbours: our choice; the paper gives no pattern beyond Fig. 1B).
+    mode "random": every projection drawn at random with the same fan-in (§4.1, Fig. 8G-I).
     """
-    rec = list(GP_STN_RECEIVERS)  # gap.gp_stn_receivers
+    rec = list(GP_STN_RECEIVERS)  # §2.4, Fig. 1B (params.py)
 
     def ring(offsets):
         return _matrix([[(i + o) % N for o in offsets] for i in range(N)])
@@ -69,12 +69,12 @@ def connectivity(rng: np.random.Generator, mode: str) -> dict[str, np.ndarray]:
         return _matrix([_pick(rng, k, exclude=i if recurrent else None) for i in range(N)])
 
     w = {
-        "fsi_rs": rand(FAN_IN["fsi_rs"]),  # syn.fsi_rs: 4 random FSI
-        "rs_fsi": rand(FAN_IN["rs_fsi"]),  # syn.rs_fsi: 4 random RS
-        "dstr_dstr": rand(STR_GABA["fan_in"]["dstr"], recurrent=True),  # syn.str_str_fan_in
-        "idstr_idstr": rand(STR_GABA["fan_in"]["idstr"], recurrent=True),  # syn.str_str_fan_in
-        "idstr_gpe": np.ones((N, N)),  # syn.idstr_gpe: all idStr
-        "dstr_gpi": np.ones((N, N)),  # syn.dstr_gpi: all dStr
+        "fsi_rs": rand(FAN_IN["fsi_rs"]),  # Table 8: 4 random FSI
+        "rs_fsi": rand(FAN_IN["rs_fsi"]),  # Table 10: 4 random RS
+        "dstr_dstr": rand(STR_GABA["fan_in"]["dstr"], recurrent=True),  # §2.2, Table 6
+        "idstr_idstr": rand(STR_GABA["fan_in"]["idstr"], recurrent=True),  # §2.2, Table 6
+        "idstr_gpe": np.ones((N, N)),  # Table 3: all idStr
+        "dstr_gpi": np.ones((N, N)),  # Table 4: all dStr
     }
     if mode == "random":
         for name, k, recurrent in (("th_rs", 1, False), ("rs_dstr", 1, False), ("rs_idstr", 1, False),
@@ -86,14 +86,14 @@ def connectivity(rng: np.random.Generator, mode: str) -> dict[str, np.ndarray]:
         stn_gpi = [_pick(rng, FAN_IN["stn_gp"]) if i in rec else [] for i in range(N)]
     else:
         eye = np.eye(N)
-        w["th_rs"] = eye  # syn.th_rs: 1 TH -> 1 RS
-        w["rs_dstr"] = eye  # syn.rs_str: 1 RS -> 1 MSN
+        w["th_rs"] = eye  # Table 8: 1 TH -> 1 RS
+        w["rs_dstr"] = eye  # Table 6: 1 RS -> 1 MSN
         w["rs_idstr"] = eye
         w["rs_stn"] = ring((0, 1))  # STN i <- RS {i, i+1}
         w["gpe_stn"] = ring((0, 1))  # STN i <- GPe {i, i+1}
         w["gpe_gpe"] = ring((-1, 1))  # GPe i <- GPe {i-1, i+1}
         w["gpe_gpi"] = ring((0, 1))  # GPi i <- GPe {i, i+1}
-        w["gpi_th"] = eye  # syn.gpi_th: 1 GPi -> 1 TH
+        w["gpi_th"] = eye  # Table 2: 1 GPi -> 1 TH
         # receiver k <- STN {2k, 2k+1}: every STN cell reaches one GPe and one GPi receiver
         pairs = {r: [2 * k, 2 * k + 1] for k, r in enumerate(rec)}
         stn_gpe = stn_gpi = [pairs.get(i, []) for i in range(N)]
@@ -120,7 +120,7 @@ class Plant:
         self.seed = int(seed)
         self.dt = float(cfg["dt"])
         self.B = int(cfg["n_networks"])
-        state = dict(STATES[cfg["state"]])  # state.params
+        state = dict(STATES[cfg["state"]])  # Table 11
         state.update({k: v for k, v in cfg["overrides"].items() if k in state})
         self.state_params = state
         self.syn = syn = synapses_for(cfg)  # the faithful table unless a candidate flag is on
@@ -131,16 +131,16 @@ class Plant:
         ws = [connectivity(r, cfg["connectivity"]) for r in conn_rngs]
         self.W = {k: np.stack([w[k] for w in ws]) for k in ws[0]}
 
-        # per-cell conductances of the STN -> GPe/GPi synapses (gap.stn_gp_uniform_range)
+        # per-cell conductances of the STN -> GPe/GPi synapses (width: our choice, see params.py)
         hw = float(cfg["uniform_halfwidth"])
         u_gpe = np.stack([r.uniform(1 - hw, 1 + hw, N) for r in conn_rngs])
         u_gpi = np.stack([r.uniform(1 - hw, 1 + hw, N) for r in conn_rngs])
         self.g = {}
         for name, s in syn.items():
             if name == "rs_dstr":
-                g = state["gcostr_direct"]  # state.params
+                g = state["gcostr_direct"]  # Table 11
             elif name == "gpe_gpe":
-                g = state["ggege"]  # state.params
+                g = state["ggege"]  # Table 11
             elif name.startswith("stn_gpe"):
                 g = s["g_mean"] * u_gpe
             elif name == "stn_gpi":
@@ -149,11 +149,11 @@ class Plant:
                 g = s["g"]
             self.g[name] = np.broadcast_to(np.asarray(g, dtype=float), (self.B, N)).copy()
         if "g_cosn_nmda" in cfg["overrides"]:
-            self.g["rs_stn_nmda"][:] = cfg["overrides"]["g_cosn_nmda"]  # state.nmda_block
+            self.g["rs_stn_nmda"][:] = cfg["overrides"]["g_cosn_nmda"]  # §4.1, Fig. 9C-D
 
         # cell parameters of the stacked groups
         self.ctx_p = {k: np.repeat([RS[k], FSI[k]], N) for k in ("a", "b", "c", "d")} | {"v_peak": RS["v_peak"]}
-        self.gp_iapp = np.repeat([I_APP_GPE, I_APP_GPI], N)  # gpe.iapp, gpi.iapp
+        self.gp_iapp = np.repeat([I_APP_GPE, I_APP_GPI], N)  # Tables 3-4
 
         # synapses: kernel families, delay buffer, and the input matrices
         self.alpha = KernelSet("alpha", [syn[n] for n in self.alpha_names], N, self.B, self.dt, cfg["synapse_summation"])
@@ -164,8 +164,8 @@ class Plant:
         self.hist = SpikeHistory(max_delay, (self.B, N_TOTAL))
         self._assemble()
 
-        self.dbs = PulseTrain(self.B, DBS["amp"], DBS["width_ms"])  # dbs.model
-        self.ctx = PulseTrain(self.B, CTX_STIM["amp"], CTX_STIM["width_ms"])  # ctxstim.pulse
+        self.dbs = PulseTrain(self.B, DBS["amp"], DBS["width_ms"])  # §2.6
+        self.ctx = PulseTrain(self.B, CTX_STIM["amp"], CTX_STIM["width_ms"])  # §3
         self.reset()
 
     def _assemble(self) -> None:
@@ -180,7 +180,7 @@ class Plant:
             block = self.g[name][:, :, None] * self.W[W_OF[name]]
             mg[:, rows, k * N:(k + 1) * N] = block
             mge[:, rows, k * N:(k + 1) * N] = s["E"] * block
-        c0 = len(names) * N  # striatal GABA gates: syn.str_str, gap.str_gaba_n
+        c0 = len(names) * N  # striatal GABA gates: Table 6, ggaba = 0.1/N with N = fan-in
         for j, p in enumerate(("dstr", "idstr")):
             rows = slice(OFFSET[p], OFFSET[p] + N)
             block = STR_GABA["g_total"] / STR_GABA["fan_in"][p] * self.W[f"{p}_{p}"]
@@ -192,7 +192,7 @@ class Plant:
 
     # -------------------------------------------------------------- public API
     def reset(self) -> None:
-        """Back to the initial conditions of this seed (gap.initial_conditions)."""
+        """Back to the initial conditions of this seed (our choice; the paper gives no values)."""
         cfg = self.config
         jit = float(cfg["v0_jitter_mv"])
         rngs = [np.random.default_rng(c.spawn(2)[1]) for c in self._seed_children()]
@@ -227,7 +227,7 @@ class Plant:
         return self.n_step * self.dt
 
     def set_synapse_g(self, name: str, value) -> None:
-        """Change a synapse's g during a run (e.g. state.nmda_block: set_synapse_g('rs_stn_nmda', 0))."""
+        """Change a synapse's g during a run (e.g. the NMDA block of §4.1: set_synapse_g('rs_stn_nmda', 0))."""
         self.g[name][:] = value
         self._assemble()
 
@@ -237,8 +237,8 @@ class Plant:
         stim: {"dbs": X, "ctx": X}, X = None (off), a pulse-train dict {"freq_hz", "amp",
         "width_ms"} (scalars or one value per network), or an array of injected current per
         time step, shape (n_steps,), (n_steps, B) or (n_steps, B, cells). "dbs" goes to every
-        STN cell (dbs.model); "ctx" to every RS and FSI cell (ctxstim.pulse,
-        gap.ctxstim_targets). A pulse train keeps its phase across calls (gap.dbs_onset).
+        STN cell (§2.6); "ctx" to every RS and FSI cell (§3; our reading). A pulse train keeps
+        its phase across calls (our choice; the paper gives no onset or phase).
 
         Returns {"t_start_ms", "t_end_ms", "spikes": {pop: {"t", "net", "cell"}}} plus
         {"v": {pop: (n_samples, B, 10)}, "v_dt_ms"} when config["record_v"] is on.
@@ -368,7 +368,7 @@ class Plant:
                 stn.advance(st["stn"], isyn[:, sl["stn"]], i_dbs[j], dt, ca_gates)
                 pallidum.advance(st["gp"], isyn[:, sl["gp"]], self.gp_iapp, dt)
                 thalamus.advance(st["th"], isyn[:, sl["th"]], I_APP_TH, dt)
-                for gname in HH_GROUPS:  # gap.spike_detection: upward crossing of the threshold
+                for gname in HH_GROUPS:  # our choice, the paper gives no value: upward crossing of the threshold
                     s_ = sl[gname]
                     spk[:, s_] = (v[:, s_] < thr) & (st[gname]["v"] >= thr)
                 self.n_step += 1

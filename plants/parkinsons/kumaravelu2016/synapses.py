@@ -1,15 +1,15 @@
 """Synaptic kernels with transmission delays.
 
-syn.alpha:          S(t) = gbar * ((t - ta)/tau) * exp(-(t - ta)/tau)
-syn.biexponential:  S(t) = gbar * f * (exp(-(t - ta)/tau_d) - exp(-(t - ta)/tau_r)), f normalises the peak
+alpha (§2.1):   S(t) = gbar * ((t - ta)/tau) * exp(-(t - ta)/tau)
+biexp (§2.3):   S(t) = gbar * f * (exp(-(t - ta)/tau_d) - exp(-(t - ta)/tau_r)), f normalises the peak
 where ta = presynaptic spike time + td. The kernels are propagated exactly between time steps
 (linear state equations), so their shape does not depend on dt.
 
-Summation over spikes (syn.spike_summation -> gap.spike_summation): "sum" adds every arrival
-(linear superposition); "last" restarts the kernel at each arrival.
+Summation over spikes (the paper does not say): "sum", the default, adds every arrival (linear
+superposition, as So, Kent & Grill 2012 did); "last" restarts the kernel at each arrival.
 A KernelSet holds the kernel state of every (synapse type, presynaptic cell) pair of one kernel
-family; the postsynaptic conductance is g * (W @ S) (syn.current_form, syn.input_summation ->
-gap.input_summation), assembled for all synapses at once in network.py.
+family; the postsynaptic conductance is g * (W @ S) (Tables 2-10; summing over
+inputs is our reading), assembled for all synapses at once in network.py.
 """
 from __future__ import annotations
 
@@ -19,20 +19,20 @@ import numpy as np
 
 
 def biexp_peak_factor(tau_r: float, tau_d: float) -> float:
-    """syn.biexponential: f = 1 / (exp(-(tp-td)/tau_d) - exp(-(tp-td)/tau_r)),
+    """Peak normalisation of §2.3: f = 1 / (exp(-(tp-td)/tau_d) - exp(-(tp-td)/tau_r)),
     tp - td = tau_d*tau_r/(tau_d - tau_r) * ln(tau_d/tau_r)."""
     t_peak = tau_d * tau_r / (tau_d - tau_r) * math.log(tau_d / tau_r)
     return 1.0 / (math.exp(-t_peak / tau_d) - math.exp(-t_peak / tau_r))
 
 
 def alpha_kernel(t: np.ndarray, gbar: float, tau: float) -> np.ndarray:
-    """syn.alpha for one spike arriving at t = 0 (zero before)."""
+    """Alpha kernel (§2.1) for one spike arriving at t = 0 (zero before)."""
     t = np.asarray(t, dtype=float)
     return np.where(t >= 0, gbar * (t / tau) * np.exp(-np.maximum(t, 0) / tau), 0.0)
 
 
 def biexp_kernel(t: np.ndarray, gbar: float, tau_r: float, tau_d: float) -> np.ndarray:
-    """syn.biexponential for one spike arriving at t = 0 (zero before)."""
+    """Bi-exponential kernel (§2.3) for one spike arriving at t = 0 (zero before)."""
     t = np.asarray(t, dtype=float)
     tp = np.maximum(t, 0)
     f = biexp_peak_factor(tau_r, tau_d)

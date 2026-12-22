@@ -1,17 +1,16 @@
 """Panel contracts for pawtrace: fn(config, seed) -> {series_name: series}.
 
 Each contract runs the paper's protocol with n_seeds networks side by side (seed streams
-derived from ``seed``) and returns the means the gates check. Panel YAMLs:
-papers/kumaravelu2016/panels/*.yaml.
+derived from ``seed``) and returns the means the gates check.
 
 config keys (all optional):
   plant         dict passed to build() on top of the panel's own keys (e.g. a candidate flag)
-  duration_ms   analysed time per network (sim.duration_rates: 10 s)
-  transient_ms  skipped at the start (gap.transient)
-  n_seeds       networks per condition (sim.duration_rates: 10)
+  duration_ms   analysed time per network (Fig. 6 and 11 captions: 10 s)
+  transient_ms  skipped at the start (our choice; the paper gives no value)
+  n_seeds       networks per condition (Fig. 6 and 11 captions: 10)
   freqs_hz      DBS frequencies for fig11e
   ctx_hz        cortical pulses during the rate/spectrum runs (0 = off; 1 = the §3 protocol,
-                candidate reading cand.fig6_ctx_protocol of out.firing_rate_protocol)
+                a labelled reading: the paper does not say if Fig. 6 ran with it)
 
 Results are cached under runs/k16_cache/ keyed by the config, the seed and a hash of the
 plant's source files, so the Fig. 6 and Fig. 8 panels share one simulation.
@@ -76,7 +75,7 @@ def _state_run(state: str, o: dict, seed: int) -> dict:
                        o["duration_ms"], stim, transient_ms=o["transient_ms"])
         n = o["n_seeds"]
         r = res["rates"]
-        rates = {"str": float(np.concatenate([r["dstr"], r["idstr"]], axis=1).mean()),  # gap.str_rate_pooling
+        rates = {"str": float(np.concatenate([r["dstr"], r["idstr"]], axis=1).mean()),  # all 20 MSNs (our reading of Fig. 6)
                  **{p: float(r[p].mean()) for p in ("stn", "gpe", "gpi", "th", "rs")}}
         spectra = {}
         for p in ("stn", "gpe", "gpi"):
@@ -126,7 +125,7 @@ def fig11e_dbs(config: dict, seed: int) -> dict[str, Any]:
                        o["duration_ms"], {"dbs": {"freq_hz": np.repeat(freqs, n)}},
                        transient_ms=o["transient_ms"])
         f, s = population_spectrum(res["spikes"]["gpi"], n * k, res["t0_ms"], res["t1_ms"])
-        power = band_power(f, s).reshape(k, n)  # out.band_power
+        power = band_power(f, s).reshape(k, n)  # §2.7, §4.3
         return power
     power = _cached("dbs", {**o, "freqs": freqs, "seed": seed}, go)
     base = power[freqs.index(0.0)]

@@ -1,4 +1,4 @@
-"""Network structure against the spec, determinism, stimulation, and a short smoke run."""
+"""Network structure against the paper, determinism, stimulation, and a short smoke run."""
 import numpy as np
 import pytest
 
@@ -11,7 +11,7 @@ from plants.parkinsons.kumaravelu2016.params import POPULATIONS
 @pytest.mark.parametrize("mode", ["paper", "random"])
 def test_fan_in_matches_spec(mode):
     w = connectivity(np.random.default_rng(3), mode)
-    fan_in = {  # syn.* items: inputs per postsynaptic cell
+    fan_in = {  # §2.1-2.5, Tables 2-10: inputs per postsynaptic cell
         "th_rs": 1, "fsi_rs": 4, "rs_fsi": 4, "rs_dstr": 1, "rs_idstr": 1, "dstr_dstr": 3, "idstr_idstr": 4,
         "rs_stn": 2, "gpe_stn": 2, "gpe_gpe": 2, "idstr_gpe": 10, "gpe_gpi": 2, "dstr_gpi": 10, "gpi_th": 1,
     }
@@ -19,7 +19,7 @@ def test_fan_in_matches_spec(mode):
         assert (w[name].sum(axis=1) == k).all(), name
     for name in ("dstr_dstr", "idstr_idstr", "gpe_gpe"):  # no self-connections
         assert np.diag(w[name]).sum() == 0, name
-    for name in ("stn_gpe", "stn_gpi"):  # conn.gp_stn_receivers: 5 cells get 2 STN inputs, 5 get none
+    for name in ("stn_gpe", "stn_gpi"):  # §2.4, Fig. 1B: 5 cells get 2 STN inputs, 5 get none
         rows = w[name].sum(axis=1)
         assert sorted(rows) == [0] * 5 + [2] * 5, name
 
@@ -36,7 +36,7 @@ def test_states_set_table11_values():
     assert np.all(p.g["rs_dstr"] == 0.026) and np.all(p.g["rs_idstr"] == 0.07) and np.all(p.g["gpe_gpe"] == 0.5)
     for name, mean in (("stn_gpe_ampa", 0.15), ("stn_gpe_nmda", 0.001), ("stn_gpi", 0.15)):
         g = p.g[name]
-        assert np.all((g >= 0.5 * mean) & (g <= 1.5 * mean)), name  # gap.stn_gp_uniform_range
+        assert np.all((g >= 0.5 * mean) & (g <= 1.5 * mean)), name  # +/-50 % is our choice
 
 
 def test_unknown_config_key_is_an_error():
@@ -102,10 +102,10 @@ def test_smoke_200ms_finite_with_dbs():
             assert np.all(np.isfinite(arr))
     assert out2["t_start_ms"] == pytest.approx(100.0) and out2["t_end_ms"] == pytest.approx(200.0)
     stn_sp = out2["spikes"]["stn"]
-    # claim.dbs_one_spike_per_pulse: 130 Hz for 100 ms = 13 pulses -> about 13 spikes per STN cell
+    # §2.6: 130 Hz for 100 ms = 13 pulses -> about 13 spikes per STN cell
     per_cell = np.bincount(stn_sp["cell"][stn_sp["net"] == 1], minlength=10)
     assert np.all(np.abs(per_cell - 13) <= 1), per_cell
-    # the cortical pulse at t = 100 ms makes every RS cell fire (supra-threshold, ctxstim.pulse)
+    # the cortical pulse at t = 100 ms makes every RS cell fire (supra-threshold, §3)
     rs = out2["spikes"]["rs"]
     assert set(rs["cell"][(rs["t"] < 105.0)]) == set(range(10))
 
@@ -120,7 +120,7 @@ def test_simulate_helper_outputs():
 
 
 def test_isolated_stn_fires_2_to_10_hz():
-    """stn.spontaneous (§2.3), with the adopted calcium reading of the Table 5 gates (gap.stn_ca_gates)."""
+    """Spontaneous STN firing (§2.3), with the adopted calcium reading of the Table 5 gates."""
     dt, v = 0.01, np.full((1, 10), -65.0) + np.linspace(-5, 5, 10)
     st = stn.init_state(v, "calcium")
     zero = np.zeros((1, 10))
@@ -137,11 +137,11 @@ def test_isolated_stn_fires_2_to_10_hz():
 def test_candidates_are_off_by_default_and_do_what_the_ledger_says():
     from plants.parkinsons.kumaravelu2016.params import SYNAPSES, make_config, synapses_for
     assert synapses_for(make_config({})) == SYNAPSES  # the faithful table
-    a = synapses_for(make_config({"candidate_alpha_no_tau": True}))  # cand.alpha_no_tau
+    a = synapses_for(make_config({"candidate_alpha_no_tau": True}))
     assert a["th_rs"]["gbar"] == pytest.approx(0.43 * 5) and a["gpe_stn"]["gbar"] == 0.3
-    g = synapses_for(make_config({"candidate_syn_scale": "g_only"}))  # cand.syn_g_only
+    g = synapses_for(make_config({"candidate_syn_scale": "g_only"}))
     assert all(s["gbar"] == 1.0 for s in g.values())
-    k = synapses_for(make_config({"candidate_kinetics": "text"}))  # cand.prose_kinetics
+    k = synapses_for(make_config({"candidate_kinetics": "text"}))  # §2.3-2.4
     assert (k["gpe_stn"]["tau_r"], k["gpe_stn"]["tau_d"]) == (1.1, 7.8)
     assert k["stn_gpi"]["kernel"] == "biexp" and k["stn_gpi"]["td"] == 1.5
     assert SYNAPSES["stn_gpi"]["kernel"] == "alpha"  # the module table is never mutated
@@ -191,8 +191,8 @@ def _pulses(calls, dt=0.01):
     (100.1, 100.0),  # it started 0.1 ms before the change
 ])
 def test_frequency_change_keeps_the_pulse_due_or_in_progress(change_ms, last_onset):
-    """dbs.onset -> gap.dbs_onset: every pulse up to the change is delivered whole, and the next one
-    comes one new period after the last onset."""
+    """Our choice (the paper gives no onset or phase): every pulse up to the change is
+    delivered whole, and the next one comes one new period after the last onset."""
     got = _pulses([(change_ms, 10.0), (200.0 - change_ms, 50.0)])
     want = [0.0] + [t for t in np.arange(last_onset, 200.0, 20.0) if t < 200.0]
     assert [t for t, _ in got] == pytest.approx(want, abs=0.011)

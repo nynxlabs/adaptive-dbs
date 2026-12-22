@@ -1,8 +1,8 @@
-"""Striatal medium spiny neurons (dStr and idStr share this model): msn.* items, Table 6.
+"""Striatal medium spiny neurons (dStr and idStr share this model), §2.2 and Table 6.
 
 Cm dv/dt = -Il - IK - INa - Im - Igaba - Icostr; dx/dt = alpha_x (1 - x) - beta_x x.
-The collateral GABA gate dS/dt = 2(1 + tanh(v/4))(1 - S) - S/tau_i (syn.str_str) lives here
-too because it is driven by the presynaptic MSN's own voltage (gap.str_gaba_presyn).
+The collateral GABA gate dS/dt = 2(1 + tanh(v/4))(1 - S) - S/tau_i (Table 6) lives here
+too because it is driven by the presynaptic MSN's own voltage (our reading; the paper does not say).
 """
 from __future__ import annotations
 
@@ -12,23 +12,23 @@ from .params import CM, MSN, STR_GABA
 
 
 def _xexp(x: np.ndarray, k: float) -> np.ndarray:
-    """x / (1 - exp(-x/k)), with its limit k at x = 0 (msn.rate_singularities -> gap.msn_rate_singularities)."""
+    """x / (1 - exp(-x/k)), with its limit k at x = 0 (Table 6 rates; our choice)."""
     x = np.asarray(x, dtype=float)
     return np.divide(x, -np.expm1(-x / k), out=np.full(x.shape, float(k)), where=x != 0)
 
 
-# msn.ina
+# INa, Table 6
 def alpha_m(v): return 0.32 * _xexp(v + 54.0, 4.0)          # 0.32 (54+v)/(1 - exp((-v-54)/4))
 def beta_m(v): return 0.28 * _xexp(-(v + 27.0), 5.0)        # 0.28 (v+27)/(exp((v+27)/5) - 1)
 def alpha_h(v): return 0.128 * np.exp((-v - 50.0) / 18.0)
 def beta_h(v): return 4.0 / (1.0 + np.exp((-v - 27.0) / 5.0))
-# msn.ik
+# IK, Table 6
 def alpha_n(v): return 0.032 * _xexp(v + 52.0, 5.0)         # 0.032 (52+v)/(1 - exp((-v-52)/5))
 def beta_n(v): return 0.5 * np.exp((-v - 57.0) / 40.0)
-# msn.im
+# Im, Table 6
 def alpha_p(v): return 3.209e-4 * _xexp(v + 30.0, 9.0)      # 3.209e-4 (30+v)/(1 - exp((-v-30)/9))
 def beta_p(v): return 3.209e-4 * _xexp(-(v + 30.0), 9.0)    # -3.209e-4 (30+v)/(1 - exp((v+30)/9))
-# syn.str_str
+# collateral GABA gate, Table 6
 def g_gaba(v): return 2.0 * (1.0 + np.tanh(v / 4.0))
 
 
@@ -38,7 +38,7 @@ def _steady(alpha, beta, v):
 
 
 def init_state(v: np.ndarray) -> dict[str, np.ndarray]:
-    """Gates at steady state for v (gap.initial_conditions); GABA gate 0."""
+    """Gates at steady state for v (our choice; the paper gives no values); GABA gate 0."""
     return {
         "v": v.copy(),
         "m": _steady(alpha_m, beta_m, v),
@@ -50,7 +50,7 @@ def init_state(v: np.ndarray) -> dict[str, np.ndarray]:
 
 
 def advance(st: dict[str, np.ndarray], gm: float, i_syn: np.ndarray, dt: float) -> None:
-    """One forward-Euler step in place. gm: M-current conductance of the state (state.params)."""
+    """One forward-Euler step in place. gm: M-current conductance of the state (Table 11)."""
     v, m, h, n, p = st["v"], st["m"], st["h"], st["n"], st["p"]
     i_ion = (
         MSN["gl"] * (v - MSN["El"])

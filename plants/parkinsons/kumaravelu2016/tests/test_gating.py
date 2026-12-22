@@ -29,7 +29,7 @@ approx = lambda x: pytest.approx(x, rel=1e-6, abs=1e-12)
     (thalamus.m_inf, -37.0, 0.5), (thalamus.h_inf, -41.0, 0.5), (thalamus.p_inf, -60.0, 0.5),
     (thalamus.r_inf, -84.0, 0.5), (thalamus.a_h, -46.0, 0.128),
     (thalamus.tau_h, -46.0, 5.959219601416558), (thalamus.tau_r, -25.0, 4.35),
-    # Table 6 (MSN), including the removable 0/0 points (gap.msn_rate_singularities)
+    # Table 6 (MSN), including the removable 0/0 points
     (striatum.alpha_m, -50.0, 2.024930184792738), (striatum.alpha_m, -54.0, 1.28),
     (striatum.beta_m, -20.0, 0.6415292030865769), (striatum.beta_m, -27.0, 1.4),
     (striatum.alpha_h, -50.0, 0.128), (striatum.beta_h, -27.0, 2.0),
@@ -44,7 +44,7 @@ def test_gate_values(fn, v, want):
 
 
 def test_stn_calcium_gates_and_eca():
-    # stn.icak / stn.d2_gate: both readings put their half-point where the printed constants say
+    # ICaK and d2 gates (Table 5): both readings put their half-point where the printed constants say
     assert float(stn.r_inf(np.array(-0.17), None, "voltage")) == approx(0.5)
     assert float(stn.d2_inf(np.array(-0.1), None, "voltage")) == approx(0.5)
     assert float(stn.r_inf(None, np.array(0.17), "calcium")) == approx(0.5)
@@ -52,21 +52,21 @@ def test_stn_calcium_gates_and_eca():
     # calcium reading: r activates and d2 inactivates as [Ca]i rises
     assert stn.r_inf(None, np.array(0.3), "calcium") > 0.5 > stn.r_inf(None, np.array(0.05), "calcium")
     assert stn.d2_inf(None, np.array(0.3), "calcium") < 0.5 < stn.d2_inf(None, np.array(0.05), "calcium")
-    # stn.eca with the natural log (gap.stn_eca_log)
+    # Table 5: ECa with the natural log (our reading)
     assert float(stn.e_ca(np.array(0.005))) == approx(165.62598256699712)
 
 
 def test_th_potassium_uses_h():
-    # th.ik: gK (0.75 (1 - h))^4 (v - EK); at h = 0.2, v = 0: 5 * 0.1296 * 75
+    # IK (Table 2): gK (0.75 (1 - h))^4 (v - EK); at h = 0.2, v = 0: 5 * 0.1296 * 75
     st = {"v": np.array([0.0]), "h": np.array([0.2]), "r": np.array([0.0])}
     assert float(thalamus.currents(st)["k"][0]) == approx(5 * 0.12960000000000008 * 75)
 
 
 def test_synaptic_kernels():
-    # syn.alpha peaks at t = tau with gbar/e
+    # the alpha kernel (§2.1) peaks at t = tau with gbar/e
     assert float(synapses.alpha_kernel(np.array(5.0), 0.43, 5.0)) == approx(0.43 / math.e)
     assert float(synapses.alpha_kernel(np.array(-1.0), 0.43, 5.0)) == 0.0
-    # syn.biexponential: f normalises the peak to gbar (f by hand for 0.4 / 7.7 ms)
+    # the bi-exponential kernel (§2.3): f normalises the peak to gbar (f by hand for 0.4 / 7.7 ms)
     assert synapses.biexp_peak_factor(0.4, 7.7) == approx(1.2403596542265043)
     t = np.linspace(0, 20, 200001)
     for tr, td in ((0.4, 7.7), (0.5, 2.49), (2.0, 90.0), (2.0, 67.0)):

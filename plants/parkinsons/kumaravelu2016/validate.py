@@ -3,8 +3,8 @@
     timeout 3600 uv run python -m plants.parkinsons.kumaravelu2016.validate --out runs/k16_validate.json
 
 Parts (each writes its results into the JSON as it finishes):
-  rates      healthy vs PD, n seeds side by side: rates (claim.rate_*), spectra peaks (claim.peak_*)
-  rates_ctx  the same with 1 Hz cortical pulses on (ctxstim.pulse), the validation protocol of §3
+  rates      healthy vs PD, n seeds side by side: rates (§3.5), spectra peaks (§4.1)
+  rates_ctx  the same with 1 Hz cortical pulses on, the validation protocol of §3
   dbs        PD with STN DBS at several frequencies: GPi 7-35 Hz power, % of the 0 Hz run (Fig. 11E)
 """
 from __future__ import annotations

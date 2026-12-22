@@ -13,7 +13,7 @@ from .params import N_CELLS, POPULATIONS
 def simulate(config: dict[str, Any] | None, seed: int, duration_ms: float, stim: dict | None = None,
              transient_ms: float = 500.0, bin_ms: float = 1.0) -> dict[str, Any]:
     """Build a plant, run transient_ms + duration_ms, and keep the last duration_ms
-    (sim.transient -> gap.transient).
+    (the transient is our choice; the paper gives no value).
 
     Returns:
       "spike_times": {pop: [[times of cell c of network b] for c] for b}, ms from the plant start
