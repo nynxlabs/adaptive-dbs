@@ -22,7 +22,7 @@ concurrency:
 jobs:
   dispatch:
     name: Dispatch docs mirror
-    if: github.repository == 'nynxlabs/rl-adaptive-dbs'
+    if: contains(fromJSON('["nynxlabs/adaptive-dbs", "nynxlabs/rl-adaptive-dbs"]'), github.repository)  # the second name is from before the Dec 2026 rename
     runs-on: ubuntu-latest
     timeout-minutes: 5
     env:

@@ -49,7 +49,7 @@ def _signal():
     try:
         import scipy.signal as ss
     except ImportError as e:  # pragma: no cover - depends on the environment
-        raise ImportError("the beta ARV readout needs scipy: install rl-adaptive-dbs[signal]") from e
+        raise ImportError("the beta ARV readout needs scipy: install adaptive-dbs[signal]") from e
     return ss
 
 

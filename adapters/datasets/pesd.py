@@ -4,7 +4,7 @@ Lowery 2020 circuit. Linked, never vendored: clone it yourself (about 770 MB),
 
     git clone https://github.com/Brain-Inspired-AI-Lab/Parkinson-Electrophysiological-Signal-Dataset-PESD.git
 
-and point `root` at the clone (default `~/.cache/rl-adaptive-dbs/pesd/repo`, or `$PESD_ROOT`).
+and point `root` at the clone (default `~/.cache/adaptive-dbs/pesd/repo`, or `$PESD_ROOT`).
 
 Layout (as found at commit f976b8b, 2025-05-29): `Parkinson_Data/seed_<n>/` and
 `Healthy_Data/seed_<n>/`, each with `STN_LFP.mat` (a neo Block saved by PyNN: one analog signal,
@@ -31,7 +31,7 @@ import numpy as np
 
 from adapters.beta_arv import BetaArv, peak_frequency
 
-DEFAULT_ROOT = Path(os.environ.get("PESD_ROOT", Path.home() / ".cache" / "rl-adaptive-dbs" / "pesd" / "repo"))
+DEFAULT_ROOT = Path(os.environ.get("PESD_ROOT", Path.home() / ".cache" / "adaptive-dbs" / "pesd" / "repo"))
 GROUPS = {"parkinsonian": "Parkinson_Data", "healthy": "Healthy_Data"}
 FS_HZ = 2000.0
 SAMPLES_PER_CALL = 41      # 40 samples per 20 ms plus the chunk's repeated sample

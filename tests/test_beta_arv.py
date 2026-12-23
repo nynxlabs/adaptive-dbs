@@ -137,7 +137,7 @@ def test_call_ends_drop_calls_past_the_recording():
 # ---------------------------------------------------------------- PESD controller trace
 
 # A local clone of the dataset (adapters/datasets/pesd.py: $PESD_ROOT or the default cache path).
-PESD = Path(os.environ.get("PESD_ROOT", Path.home() / ".cache/rl-adaptive-dbs/pesd/repo")) / "Parkinson_Data" / "seed_1004"
+PESD = Path(os.environ.get("PESD_ROOT", Path.home() / ".cache/adaptive-dbs/pesd/repo")) / "Parkinson_Data" / "seed_1004"
 
 
 @pytest.mark.skipif(not (PESD / "STN_LFP.mat").exists() or not (PESD / "controller_beta_values.csv").exists(),

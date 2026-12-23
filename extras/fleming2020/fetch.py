@@ -2,7 +2,7 @@
 # Copyright (c) 2026 nynxlabs LLC
 """Fetch Fleming, Dunn & Lowery (2020)'s model code from the authors' official GPL-3.0 repository.
 
-The code is never committed to rl-adaptive-dbs. This script clones it at install time, pinned to
+The code is never committed to adaptive-dbs. This script clones it at install time, pinned to
 one commit, into ``extras/fleming2020/.upstream/`` (gitignored), checks the commit and the
 LICENSE, and applies our patches from ``patches/``. It records a hash of the patches it applied
 (``.upstream/.applied-patches.json``), so a changed patch is re-applied to a checkout that's

@@ -1,5 +1,5 @@
 {
-  "format": "rl-adaptive-dbs-results/1",
+  "format": "adaptive-dbs-results/1",
   "label": "SingleThreshold on MockPlant",
   "controller": {
     "name": "SingleThreshold",
@@ -50,7 +50,7 @@
     "control_period_s": 0.01
   },
   "code": {
-    "name": "rl-adaptive-dbs",
+    "name": "adaptive-dbs",
     "version": "0.0.1",
     "commit": null,
     "note": "tests/test_examples.py reruns this and holds it to the code beside it"

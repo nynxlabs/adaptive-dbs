@@ -1,6 +1,6 @@
 # Licenses
 
-rl-adaptive-dbs is a hub: it brings together models, controllers and techniques from other
+adaptive-dbs is a hub: it brings together models, controllers and techniques from other
 people's research. We don't need to own all of it. **Each piece keeps its own license**, and we
 credit its authors. Our own code is Apache-2.0, Copyright (c) 2026 nynxlabs LLC
 ([LICENSE](LICENSE), [NOTICE](NOTICE)).
@@ -47,7 +47,7 @@ tests fail if this table is stale or a piece breaks the rules above.
 <!-- licenses-table:start -->
 | Piece | Kind | Mode | License | AI tools | Credit / source |
 |---|---|---|---|---|---|
-| rl-adaptive-dbs (plants, controllers, adapters, baselines, recipes, tests) | code | own | Apache-2.0 |  | nynxlabs LLC · `.` |
+| adaptive-dbs (plants, controllers, adapters, baselines, recipes, tests) | code | own | Apache-2.0 |  | nynxlabs LLC · `.` |
 | Kumaravelu 2016 cortex-basal ganglia-thalamus plant (clean-room rebuild) | plant | own | Apache-2.0 (paper: publisher-copyright) | allowed | Model: Kumaravelu, Brocker & Grill (2016), J Comput Neurosci. Our implementation, written from the paper. · `plants/parkinsons/kumaravelu2016/` |
 | Kumaravelu et al. ModelDB code (model 206232) and its GitHub mirror | code | excluded | none |  | Kumaravelu, Brocker & Grill · `https://modeldb.science/206232` · until: the rights holders grant use in writing; Run privately (the maintainers, Dec 7 2026): we run the model on our own machines through a private Python port we never publish, and publish only numbers from those runs, credited as Kumaravelu, Brocker & Grill 2016, ModelDB 206232. Nothing derived from its code is in this repository. |
 | Detorakis 2015 delayed neural field STN-GPe plant | plant | own | Apache-2.0 (paper: CC-BY-4.0) | allowed | Model: Detorakis, Chaillet, Palfi & Senova (2015), Front Neurosci 9:237 (CC BY 4.0). Our implementation, written from the paper; the options labelled code.* restate facts read from the authors' code (code.detorakis2015), none of it copied. · `plants/parkinsons/detorakis2015/` |
@@ -76,7 +76,7 @@ tests fail if this table is stale or a piece breaks the rules above.
 | Bayesian adaptive dual controller (Grado, Johnson & Netoff 2018) | controller | own | Apache-2.0 (paper: CC-BY-4.0) | allowed | Method: Grado, Johnson & Netoff (2018), PLoS Comput Biol 14(12):e1006606 (CC BY 4.0). Our implementation, written from the paper; adapters/grado2018.py runs it on the van Albada plant. · `controllers/parkinsons/adc/` |
 | Grado et al. ModelDB code (model 247310) | code | excluded | none |  | Grado, Johnson & Netoff · `https://modeldb.science/247310` · until: the rights holders grant use in writing |
 | Fleming, Dunn & Lowery 2020 model code | code | linked | GPL-3.0 |  | Fleming, Dunn & Lowery · `https://github.com/John-E-Fleming/Parkinsons_Cortical_Basal_Ganglia_Network_Model` · The first author's own repository (companion code to the paper, per its readme); its LICENSE is byte-identical to the FSF GPL-3.0 text. Fetched at install time, pinned to commit ab1d9da, for the opt-in extras/fleming2020 module only; never copied into this repo. |
-| Fleming 2020 model runner (opt-in module rl-adaptive-dbs-fleming2020) | code | extra | GPL-3.0 |  | nynxlabs LLC glue around Fleming, Dunn & Lowery (2020)'s GPL-3.0 code: fetch, install, two patches, runner, pawtrace panel entries. Install with `bash extras/fleming2020/install.sh`; the core never imports it. · `extras/fleming2020/` |
+| Fleming 2020 model runner (opt-in module adaptive-dbs-fleming2020) | code | extra | GPL-3.0 |  | nynxlabs LLC glue around Fleming, Dunn & Lowery (2020)'s GPL-3.0 code: fetch, install, two patches, runner, pawtrace panel entries. Install with `bash extras/fleming2020/install.sh`; the core never imports it. · `extras/fleming2020/` |
 | NEURON 7.8.2 (simulator, extras/fleming2020 only) | library | linked | NEURON license (7.8.2 wheel metadata: 'Copyright (c) Michael Hines (BSD compatible)'; BSD-3-Clause from 8.0) |  | Michael Hines and the NEURON developers · `https://neuron.yale.edu/neuron/` · Installed from PyPI into the extra's own environment; not redistributed. |
 | PyNN 0.9.4 (extras/fleming2020 only) | library | linked | CeCILL-2.0 |  | The PyNN team · `https://github.com/NeuralEnsemble/PyNN` · Installed from PyPI into the extra's environment; install.sh then copies the authors' Updated_PyNN_Files over it, as the authors' readme instructs (in the gitignored .venv, not in this repo). |
 | nrnutils 0.2.0 (extras/fleming2020 only) | library | linked | CeCILL |  | Andrew Davison · `https://pypi.org/project/nrnutils/` |

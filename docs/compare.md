@@ -14,8 +14,8 @@ seconds, with no GPU and no data to download.
 You need [git](https://git-scm.com/) and [uv](https://docs.astral.sh/uv/).
 
 ```bash
-git clone https://github.com/nynxlabs/rl-adaptive-dbs.git
-cd rl-adaptive-dbs
+git clone https://github.com/nynxlabs/adaptive-dbs.git
+cd adaptive-dbs
 uv sync
 ```
 
@@ -106,7 +106,7 @@ what's wrong with a file, if anything. Python: `result(...)`, `from_traces(...)`
 
 | Key | Holds |
 | --- | --- |
-| `format` | `"rl-adaptive-dbs-results/1"` |
+| `format` | `"adaptive-dbs-results/1"` |
 | `label` | a name for the comparison's heading |
 | `controller` | `name`, and `config`: every setting someone needs to rerun it |
 | `plant` | `name` and `config`, the same way |
@@ -145,4 +145,4 @@ for the same things. *Signal* is the biomarker the plant records.
 - Cite the papers behind the pieces you used ([LICENSES.md](../LICENSES.md)) along with this
   repository ([CITATION.cff](../CITATION.cff)).
 
-Something in the way? [Open an issue](https://github.com/nynxlabs/rl-adaptive-dbs/issues).
+Something in the way? [Open an issue](https://github.com/nynxlabs/adaptive-dbs/issues).

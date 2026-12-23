@@ -1,4 +1,4 @@
-# Every piece of rl-adaptive-dbs and where its rights come from: the source of truth for
+# Every piece of adaptive-dbs and where its rights come from: the source of truth for
 # LICENSES.md (`uv run python tools/licenses.py --write` renders it; tests check it's current).
 #
 # mode:
@@ -16,7 +16,7 @@
 # present, `tools/licenses.py` checks they still match the spec's `rights:` block.
 components:
   - id: core
-    name: rl-adaptive-dbs (plants, controllers, adapters, baselines, recipes, tests)
+    name: adaptive-dbs (plants, controllers, adapters, baselines, recipes, tests)
     kind: code
     mode: own
     license: Apache-2.0
@@ -287,7 +287,7 @@ components:
     note: "The first author's own repository (companion code to the paper, per its readme); its LICENSE is byte-identical to the FSF GPL-3.0 text. Fetched at install time, pinned to commit ab1d9da, for the opt-in extras/fleming2020 module only; never copied into this repo."
 
   - id: extra.fleming2020
-    name: Fleming 2020 model runner (opt-in module rl-adaptive-dbs-fleming2020)
+    name: Fleming 2020 model runner (opt-in module adaptive-dbs-fleming2020)
     kind: code
     mode: extra
     license: GPL-3.0

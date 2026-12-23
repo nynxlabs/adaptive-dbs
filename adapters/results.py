@@ -31,7 +31,8 @@ from scipy import stats
 from .metrics import RunMetrics, summarize
 from .pairing import Trace
 
-FORMAT = "rl-adaptive-dbs-results/1"
+FORMAT = "adaptive-dbs-results/1"
+FORMATS = (FORMAT, "rl-adaptive-dbs-results/1")  # the second is from before the project was renamed; still read
 LEVEL = 0.95
 CONTEXT = ("controller", "plant", "protocol", "code", "precision", "seeds")
 
@@ -106,10 +107,10 @@ def this_code() -> dict:
     # only if this file is tracked: an installed copy may sit inside someone else's repository
     ours = git("ls-files", "--error-unmatch", here.name) is not None
     try:
-        version = metadata.version("rl-adaptive-dbs")
+        version = metadata.version("adaptive-dbs")
     except metadata.PackageNotFoundError:
         version = "unknown"
-    return {"name": "rl-adaptive-dbs", "version": version, "commit": git("rev-parse", "HEAD") if ours else None,
+    return {"name": "adaptive-dbs", "version": version, "commit": git("rev-parse", "HEAD") if ours else None,
             "modified": bool(git("status", "--porcelain", "--untracked-files=no")) if ours else None,
             "python": platform.python_version(), "numpy": np.__version__}
 
@@ -158,7 +159,7 @@ def problems(res: Any) -> list[str]:
     if not isinstance(res, Mapping):
         return ["the file must hold one JSON object"]
     out = []
-    if res.get("format") != FORMAT:
+    if res.get("format") not in FORMATS:
         out.append(f"format must be {FORMAT!r}, not {res.get('format')!r}")
     for key in ("label", "precision"):
         if not isinstance(res.get(key), str) or not res[key]:

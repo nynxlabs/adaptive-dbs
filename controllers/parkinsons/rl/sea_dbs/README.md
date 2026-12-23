@@ -22,7 +22,7 @@ Eq. (7) reward; the Alg. 1 update), and nothing the spec leaves open is filled i
 | `agent.py` | Gumbel noise and relaxed sample (Eq. 11-13), replay, the update (Eq. 2, 8-10, Alg. 1 lines 11-19), soft update | yes |
 | `controller.py` | `SeaDbsController` on the shared interfaces | yes |
 
-Install the learner with the `rl` extra (`pip install rl-adaptive-dbs[rl]`; the dev group
+Install the learner with the `rl` extra (`pip install adaptive-dbs[rl]`; the dev group
 already includes it).
 
 ## Open items: where each lives

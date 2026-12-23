@@ -36,6 +36,12 @@ def summary(mean, sd, n):
     return make(seeds=None, metrics={"m": {"units": "1", "definition": "d", "mean": mean, "sd": sd, "n": n}})
 
 
+def test_results_from_before_the_rename_still_read(tmp_path):
+    old = make() | {"format": "rl-adaptive-dbs-results/1"}
+    (tmp_path / "old.json").write_text(json.dumps(old))
+    assert load(tmp_path / "old.json") == old
+
+
 def test_standard_metrics_cover_ours():
     assert set(STANDARD) == set(RunMetrics.__dataclass_fields__)
 

@@ -1,5 +1,5 @@
 {
-  "format": "rl-adaptive-dbs-results/1",
+  "format": "adaptive-dbs-results/1",
   "label": "Template: made-up numbers, as a paper's table gives them",
   "controller": {"name": "my controller", "config": {"threshold": 0.5}},
   "plant": {"name": "my plant", "config": {}},

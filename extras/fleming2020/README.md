@@ -6,7 +6,7 @@ pathological beta oscillations in Parkinson's disease*, Front Neurosci 14:166
 ([doi:10.3389/fnins.2020.00166](https://doi.org/10.3389/fnins.2020.00166)), using the authors'
 own published code.
 
-- **Opt-in.** It's not part of the rl-adaptive-dbs core, which is Apache-2.0 and never imports it
+- **Opt-in.** It's not part of the adaptive-dbs core, which is Apache-2.0 and never imports it
   (`tests/test_extras_isolated.py`).
 - **GPL-3.0.** Our glue here is GPL-3.0 ([LICENSE](LICENSE)), matching the authors' code.
 - **Never vendored.** The authors' code is not in this repo. `install.sh` fetches it into

@@ -12,7 +12,7 @@ logs/
 artifacts/
 .env
 # our pawtrace project (pawtrace.yaml, papers/: specs, ledgers, gates) — its own private repo,
-# nynxlabs/rl-adaptive-dbs.pawtrace; paper PDFs stay local inside it. A folder in a worktree, a
+# nynxlabs/adaptive-dbs.pawtrace; paper PDFs stay local inside it. A folder in a worktree, a
 # symlink in a checkout whose clone lives elsewhere, so no trailing slash (that matches folders only)
 .pawtrace
 # extras: fetched upstream code (never committed), its builds, and run outputs

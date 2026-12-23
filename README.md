@@ -1,12 +1,14 @@
-# rl-adaptive-dbs
+# adaptive-dbs
 
-An open hub for adaptive brain stimulation research. We're bringing it together in one place, so we can all learn from what's already out there, and build something new on top of it, together.
+An open hub for adaptive deep brain stimulation research, from the simple controllers used today to AI that learns. We're bringing it together in one place, so we can all learn from what's already out there, and build something new on top of it, together.
 
-So much of this research is scattered across papers. We're rebuilding published brain-circuit models and published controllers (the methods that decide when and how to stimulate), and connecting them through one interface, so they run in one place. That leaves room for new ideas too, like AI that learns when to stimulate. Having it all in one place also lets us compare on equal terms: reinforcement learning (RL) and conventional controllers on the same simulated circuits, scored the same way.
+So much of this research is scattered across papers. We're rebuilding published brain-circuit models and published controllers (the methods that decide when and how to stimulate), and connecting them through one interface, so they run in one place. Most of the controllers aren't AI: they go from simple thresholds to ones that tune themselves. Reinforcement learning (RL) is one more kind. Its advantages have mostly been shown in simulation, and nothing here is trained yet. Having it all in one place also lets us compare controllers on equal terms: on the same simulated circuits, scored the same way.
 
-We're starting with deep brain stimulation (DBS) for Parkinson's disease, its most common use. DBS is also used for essential tremor, dystonia, epilepsy and OCD. Everything here is simulation: this is research software, not a medical device.
+We're starting with Parkinson's disease, the most common use of deep brain stimulation (DBS). DBS is also used for essential tremor, dystonia, epilepsy and OCD. Everything here is simulation: this is research software, not a medical device.
 
-This is a community project, for both people and AI agents: bring a question, a paper, a circuit or a controller to our [discussions](https://github.com/nynxlabs/rl-adaptive-dbs/discussions). There are a lot of papers to rebuild, so we made [pawtrace](https://github.com/nynxlabs/pawtrace): it helps people and AI agents rebuild them, and tracks where every number came from.
+This is a community project, for both people and AI agents: bring a question, a paper, a circuit or a controller to our [discussions](https://github.com/nynxlabs/adaptive-dbs/discussions). There are a lot of papers to rebuild, so we made [pawtrace](https://github.com/nynxlabs/pawtrace): it helps people and AI agents rebuild them faithfully, checks each one against the original, and tracks where every number came from.
+
+This project used to be called rl-adaptive-dbs.
 
 ## Status
 
@@ -37,7 +39,7 @@ The Kumaravelu and Fleming networks run behind the shared interface, so any cont
 You don't need to know our code, and you don't need to share yours. [docs/compare.md](docs/compare.md) has a short example for each case: you have a controller, you have a simulated circuit, or you only have traces or a table of numbers. They run on a laptop in seconds:
 
 ```bash
-git clone https://github.com/nynxlabs/rl-adaptive-dbs.git && cd rl-adaptive-dbs
+git clone https://github.com/nynxlabs/adaptive-dbs.git && cd adaptive-dbs
 uv sync
 uv run python examples/your_controller.py
 ```

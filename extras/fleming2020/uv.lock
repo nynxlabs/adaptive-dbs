@@ -136,7 +136,7 @@ source = { registry = "https://pypi.org/simple" }
 sdist = { url = "https://files.pythonhosted.org/packages/89/44/a875b723f70935b022d6b7a02c12a020e3b1777aa7bfc6fc243a908bc650/quantities-0.12.3.tar.gz", hash = "sha256:582f3c7aeba897846761e966615e01202a5e5d06add304492931b05085d19883", size = 83263, upload-time = "2019-02-22T09:14:15.474Z" }
 
 [[package]]
-name = "rl-adaptive-dbs-fleming2020"
+name = "adaptive-dbs-fleming2020"
 version = "0.0.1"
 source = { virtual = "." }
 dependencies = [

@@ -1,7 +1,7 @@
 cff-version: 1.2.0
-message: "If you use rl-adaptive-dbs in your research, please cite it using these metadata. Parts of this repository come from other authors under their own licenses (see LICENSES.md); please cite those works too."
-title: "rl-adaptive-dbs"
-abstract: "An open hub for adaptive brain stimulation research: published brain-circuit models and controllers, being rebuilt so they run in one place, as a shared base for new research. Everything runs in simulation, starting with deep brain stimulation for Parkinson's disease."
+message: "If you use adaptive-dbs in your research, please cite it using these metadata. Parts of this repository come from other authors under their own licenses (see LICENSES.md); please cite those works too."
+title: "adaptive-dbs"
+abstract: "An open hub for adaptive deep brain stimulation research, from the simple controllers used today to AI that learns: published brain-circuit models and controllers, being rebuilt so they run in one place, as a shared base for new research. Everything runs in simulation, starting with Parkinson's disease."
 type: software
 authors:
   - given-names: Devin
@@ -12,8 +12,8 @@ authors:
 version: 0.0.1
 date-released: 2026-11-09
 license: Apache-2.0
-repository-code: "https://github.com/nynxlabs/rl-adaptive-dbs"
-url: "https://github.com/nynxlabs/rl-adaptive-dbs"
+repository-code: "https://github.com/nynxlabs/adaptive-dbs"
+url: "https://github.com/nynxlabs/adaptive-dbs"
 keywords:
   - deep brain stimulation
   - adaptive DBS
@@ -22,7 +22,7 @@ keywords:
   - computational neuroscience
 preferred-citation:
   type: software
-  title: "rl-adaptive-dbs"
+  title: "adaptive-dbs"
   authors:
     - given-names: Devin
       family-names: Auch
@@ -32,5 +32,5 @@ preferred-citation:
   date-released: 2026-11-09
   publisher:
     name: nynxlabs
-  url: "https://github.com/nynxlabs/rl-adaptive-dbs"
-  repository-code: "https://github.com/nynxlabs/rl-adaptive-dbs"
+  url: "https://github.com/nynxlabs/adaptive-dbs"
+  repository-code: "https://github.com/nynxlabs/adaptive-dbs"

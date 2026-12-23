@@ -347,7 +347,7 @@ wheels = [
 ]
 
 [[package]]
-name = "rl-adaptive-dbs-fleming2020-twin"
+name = "adaptive-dbs-fleming2020-twin"
 version = "0.0.1"
 source = { virtual = "." }
 dependencies = [

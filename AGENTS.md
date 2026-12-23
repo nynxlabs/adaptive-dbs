@@ -5,12 +5,12 @@ it useful too.
 
 ## What this is
 
-An open hub for adaptive brain stimulation research, for both people and AI agents. We're
-bringing published work together so it runs in one place, as a shared base for new research.
-Published brain-circuit models (**plants**) and published **controllers** are rebuilt from their
-papers and paired through one interface, which also makes it possible to score them the same way.
-We're starting with deep brain stimulation (DBS) for Parkinson's disease. It's research software
-for simulations, not a medical device.
+An open hub for adaptive deep brain stimulation (adaptive DBS) research, from the simple
+controllers used today to AI that learns, for both people and AI agents. We're bringing published
+work together so it runs in one place, as a shared base for new research. Published brain-circuit
+models (**plants**) and published **controllers** are rebuilt from their papers and paired
+through one interface, which also makes it possible to score them the same way. We're starting
+with Parkinson's disease. It's research software for simulations, not a medical device.
 Start with [README.md](README.md).
 
 The value of this repository is that every number traces to a source and every rebuild shows how
@@ -48,7 +48,7 @@ uv run python tools/licenses.py       # the license map is complete and follows 
 ## Adding a piece
 
 Every new piece comes with tests, a README or a README row, and a `licenses.yaml` entry **in the
-same commit**. For anything big, [ask first](https://github.com/nynxlabs/rl-adaptive-dbs/discussions).
+same commit**. For anything big, [ask first](https://github.com/nynxlabs/adaptive-dbs/discussions).
 
 - **A plant** goes in `plants/parkinsons/<firstauthor><year>/`, with its tests beside it. Keep
   every constant in `params.py` with the section, equation or table it comes from, and list in the

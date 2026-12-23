@@ -1000,7 +1000,7 @@ wheels = [
 ]
 
 [[package]]
-name = "rl-adaptive-dbs"
+name = "adaptive-dbs"
 version = "0.0.1"
 source = { editable = "." }
 dependencies = [
@@ -1030,7 +1030,7 @@ dev = [
     { name = "pawtrace", extra = ["extract"] },
     { name = "pytest" },
     { name = "pyyaml" },
-    { name = "rl-adaptive-dbs", extra = ["bo", "rl", "signal"] },
+    { name = "adaptive-dbs", extra = ["bo", "rl", "signal"] },
 ]
 gpu = [
     { name = "jax", extra = ["cuda12"], marker = "python_full_version >= '3.12'" },
@@ -1052,8 +1052,8 @@ dev = [
     { name = "pawtrace", extras = ["extract"], git = "https://github.com/nynxlabs/pawtrace?rev=ed8a07b" },
     { name = "pytest", specifier = ">=8" },
     { name = "pyyaml", specifier = ">=6.0.3" },
-    { name = "rl-adaptive-dbs", extras = ["rl", "bo"] },
-    { name = "rl-adaptive-dbs", extras = ["signal"] },
+    { name = "adaptive-dbs", extras = ["rl", "bo"] },
+    { name = "adaptive-dbs", extras = ["signal"] },
 ]
 gpu = [{ name = "jax", extras = ["cuda12"], marker = "python_full_version >= '3.12'", specifier = ">=0.12.1" }]
 

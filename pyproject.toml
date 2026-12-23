@@ -1,7 +1,7 @@
 [project]
-name = "rl-adaptive-dbs"
+name = "adaptive-dbs"
 version = "0.0.1"
-description = "An open hub for adaptive brain stimulation research: published work we're bringing together in simulation, as a shared base for new research."
+description = "An open hub for adaptive deep brain stimulation research, from the simple controllers used today to AI that learns. All in simulation."
 readme = "README.md"
 license = "Apache-2.0"
 license-files = ["LICENSE", "NOTICE"]
@@ -30,9 +30,9 @@ dev = [
     "pawtrace[extract] @ git+https://github.com/nynxlabs/pawtrace@ed8a07b",
     "pyyaml>=6.0.3",
     # the tests cover the RL controllers too
-    "rl-adaptive-dbs[rl,bo]",
+    "adaptive-dbs[rl,bo]",
     # and the signal readouts
-    "rl-adaptive-dbs[signal]",
+    "adaptive-dbs[signal]",
 ]
 # GPU backend of the Kumaravelu plant (backend: "jax"; plants/parkinsons/kumaravelu2016/jaxnet.py).
 # Optional: the core installs CPU-only and never imports jax. `uv sync --group gpu`.
