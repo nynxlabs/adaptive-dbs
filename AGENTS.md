@@ -5,9 +5,12 @@ it useful too.
 
 ## What this is
 
-A testbed for adaptive deep brain stimulation (DBS) controllers. Published brain-circuit models
-(**plants**) and published **controllers** are rebuilt from their papers, paired through one
-interface and scored the same way. It's research software for simulations, not a medical device.
+An open hub for adaptive brain stimulation research, for both people and AI agents. We're
+bringing published work together so it runs in one place, as a shared base for new research.
+Published brain-circuit models (**plants**) and published **controllers** are rebuilt from their
+papers and paired through one interface, which also makes it possible to score them the same way.
+We're starting with deep brain stimulation (DBS) for Parkinson's disease. It's research software
+for simulations, not a medical device.
 Start with [README.md](README.md).
 
 The value of this repository is that every number traces to a source and every rebuild shows how

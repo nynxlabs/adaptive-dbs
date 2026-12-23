@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 message: "If you use rl-adaptive-dbs in your research, please cite it using these metadata. Parts of this repository come from other authors under their own licenses (see LICENSES.md); please cite those works too."
 title: "rl-adaptive-dbs"
-abstract: "A shared testbed for adaptive deep brain stimulation controllers: reinforcement learning and conventional baselines on simulated brain circuits."
+abstract: "An open hub for adaptive brain stimulation research: published brain-circuit models and controllers, being rebuilt so they run in one place, as a shared base for new research. Everything runs in simulation, starting with deep brain stimulation for Parkinson's disease."
 type: software
 authors:
   - given-names: Devin

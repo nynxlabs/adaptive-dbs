@@ -1,6 +1,12 @@
 # rl-adaptive-dbs
 
-An open testbed for comparing adaptive deep brain stimulation (DBS) methods on simulated brain circuits, starting with Parkinson's disease. We want reinforcement learning (RL) controllers and the conventional controllers they're measured against to run on the same simulated brain circuits, scored the same way, so their results can be compared directly.
+An open hub for adaptive brain stimulation research. We're bringing it together in one place, so we can all learn from what's already out there, and build something new on top of it, together.
+
+So much of this research is scattered across papers. We're rebuilding published brain-circuit models and published controllers (the methods that decide when and how to stimulate), and connecting them through one interface, so they run in one place. That leaves room for new ideas too, like AI that learns when to stimulate. Having it all in one place also lets us compare on equal terms: reinforcement learning (RL) and conventional controllers on the same simulated circuits, scored the same way.
+
+We're starting with deep brain stimulation (DBS) for Parkinson's disease, its most common use. DBS is also used for essential tremor, dystonia, epilepsy and OCD. Everything here is simulation: this is research software, not a medical device.
+
+This is a community project, for both people and AI agents: bring a question, a paper, a circuit or a controller to our [discussions](https://github.com/nynxlabs/rl-adaptive-dbs/discussions). There are a lot of papers to rebuild, so we made [pawtrace](https://github.com/nynxlabs/pawtrace): it helps people and AI agents rebuild them, and tracks where every number came from.
 
 ## Status
 
