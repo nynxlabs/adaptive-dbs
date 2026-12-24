@@ -1,8 +1,8 @@
 # adaptive-dbs
 
-An open hub for adaptive deep brain stimulation research, from the simple controllers used today to AI that learns. We're bringing it together in one place, so we can all learn from what's already out there, and build something new on top of it, together.
+An open hub for adaptive deep brain stimulation (adaptive DBS) research, from the simple controllers used today to AI that learns. We're bringing it together in one place, so we can all learn from what's already out there, and build something new on top of it, together.
 
-So much of this research is scattered across papers. We're rebuilding published brain-circuit models and published controllers (the methods that decide when and how to stimulate), and connecting them through one interface, so they run in one place. Most of the controllers aren't AI: they go from simple thresholds to ones that tune themselves. Reinforcement learning (RL) is one more kind. Its advantages have mostly been shown in simulation, and nothing here is trained yet. Having it all in one place also lets us compare controllers on equal terms: on the same simulated circuits, scored the same way.
+So much of this research is scattered across papers. Our goal is to rebuild every adaptive DBS paper that can be rebuilt in simulation, and the brain circuit models they build on. So we're rebuilding published brain-circuit models and published controllers (the methods that decide when and how to stimulate), and connecting them through one interface, so they run in one place. Most of the controllers aren't AI: they go from simple thresholds to ones that tune themselves. Reinforcement learning (RL) is one more kind. Its advantages have mostly been shown in simulation, and nothing here is trained yet. Having it all in one place also lets us compare controllers on equal terms: on the same simulated circuits, scored the same way.
 
 We're starting with Parkinson's disease, the most common use of deep brain stimulation (DBS). DBS is also used for essential tremor, dystonia, epilepsy and OCD. Everything here is simulation: this is research software, not a medical device.
 
