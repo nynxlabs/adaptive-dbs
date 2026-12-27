@@ -206,9 +206,10 @@ populations <= 6e-7 mV, five probed cells each) and its LFP within 7e-10 relativ
 
 In this test (seed 0, 1.5 s, DBS off) the differences stay tiny: event times sit on the dt grid, so
 a tiny voltage difference changes no spike unless it flips a threshold crossing or the order of two
-events in one step. The twin first diverged at 35.2 ms (interneuron 57) while it ordered a transmitter pulse's end
-before a spike arriving in the same step; NEURON orders them by their exact float64 times (spike
-events at its accumulated t + 1e-10, plus the delay; a pulse ends at its last spike's time + Cdur).
+events in one step. The twin first diverged at 35.2 ms (interneuron 57) while it ordered a
+transmitter pulse's end before a spike arriving in the same step; NEURON orders them by their exact
+float64 times (spike events at its accumulated t + 1e-10, plus the delay; a pulse ends at its last
+spike's time + Cdur).
 With those times (`synapse.deliver`) the twin doesn't diverge in this test.
 
 **With DBS on (one seed, 2.5 s, dec 26 2026)** the twin does part from NEURON. With its own pulses it
