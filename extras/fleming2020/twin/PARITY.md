@@ -215,8 +215,10 @@ With those times (`synapse.deliver`) the twin doesn't diverge in this test.
 **With DBS on (one seed, 2.5 s, dec 26 2026)** the twin does part from NEURON. With its own pulses it
 matched NEURON spike for spike for 1.8 s, and with the pulse currents NEURON recorded for 2.3 s. NEURON
 and its copy with a 1e-6 mV kick stayed together for all 2.5 s, so this doesn't meet step (b)'s
-criterion. That kick is a weak yardstick here: it was in one cell only and never spread to the other
-cells we recorded, while the twin rounds differently in every cell. The cause isn't known.
+criterion. But that kick was in one cell only and never spread to the other cells we recorded, while
+the twin rounds differently in every cell. NEURON with a 2e-8 mV kick in every cell, about the size of
+the twin's own rounding, parts from NEURON at the same spike as the twin with the recorded pulses. That
+points to rounding for this parting; one seed doesn't prove it.
 
 ### (c) Statistics over seeds: float64 passes, float32 fails
 
