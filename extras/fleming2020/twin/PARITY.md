@@ -184,9 +184,9 @@ state update at t_{n+1}; NET_RECEIVE sees the event's own time; pSTN/pGPeA were 
 FARADAY = 96485.3 (hoc's 96485.309 leaves 0.1-0.5 mV). The twin uses a 10 mV spike
 threshold on the thalamus-to-cortex link.
 
-### (b) The whole network, same seed: pass
+### (b) The whole network, same seed: pass with DBS off
 
-Seed 0, 1.5 s from t = 0, float64 with the GPU cable kernel (`parity/net.py --pallas`).
+Seed 0, 1.5 s from t = 0, DBS off, float64 with the GPU cable kernel (`parity/net.py --pallas`).
 
 | Pair | t_div | spikes |
 |---|---|---|
@@ -204,12 +204,17 @@ so it is judged on the step (c) statistics only.
 In float64, over the whole run the twin's voltages stay within 3.5e-6 mV of NEURON's (GPe; other
 populations <= 6e-7 mV, five probed cells each) and its LFP within 7e-10 relative.
 
-The network is not chaotic at these scales: event times sit on the dt grid, so a tiny voltage
-difference changes nothing unless it flips a threshold crossing or the order of two events in one
-step. The twin first diverged at 35.2 ms (interneuron 57) while it ordered a transmitter pulse's end
+In this test (seed 0, 1.5 s, DBS off) the differences stay tiny: event times sit on the dt grid, so
+a tiny voltage difference changes no spike unless it flips a threshold crossing or the order of two
+events in one step. The twin first diverged at 35.2 ms (interneuron 57) while it ordered a transmitter pulse's end
 before a spike arriving in the same step; NEURON orders them by their exact float64 times (spike
 events at its accumulated t + 1e-10, plus the delay; a pulse ends at its last spike's time + Cdur).
-With those times (`synapse.deliver`) the twin no longer diverges at all.
+With those times (`synapse.deliver`) the twin doesn't diverge in this test.
+
+**With DBS on (one seed, 2.5 s, dec 26 2026)** the twin does part from NEURON. With its own pulses it
+matched NEURON spike for spike for 1.8 s, and with the pulse currents NEURON recorded for 2.3 s,
+while NEURON and its copy with a 1e-6 mV kick stayed together for all 2.5 s, so this doesn't meet
+step (b)'s criterion. The cause isn't known.
 
 ### (c) Statistics over seeds: float64 passes, float32 fails
 
