@@ -629,14 +629,15 @@ only as exact zero or relative to the values' own size.
 **LFP scale.** The code computes the LFP in mV: it sums synaptic currents in nA divided by
 distances in m, times 1e-6. The V²/Hz values we return are 1e6 smaller than the code's mV²/Hz.
 
-**Two quirks of the authors' code** that shape these numbers:
+**Two things we handle in our install** that shape these numbers:
 
-- **LFP time stretch** (`runner.drop_boundary_repeats`). The DBS script appends the LFP chunk by
-  chunk at each 20 ms controller call, and each chunk repeats the previous one's last sample.
-  Read raw at 2 kHz, the spectrum shifts down 2.5%: the beta peak reads 25 Hz instead of 26, and
-  DBS reads 127 Hz instead of 130. The recorded DBS pulse train itself is 130.04 Hz. We drop the
-  repeats before the PSD.
-- **Unseeded membrane noise.** See Patches above; `_boot.py` seeds it.
+- **LFP time stretch** (`runner.drop_boundary_repeats`). In our install, the LFP the DBS script saves
+  has one extra sample at each 20 ms controller call, a copy of the one before it. We haven't checked
+  whether other installs do this. Read as is at 2 kHz, every frequency comes out 2.5% low: the beta
+  peak reads 25 Hz instead of 26, and DBS reads 127 Hz instead of 130. The recorded DBS pulse train
+  itself is 130.04 Hz. We drop the copies before the PSD.
+- **Membrane noise seed.** In our install the noise comes from numpy's global random numbers.
+  `_boot.py` seeds them, so a run can be repeated (see Patches above).
 
 ## Files
 
