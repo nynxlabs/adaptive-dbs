@@ -1,5 +1,7 @@
 # adaptive-dbs
 
+Built by [Devin Auch](https://github.com/wilzen3476) + [nezzy & nex](https://github.com/nynxkittens) at [nynxlabs](https://nynxlabs.com). [Contributors](CONTRIBUTORS.md).
+
 An open hub for adaptive deep brain stimulation (adaptive DBS) research, from the simple controllers used today to AI that learns. We're bringing it together in one place, so we can all learn from what's already out there, and build something new on top of it, together.
 
 So much of this research is scattered across papers. Our goal is to rebuild every adaptive DBS paper that can be rebuilt in simulation, and the brain circuit models they build on. So we're rebuilding published brain-circuit models and published controllers (the methods that decide when and how to stimulate), and connecting them through one interface, so they run in one place. Most of the controllers aren't AI: they go from simple thresholds to ones that tune themselves. Reinforcement learning (RL) is one more kind. Its advantages have mostly been shown in simulation, and nothing here is trained yet. Having it all in one place also lets us compare controllers on equal terms: on the same simulated circuits, scored the same way.
