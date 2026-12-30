@@ -8,9 +8,11 @@ own published code.
 
 - **Opt-in.** It's not part of the adaptive-dbs core, which is Apache-2.0 and never imports it
   (`tests/test_extras_isolated.py`).
-- **GPL-3.0.** Our glue here is GPL-3.0 ([LICENSE](LICENSE)), matching the authors' code.
-- **Never vendored.** The authors' code is not in this repo. `install.sh` fetches it into
-  `.upstream/`, which is gitignored.
+- **GPL-3.0.** Everything of ours here is GPL-3.0 ([LICENSE](LICENSE)), matching the authors' code:
+  the glue, the [patches](patches/README.md) and the [JAX port](twin/README.md).
+- **Never vendored.** The authors' source files are not in this repo. `install.sh` fetches them into
+  `.upstream/`, which is gitignored. The patches quote the lines they change, and `twin/` is a port
+  of the authors' code.
 
 ## Upstream
 
@@ -64,7 +66,7 @@ dependency.
 
 ## Patches
 
-There are three patches, which `fetch.py` applies in order after the fetch. Every default stays as
+There are four patches, which `fetch.py` applies in order after the fetch. Every default stays as
 the authors wrote it: without our environment variables the scripts run as published.
 
 The first, `patches/0001-runnable-dbs-off.patch`, changes 2 files and about 15 lines:
@@ -650,7 +652,7 @@ distances in m, times 1e-6. The V²/Hz values we return are 1e6 smaller than the
 | `plant.py` | `FlemingPlant`, the circuit as a core `Plant` (core env; numpy and `adapters.interface`) |
 | `selftuning_panel.py` | pawtrace entry for the self-tuning paper's Table 2 (core env; calls the core scenario runner) |
 | `plant_smoke.py` | drive the plant through a fixed plan (wiring checks, calibration) |
-| `patches/` | our three patches to the authors' scripts (GPL-3.0) |
+| `patches/` | our four patches to the authors' scripts (GPL-3.0), with their [credit and dates](patches/README.md) |
 | `tests/` | fast checks: imports, pin, patches, core isolation, the plant against a fake model (`fake_driver.py`); upstream-dependent ones skip without a fetch |
 
 ## Biswas & An 2024 panels (neuromorphic LIF controllers)

@@ -1,2 +1,10 @@
 adaptive-dbs
 Copyright (c) 2026 nynxlabs LLC
+
+extras/fleming2020/ is a separate opt-in module under GPL-3.0, not Apache-2.0: see
+extras/fleming2020/LICENSE. It works with the model code of John E. Fleming, Eleanor Dunn and
+Madeleine M. Lowery (GPL-3.0,
+https://github.com/John-E-Fleming/Parkinsons_Cortical_Basal_Ganglia_Network_Model). That code is
+fetched at install time; the module itself holds our patches to it and a JAX port of it (twin/).
+
+Other third-party pieces keep their own licenses: see LICENSES.md.

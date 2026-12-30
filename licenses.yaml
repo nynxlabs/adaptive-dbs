@@ -284,7 +284,7 @@ components:
     credit: Fleming, Dunn & Lowery
     source: https://github.com/John-E-Fleming/Parkinsons_Cortical_Basal_Ganglia_Network_Model
     commit: ab1d9da88ce88516f57148e9957ff7a6ceb09801
-    note: "The first author's own repository (companion code to the paper, per its readme); its LICENSE is byte-identical to the FSF GPL-3.0 text. Fetched at install time, pinned to commit ab1d9da, for the opt-in extras/fleming2020 module only; never copied into this repo."
+    note: "The first author's own repository (companion code to the paper, per its readme); its LICENSE is byte-identical to the FSF GPL-3.0 text. Fetched at install time, pinned to commit ab1d9da, for the opt-in extras/fleming2020 module only; its source files are never copied into this repo. That module's patches quote the lines they change, and its twin/ is a JAX port."
 
   - id: extra.fleming2020
     name: Fleming 2020 model runner (opt-in module adaptive-dbs-fleming2020)
@@ -293,7 +293,7 @@ components:
     license: GPL-3.0
     path: extras/fleming2020/
     license_file: extras/fleming2020/LICENSE
-    credit: "nynxlabs LLC glue around Fleming, Dunn & Lowery (2020)'s GPL-3.0 code: fetch, install, two patches, runner, pawtrace panel entries. Install with `bash extras/fleming2020/install.sh`; the core never imports it."
+    credit: "nynxlabs LLC glue around Fleming, Dunn & Lowery (2020)'s GPL-3.0 code: fetch, install, four patches, runner, pawtrace panel entries, and a JAX port of the model (twin/). Install with `bash extras/fleming2020/install.sh`; the core never imports it."
 
   - id: dep.neuron
     name: NEURON 7.8.2 (simulator, extras/fleming2020 only)

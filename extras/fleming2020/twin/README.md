@@ -6,7 +6,9 @@ with its own noise, DBS amplitude and cortical drive. The payoff is batches (see
 controllers grids, RL training), not a faster single run. We trust it only as far as it matches the
 NEURON model: see [PARITY.md](PARITY.md).
 
-GPL-3.0 like the rest of `extras/fleming2020` (it is a port of the authors' GPL-3.0 code). The core
+GPL-3.0 like the rest of `extras/fleming2020` ([LICENSE](../LICENSE)): it is a port of the GPL-3.0
+code by John E. Fleming, Eleanor Dunn and Madeleine M. Lowery
+([source and pinned commit](../README.md#upstream)), first committed here on 2026-12-10. The core
 never imports it.
 
 ## What's ported
