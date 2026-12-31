@@ -140,7 +140,7 @@ The average activity of nine groups of cells. A good first one:
 
 | Runs on it | What it does | State |
 | --- | --- | --- |
-| [Grado et al. 2018](../controllers/parkinsons/grado2018/README.md) | learns good settings by trying them | being checked |
+| [Grado et al. 2018](../controllers/parkinsons/grado2018/README.md) | learns good settings by trying them; our first scores are on its page | being checked |
 
 ### Zimet, Rajabi & Moehlis 2025
 

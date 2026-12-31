@@ -120,4 +120,6 @@ strength.
 | GPi | goes down | 4.4 → 5.9 | 3.4 → 4.9 |
 
 **Before you use the GPi signal:** its spectrum is the part we're least sure of, and it's what `lfp()` reads.
-In the full parkinsonian state it peaks near 18 Hz in our rebuild.
+In the full parkinsonian state it peaks near 18 Hz in our rebuild. Grado et al. (2018) give 29 Hz for the
+dopamine-depleted state they use; going off the papers, we couldn't find which parameters make it, so it may be a different state
+([their controller's page](../../../controllers/parkinsons/grado2018/README.md#how-far-we-got)).
