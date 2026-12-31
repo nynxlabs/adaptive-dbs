@@ -32,7 +32,8 @@ def _healthy_nu() -> dict[str, float]:
         # a:par.nu_text (stated in § 3.2)
         "es": 0.4, "is": 0.4, "se": 0.8, "sr": -0.4, "re": 0.15, "d1e": 1.0, "d2e": 0.7,
         "sp1": -0.03, "d1s": 0.1, "d2s": 0.05,
-        # ledger a:gap.nu_missing (derived from Table 3 and Paper II § 4.1; the maintainers asked, q.table2_rows)
+        # ledger a:gap.nu_missing (derived from Table 3 and Paper II § 4.1; a maintainer has checked them against
+        # the journal's Table 2 by hand)
         "ee": 1.6, "ie": 1.6, "ei": -1.9, "ii": -1.9, "sn": 0.5, "rs": 0.03,
         "d1d1": -0.3, "d2d2": -0.3, "p1d1": -0.1, "p1p2": -0.03, "p1z": 0.3,
         "p2d2": -0.3, "p2p2": -0.1, "p2z": 0.3, "ze": 0.1, "zp2": -0.04,

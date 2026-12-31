@@ -136,7 +136,7 @@ The paper doesn't stimulate it, so it has no controller of its own. We added a s
 The average activity of nine groups of cells. A good first one:
 [a short example](../plants/parkinsons/vanalbada2009/README.md#try-it) runs in about a second.
 
-- [The circuit](../plants/parkinsons/vanalbada2009/README.md): **being checked**.
+- [The circuit](../plants/parkinsons/vanalbada2009/README.md): **being checked**. Our first scores are on its page.
 
 | Runs on it | What it does | State |
 | --- | --- | --- |

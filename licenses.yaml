@@ -373,11 +373,11 @@ components:
     kind: plant
     mode: own
     license: Apache-2.0
-    credit: "Model: van Albada & Robinson (2009), J Theor Biol 257:642-663 (Paper I) and 257:664-688 (Paper II); read from the authors' arXiv postings 1801.01822 and 1801.01821. Our implementation, written from the papers."
+    credit: "Model: van Albada & Robinson (2009), J Theor Biol 257:642-663 (Paper I) and 257:664-688 (Paper II); read from the authors' arXiv postings 1801.01822 and 1801.01821. Our implementation, written from the papers. One definition, relative band power, comes from two earlier papers by the same first and last authors: van Albada & Robinson (2007), J Neurosci Methods 161:205-211, and van Albada, Rennie & Robinson (2007), J Integr Neurosci 6:279-307, read from arXiv 1801.01748 and 1801.01711 (arXiv's license)."
     path: plants/parkinsons/vanalbada2009/
     spec: vanalbada2009a
     rights: {license: arXiv-nonexclusive, ai_tools: allowed}
-    note: "Paper I's arXiv copy prints Table 2 cut off; we derived the 16 missing values from the paper's own printed fixed-point rates (Table 3) and loop gains. The journal copy (Elsevier, subscription) is not used."
+    note: "Paper I's arXiv copy prints Table 2 cut off; we derived the 16 missing values from the paper's own printed fixed-point rates (Table 3) and loop gains. None of them was taken from the journal copy (Elsevier, subscription); a maintainer checked them against its Table 2 by hand."
 
   - id: paper.vanalbada2009b
     name: "van Albada, Gray, Drysdale & Robinson 2009, Paper II (dynamics, spectra; arXiv 1801.01821)"
