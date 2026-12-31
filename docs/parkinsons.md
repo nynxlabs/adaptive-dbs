@@ -46,7 +46,8 @@ Single spiking cells, with the fibers DBS acts on. Controllers can change the st
 stimulation only. This one is the authors' own code, linked rather than copied. It's slow, so we
 rewrote it for graphics cards.
 
-- [The circuit](../extras/fleming2020/README.md): **being checked**.
+- [The circuit](../extras/fleming2020/README.md): **being checked**. The first check, beta with DBS off
+  and on, scores 6 of 6 on seed 0, and 10 of 10 new seeds pass too ([results so far](../extras/fleming2020/README.md#results)).
 - [GPU version](../extras/fleming2020/twin/PARITY.md): **matches the original**, the authors' code, over 16
   seeds in double precision.
 - [GPU version with a controller](../extras/fleming2020/twin/PARITY.md): **matches the original**, on

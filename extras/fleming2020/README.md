@@ -1,5 +1,9 @@
 # extras/fleming2020: the Fleming 2020 model, from the authors' own code (opt-in, GPL-3.0)
 
+**in progress. a difference here may well be ours, not the paper's.** State: being checked. The first
+check, the beta peak with DBS off and on (Figs. 2C and 2H), is scored: [Results](#results). The
+paper's other figures aren't yet.
+
 This module runs the cortico-basal ganglia network model of Fleming, Dunn & Lowery (2020),
 *Simulation of closed-loop deep brain stimulation control schemes for suppression of
 pathological beta oscillations in Parkinson's disease*, Front Neurosci 14:166
@@ -615,11 +619,49 @@ So `panels.beta_healthy_pd` refuses a `healthy` config.
 These are from our workstation on 2026-11-06, with the panel's `paper_only` config: one steady state
 (seed 0, 1371 s), then DBS off and DBS on side by side, 4.8 s each (1680 s per run). The PSDs are in V²/Hz and use the 2.7 s after DBS onset.
 
-Results: not published yet.
+in progress. a difference here may well be ours, not the paper's.
+
+| | seed 0 |
+|---|---|
+| DBS-off beta peak (13-30 Hz max) | **26 Hz**, 9.5e-14 V²/Hz |
+| largest feature in 2-150 Hz, DBS off | the 26 Hz peak |
+| peak / median 5-100 Hz, DBS off | 52 |
+| 22-30 Hz mean PSD, DBS on / off | **0.066** |
+| DBS-on high-frequency peak | **130 Hz** |
+| 128-132 Hz max, DBS on / off | 15.5 |
 
 Seed 1 from the same seed-0 steady state was bit-identical (see "Seeds must enter the steady
-state" above), so we have **one independent seed**. More seeds need their own steady states:
-about 23 min plus 28 min each on our workstation.
+state" above). More seeds need their own steady states: the ten new ones took 55 to 95 min each.
+
+What the paper reports, for comparison:
+
+- DBS off has "a narrowband peak … at 25 Hz" (Results) or 26 Hz (Fig. 2H caption). We accept both.
+- DBS at 2.5 mA, 130 Hz suppresses that peak, and a peak appears at 130 Hz.
+- In Fig. 2C, the normalized 22-30 Hz power at 2.5 mA is 0.087 (traced, and checked by a person).
+
+**Score.** Six checks (gates) count: with DBS off, the beta peak sits where the paper puts it, is the
+tallest thing in the spectrum, and stands well above the background; with DBS on, beta drops by at
+least half, by about as much as in Fig. 2C, and a peak appears at 130 Hz. The saved seed-0 run passes
+all six, **6/6**.
+
+Say these with the 6/6:
+
+- **It's one simulation, seed 0.** Ten new seeds (200-209), run on 2026-12-26 and 27 by a rule written
+  before them, are reported beside it: **10 of 10 pass all six gates** (95% interval 69% to 100%). The mean
+  22-30 Hz power left at 2.5 mA is 0.082 (95% interval 0.059 to 0.105) against Fig. 2C's 0.087. Our
+  seeds change only the warm-up noise, not the wiring; we couldn't find in the paper what its seeds
+  change.
+- **The 130 Hz peak is there on every seed, with or without the LFP time-stretch correction below.**
+  Without it the time axis is 2.5% off, so the peak shows at 127 Hz, outside the gate's 128-132 Hz
+  window: the ratio there is 2.3 on seed 0 against a floor of 3 (5/6), and seven of the ten new seeds
+  would miss that gate too. From 124 to 132 Hz the uncorrected DBS-on level is 7.6 to 19 times DBS off.
+  We made the correction after the seed-0 run.
+- **The saved run records name a code commit that no longer exists.** We ran seed 0 again on
+  2026-12-26 with the code as it was then: the spectra are identical.
+- **The peak height is outside the range we set from Fig. 2H** (reported only, not one of the 6): see
+  LFP scale.
+- Five of our eight thresholds were first read off Figs. 2C and 2H by eye. A person checked traces of
+  both figures on 2026-12-26, with the scores already known, and all five were kept unchanged.
 
 **pawtrace.** `pawtrace run beta-healthy-pd` calls this entry and reads both series. These PSDs
 are around 1e-15 to 1e-13 V²/Hz. pawtrace before 77d6621 treated any ratio denominator below
@@ -628,6 +670,9 @@ only as exact zero or relative to the values' own size.
 
 **LFP scale.** The code computes the LFP in mV: it sums synaptic currents in nA divided by
 distances in m, times 1e-6. The V²/Hz values we return are 1e6 smaller than the code's mV²/Hz.
+On seed 0 our peak is 9.5e-14 V²/Hz, which is 9.5e-8 in mV²/Hz; over the ten new seeds it averages
+7.0e-8 mV²/Hz (5.4e-8 to 8.6e-8). The peak traced from Fig. 2H is 6.7e-8 on that figure's axis. What
+unit the axis has is an open question, so the peak height isn't part of the score.
 
 **Two things we handle in our install** that shape these numbers:
 
@@ -635,7 +680,8 @@ distances in m, times 1e-6. The V²/Hz values we return are 1e6 smaller than the
   has one extra sample at each 20 ms controller call, a copy of the one before it. We haven't checked
   whether other installs do this. Read as is at 2 kHz, every frequency comes out 2.5% low: the beta
   peak reads 25 Hz instead of 26, and DBS reads 127 Hz instead of 130. The recorded DBS pulse train
-  itself is 130.04 Hz. We drop the copies before the PSD.
+  itself is 130.04 Hz. We drop the copies before the PSD. The peaks in Fig. 2H sit at 25.9 and
+  129.9 Hz (traced), so the paper's figure doesn't show this stretch.
 - **Membrane noise seed.** In our install the noise comes from numpy's global random numbers.
   `_boot.py` seeds them, so a run can be repeated (see Patches above).
 
