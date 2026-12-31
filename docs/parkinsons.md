@@ -35,6 +35,7 @@ How far along each piece is:
 The STN and GPe, spread out in space. Small, and stimulated with light instead of electric pulses.
 
 - [The circuit](../plants/parkinsons/detorakis2015/README.md): **being checked**.
+- [GPU version](../plants/parkinsons/detorakis2015/PARITY.md): **matches the original**, our own processor version, over 64 noise runs.
 
 | Runs on it | What it does | State |
 | --- | --- | --- |
@@ -89,6 +90,7 @@ isn't open to AI tools. Nguyen's needs a person to read it too.
 The average activity of two areas, the STN and GPe. Small.
 
 - [The circuit](../plants/parkinsons/holgado2010/README.md): **being checked**.
+- [GPU version](../plants/parkinsons/holgado2010/PARITY.md): **matches the original**, our own processor version, over 64 seeds.
 
 | Runs on it | What it does | State |
 | --- | --- | --- |

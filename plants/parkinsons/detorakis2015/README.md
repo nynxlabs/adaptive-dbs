@@ -1,5 +1,7 @@
 # plants/parkinsons/detorakis2015
 
+**In progress. A difference here may well be ours, not the paper's.**
+
 A delayed neural field model of the STN-GPe network, from Detorakis, Chaillet, Palfi & Senova
 (2015), "Closed-loop stimulation of a delayed neural fields model of parkinsonian STN-GPe network:
 a theoretical and computational study", *Front. Neurosci.* 9:237, doi 10.3389/fnins.2015.00237
@@ -43,6 +45,29 @@ for k in range(1000):                              # 1 s at dt = 1 ms
 Lanes can carry their own `K12`, `K21`, `K22` and `alpha`, so parameter sweeps run vectorized.
 This plant takes a continuous rate input, not pulses, so it is not wired to the pulse-based
 `adapters/interface.py` yet.
+
+## Many seeds and settings at once (optional JAX backend)
+
+`build(params, lanes, backend="jax")` gives `STNGPeFieldJax` (`jaxfield.py`, `uv sync --group gpu`): the same
+model on a CPU or GPU, with one `Params` per lane if you like (delays and kernels included), and a
+compiled time loop. NumPy stays the default and the reference.
+
+**It matches our own NumPy version** in float64 and float32: 24 of 24 measures over 64 noise runs, and within
+1e-11 spk/s at every step when both get the same noise in float64. That compares two versions of ours with each other,
+not with the paper. The rules, results and speeds are in [PARITY.md](PARITY.md).
+
+```python
+from plants.parkinsons.detorakis2015 import Params, build
+from plants.parkinsons.detorakis2015.parity.common import proportional   # Eq. 2, 5, 6 as a JAX hook
+
+settings = [Params(K12=k) for k in (20.0, 30.0, 40.0)]
+plant = build(settings, seed=[0, 0, 0], backend="jax")     # one seed per lane; equal seeds share their noise
+law, state = proportional(2.0, lanes=3, on_step=500)
+out = plant.run(1000, control=law, control_state=state)    # out["z1"]: spatial means, (1000, 3)
+```
+
+`rng="jax"` draws the noise on the device, which suits big batches: the same distribution as the
+reference's, but other numbers.
 
 ## Gaps we filled
 

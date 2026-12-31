@@ -110,7 +110,7 @@ Making slow simulations run on a graphics card, many copies at once, and checkin
 
 | | Planned | Runs | Of those, match the original |
 | --- | --- | --- | --- |
-| **Circuits** | 6 | 2 | 2 |
+| **Circuits** | 4 | 4 | 4 |
 | **Circuit and controller together** | 2 | 1 | 1 |
 | **Training for AI controllers** | 1 | 0 | 0 |
 
