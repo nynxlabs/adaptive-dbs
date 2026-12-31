@@ -3,7 +3,7 @@
 The delayed STN-GPe firing-rate model of Nevado-Holgado, Terry & Bogacz (2010): two delay
 differential equations, one for the subthalamic nucleus (x1) and one for the external globus
 pallidus (x2), coupled through sigmoid activation functions. We take its equations and values
-from Join, Orłowski, Chaillet, Lowery, Mounier & Fliess (2026, CC BY 4.0, HAL hal-05551494),
+from Join, Orłowski, Chaillet, Lowery, Mounier & Fliess (2025, CC BY 4.0, HAL hal-05551494),
 Eq. 8 and §3, and every value in `params.py` cites its item in that paper's pawtrace spec
 (`join2026`). The same model class, with the same values, is the firing-rate model of Fleming,
 Orłowski, Lowery & Chaillet (2020).

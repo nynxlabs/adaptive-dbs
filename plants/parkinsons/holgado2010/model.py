@@ -1,10 +1,10 @@
-"""Delayed STN-GPe firing-rate model (Nevado-Holgado et al. 2010), as Join et al. 2026 Eq. 8 prints it:
+"""Delayed STN-GPe firing-rate model (Nevado-Holgado et al. 2010), as Join et al. 2025 Eq. 8 prints it:
 
     tau1 x1'(t) = -x1 + S1( c11 x1(t - d11) - c12 x2(t - d12) + g1 (p(t) + u1(t)) )
     tau2 x2'(t) = -x2 + S2( c21 x1(t - d21) - c22 x2(t - d22) + s g2 u2(t) )
 
 x1 = STN rate, x2 = GPe rate (spk/s); p = cortical input, u1 = stimulation (STN only), u2 =
-striatal input; s = +1 as printed (ledger gap.u2_sign). Join 2026 integrates Eq. 8 with MATLAB's
+striatal input; s = +1 as printed (ledger gap.u2_sign). Join 2025 integrates Eq. 8 with MATLAB's
 ode45 at a 0.1 ms step without saying how the delays were handled (spec item sim.solver); we take
 a fixed-step RK4 at that step with the delayed states read from a history buffer (ledger
 gap.solver). Every delay is a whole number of steps at dt = 0.1 ms, so the delayed state at a

@@ -1,4 +1,4 @@
-"""pawtrace panel entries for Join, Orłowski, Chaillet, Lowery, Mounier & Fliess 2026 (`fn(config, seed) -> series`).
+"""pawtrace panel entries for Join, Orłowski, Chaillet, Lowery, Mounier & Fliess 2025 (`fn(config, seed) -> series`).
 
 join-s1      Scenario 1: cortical input 27 -> 42 at 0.5 s, constant striatal input (Fig. 2)
 join-s2      Scenario 2: cortical input 27 -> 80, a 50 Hz (gamma) striatal input (Fig. 3)

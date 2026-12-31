@@ -1,11 +1,11 @@
 """Parameters of the delayed STN-GPe firing-rate model (Nevado-Holgado, Terry & Bogacz 2010), with
-the values Join, Orłowski, Chaillet, Lowery, Mounier & Fliess 2026 print for it (Eq. 8, §3).
+the values Join, Orłowski, Chaillet, Lowery, Mounier & Fliess 2025 print for it (Eq. 8, §3).
 
 Each value cites its pawtrace item in .pawtrace/papers/join2026/: a bare id is a spec item (what
-Join 2026 prints), `ledger gap.<id>` is a gap-fill or interpretation in that paper's ledger.
+Join 2025 prints), `ledger gap.<id>` is a gap-fill or interpretation in that paper's ledger.
 Units: rates spk/s, times ms.
 
-Join 2026 uses the names b1, b2 twice: for the input gains of Eq. 8 and for the sigmoid
+Join 2025 uses the names b1, b2 twice: for the input gains of Eq. 8 and for the sigmoid
 parameters (spec item par.names_reused). Here the input gains are `g1`, `g2` and the sigmoid
 parameters `B1`, `B2`.
 """
@@ -39,7 +39,7 @@ class Params:
     B2: float = 75.0
     # sim.dt: 0.1 ms
     dt: float = 0.1
-    # Sign of the striatal term g2 u2 in the GPe sigmoid: +1 as Join 2026 Eq. 8b prints it
+    # Sign of the striatal term g2 u2 in the GPe sigmoid: +1 as Join 2025 Eq. 8b prints it
     # (ledger gap.u2_sign)
     u2_sign: float = 1.0
     # How delayed states enter one integration step (ledger gap.solver):

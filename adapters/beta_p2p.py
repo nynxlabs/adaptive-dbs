@@ -1,6 +1,6 @@
 """Beta peak-to-peak readout: FIR band-pass, gain compensation, sliding peak-to-peak (streaming).
 
-The biomarker of Join, Orłowski, Chaillet, Lowery, Mounier & Fliess 2026 (CC BY 4.0, §4): from
+The biomarker of Join, Orłowski, Chaillet, Lowery, Mounier & Fliess 2025 (CC BY 4.0, §4): from
 the STN rate, (1) an FIR band-pass filter keeps the beta band (13-30 Hz), (2) gain compensation
 corrects the filter's non-unit gain, (3) the peak-to-peak amplitude is the difference between the
 maximum and minimum of the result over a sliding 1/13 s window (the longest beta period).

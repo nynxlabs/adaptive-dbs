@@ -1,4 +1,4 @@
-"""Plant checks against what Join et al. 2026 prints (spec ids in .pawtrace/papers/join2026/)."""
+"""Plant checks against what Join et al. 2025 prints (spec ids in .pawtrace/papers/join2026/)."""
 import numpy as np
 import pytest
 

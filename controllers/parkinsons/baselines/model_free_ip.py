@@ -1,5 +1,5 @@
 """Model-free control with an intelligent proportional (iP) controller (Fliess & Join), as Join,
-Orłowski, Chaillet, Lowery, Mounier & Fliess 2026 (CC BY 4.0) use it to disrupt beta.
+Orłowski, Chaillet, Lowery, Mounier & Fliess 2025 (CC BY 4.0) use it to disrupt beta.
 
 Ultra-local model (Eq. 1 / 9, nu = 1):  dy/dt = F + alpha u
 iP law (Eq. 3 / 10):                     u = (dy*/dt - F_est + K e) / alpha,  e = y* - y

@@ -14,6 +14,25 @@ Paper II, `ledger:` a gap we filled).
 - **Simulation:** `BGTCS(params, n=lanes, dt=1e-3)` steps `n` independent copies at once.
   `step(stim_dv)` adds a stimulus to the STN mean potential; `lfp()` reads the GPi potential.
 
+## Try it
+
+From the repository's main folder, this prints two steady firing rates, healthy and with
+Parkinson's. Start `uv run python`, then paste it in, or save it as a file there:
+
+```python
+from plants.parkinsons.vanalbada2009.fixed_point import fixed_point
+from plants.parkinsons.vanalbada2009.params import full_parkinsonian, healthy
+
+for name, state in (("healthy", healthy()), ("Parkinson's", full_parkinsonian())):
+    rates = fixed_point(state)
+    print(f"{name}: STN {rates['z']:.1f}, GPi {rates['p1']:.1f} spikes/s")
+```
+
+```text
+healthy: STN 28.2, GPi 68.5 spikes/s
+Parkinson's: STN 36.0, GPi 111.6 spikes/s
+```
+
 ## Where we filled gaps
 
 - **Missing Table 2 values.** Paper I's arXiv copy prints Table 2 cut off after the firing

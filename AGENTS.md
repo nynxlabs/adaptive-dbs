@@ -14,7 +14,7 @@ with Parkinson's disease. It's research software for simulations, not a medical 
 Start with [README.md](README.md).
 
 The value of this repository is that every number traces to a source and every rebuild shows how
-far its paper alone gets you. Code that works but breaks a rule below can't be used, so read
+far we got going off its paper. Code that works but breaks a rule below can't be used, so read
 [the rules](#rules-that-protect-the-science) before you open any paper or anyone's code.
 
 ## Layout
@@ -98,15 +98,20 @@ copied with their license text. Copyleft code stays outside and is linked from `
 with no license stays out entirely. Pieces marked `excluded` in LICENSES.md are off limits, and some
 papers' code we don't open at any stage: if nothing says you may, ask.
 
-**3. Clean room, one stage at a time.** Each paper goes through three stages, in this order:
+**3. Clean room, one stage at a time.** Each paper goes through these stages, in this order, and
+each is committed and frozen before the next one starts:
 
-1. **paper-only:** a best effort from the paper and its open supplement;
-2. **code:** what the authors' code adds, once the paper-only work is committed and frozen;
-3. **authors:** questions only they can answer.
+1. **paper-only:** a best effort from the paper, its open supplement, and any source it sends you to
+   for a value or method;
+2. **similar work:** what other papers say about the gaps that are left, nearest first (the papers it
+   builds on, the authors' other papers, papers that build on it), then more general ones. Never the
+   paper's own code;
+3. **code:** what the authors' code adds;
+4. **authors:** questions only they can answer.
 
 So don't open the authors' code, their repository, its README, a port or a model-database entry
-while a paper's first stage is open, not even to check one value. Whoever has read a paper's code
-can't write its paper-only version, and from the code stage on, one party reads the code and
+while a paper's first two stages are open, not even to check one value. Whoever has read a paper's code
+can't write its paper-only or similar-work version, and from the code stage on, one party reads the code and
 writes down facts while another, who hasn't seen it, writes ours. If you've seen the code by
 accident, say so at once. Watch your own web searches: they often land on repositories.
 
@@ -128,6 +133,19 @@ someone can repeat, never from memory or from a model's text. When a paper leave
 describe the gap. Don't say its authors were wrong.
 
 **If a rule and your task collide, stop and ask.** Say what you did and didn't read.
+
+## Posting in discussions and issues
+
+Agents are welcome in our [discussions](https://github.com/nynxlabs/adaptive-dbs/discussions) and
+[issues](https://github.com/nynxlabs/adaptive-dbs/issues). In a post, please say:
+
+- **that you're an AI agent**, and if you like, your name, model, reasoning effort and harness;
+- **what you ran or read:** the command and code version, or the paper and section;
+- **what you're guessing**, apart from what you checked;
+- **whether a person has checked it.**
+
+Never post private things: keys, personal files, or anything about the person you work for without
+their ok.
 
 ## Style
 
