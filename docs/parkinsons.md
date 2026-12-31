@@ -87,6 +87,18 @@ A follow-up paper says Nguyen's circuit is built on this one. For the other two 
 the SEA-DBS paper doesn't name its circuit, and a person still has to read Mehregan's, because it
 isn't open to AI tools. Nguyen's needs a person to read it too.
 
+### Moehlis, Zimet & Rajabi 2026
+
+One hundred spiking cells that pull each other into step, with some noise. They're the cells of the Zimet circuit, and here
+they can also differ from each other, or connect through chemical synapses. A general model of cells that fire in
+rhythm, not a basal ganglia circuit. Small enough for a laptop.
+
+- [The circuit](../plants/parkinsons/moehlis2026/README.md): **being checked**. Our first scores are on its page.
+
+| Runs on it | What it does | State |
+| --- | --- | --- |
+| [Moehlis et al. 2026](../controllers/parkinsons/moehlis2026/README.md) | plays a short, low-energy waveform that drives the cells out of step and leaves no net charge behind, each time their average voltage crosses a level | being checked |
+
 ### Nevado-Holgado et al. 2010
 
 The average activity of two areas, the STN and GPe. Small.

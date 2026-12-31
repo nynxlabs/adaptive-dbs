@@ -142,6 +142,26 @@ components:
     spec: moehlis2025
     rights: {license: CC-BY-4.0, ai_tools: allowed}
 
+  - id: plant.moehlis2026
+    name: Coupled reduced Hodgkin-Huxley populations, even and uneven (Moehlis, Zimet & Rajabi 2026)
+    kind: plant
+    mode: own
+    license: Apache-2.0
+    credit: "Model: Moehlis, Zimet & Rajabi (2026), Front Control Eng 7:1988350 (CC BY 4.0). Our implementation, written from the paper and its supplement."
+    path: plants/parkinsons/moehlis2026/
+    spec: moehlis2026
+    rights: {license: CC-BY-4.0, ai_tools: allowed}
+
+  - id: controller.moehlis2026
+    name: Charge-balanced optimal chaotic desynchronization (Moehlis, Zimet & Rajabi 2026)
+    kind: controller
+    mode: own
+    license: Apache-2.0
+    credit: "Method: Moehlis, Zimet & Rajabi (2026), Front Control Eng 7:1988350 (CC BY 4.0). Our implementation, written from the paper and its supplement."
+    path: controllers/parkinsons/moehlis2026/
+    spec: moehlis2026
+    rights: {license: CC-BY-4.0, ai_tools: allowed}
+
   - id: paper.so2012
     name: So, Kent & Grill 2012 (cited by the plant for synapse conventions)
     kind: paper

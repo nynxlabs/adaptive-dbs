@@ -132,6 +132,7 @@ tuning are never used for the final result. We've used these up:
 | --- | --- | --- |
 | Join et al. 2025 | Scenario 3 | 1000–1199 |
 | Detorakis et al. 2015 | the nominal run and protocols B to E | 1000–1199 |
+| Moehlis et al. 2026 | the populations | 1000–1099 |
 | Duchet et al. 2021 | the quick, full and phase-locked comparisons | 100–129, 200–201, 300 |
 | Sheheitli et al. 2026 | isolated cells, the two operating points, weak to strong coupling | 0–4 |
 | Weerasinghe et al. 2019 | the response curves and their correlation; 0 for exploring | 0, 10–14, 20–24 |
