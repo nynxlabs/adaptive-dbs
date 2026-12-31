@@ -107,6 +107,18 @@ The average activity of nine groups of cells. A good first one:
 | --- | --- | --- |
 | [Grado et al. 2018](../controllers/parkinsons/grado2018/README.md) | learns good settings by trying them | being checked |
 
+### Zimet, Rajabi & Moehlis 2025
+
+One hundred identical spiking cells that pull each other into step, with some noise. A general model of
+cells that fire in rhythm, not a basal ganglia circuit: synchrony in Parkinson's is the paper's motivation.
+Small enough for a laptop.
+
+- [The circuit](../plants/parkinsons/zimet2025/README.md): **being checked**. Our first scores are on its page.
+
+| Runs on it | What it does | State |
+| --- | --- | --- |
+| [Zimet et al. 2025](../controllers/parkinsons/zimet2025/README.md) | plays a short, low-energy waveform that drives the cells out of step, each time their average voltage crosses a level | being checked |
+
 ### Ahmadi et al. 2026
 
 Single spiking cells: 800 that excite and 200 that inhibit, wired at random, with short pulses into all

@@ -57,7 +57,7 @@ The full rules are in [AGENTS.md](AGENTS.md#rules-that-protect-the-science).
 
 ## How it fits together
 
-A **circuit** (we also call it a plant) is a simulated piece of the brain. A **controller** reads its signals and decides when and how to stimulate. An **adapter** sits between them, so any controller can run on any circuit that gives it what it needs, and every pair is scored the same way. So far, three of our six circuits are connected this way. The other three still run on their own.
+A **circuit** (we also call it a plant) is a simulated piece of the brain. A **controller** reads its signals and decides when and how to stimulate. An **adapter** sits between them, so any controller can run on any circuit that gives it what it needs, and every pair is scored the same way. So far, four of our seven circuits are connected this way. The other three still run on their own.
 
 The code is Python. Where plain Python is too slow, we use [numba](https://numba.pydata.org) for fast runs on a processor, or [JAX](https://docs.jax.dev) for running many copies at once on a graphics card.
 
@@ -95,8 +95,8 @@ Here's where their circuits and controllers stand:
 
 | | Planned | Runs | Results published |
 | --- | --- | --- | --- |
-| **Circuits** | ~100 | 6 | 0 |
-| **Controllers** | ~120 | 7 | 0 |
+| **Circuits** | ~100 | 7 | 0 |
+| **Controllers** | ~120 | 8 | 0 |
 
 - **Planned:** we want it here, and it's not in this repository yet. These are rough counts from everything we've found, and they'll move as we read more. We've already started building many of them.
 - **Runs:** it's here, you can run it, and its tests pass. That doesn't mean it matches its paper. We're still checking that for all of them, except the conventional controllers, which don't come from one paper, and SEA-DBS, which isn't trained yet. Some pages may show numbers and plots while we work. They're marked as in progress, and a difference there may well be ours, not the paper's.

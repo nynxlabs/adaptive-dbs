@@ -82,6 +82,26 @@ components:
     credit: Detorakis, Chaillet, Palfi & Senova
     note: "read only at commit 178b784 for gap facts (labelled code.* in the spec's ledger); treated as GPL since the paper says GPL, so nothing is copied or vendored, and running it would be a linked opt-in extra"
 
+  - id: plant.zimet2025
+    name: Phase pairs and coupled Hodgkin-Huxley-type population (Zimet, Rajabi & Moehlis 2025)
+    kind: plant
+    mode: own
+    license: Apache-2.0
+    credit: "Model: Zimet, Rajabi & Moehlis (2025), Front Netw Physiol 5:1646391 (CC BY 4.0). Our implementation, written from the paper and its supplement."
+    path: plants/parkinsons/zimet2025/
+    spec: zimet2025
+    rights: {license: CC-BY-4.0, ai_tools: allowed}
+
+  - id: controller.zimet2025
+    name: Optimal chaotic desynchronization with a magnitude limit (Zimet, Rajabi & Moehlis 2025)
+    kind: controller
+    mode: own
+    license: Apache-2.0
+    credit: "Method: Zimet, Rajabi & Moehlis (2025), Front Netw Physiol 5:1646391 (CC BY 4.0). Our implementation, written from the paper and its supplement."
+    path: controllers/parkinsons/zimet2025/
+    spec: zimet2025
+    rights: {license: CC-BY-4.0, ai_tools: allowed}
+
   - id: paper.so2012
     name: So, Kent & Grill 2012 (cited by the plant for synapse conventions)
     kind: paper
