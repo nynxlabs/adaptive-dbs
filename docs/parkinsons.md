@@ -34,7 +34,9 @@ How far along each piece is:
 
 The STN and GPe, spread out in space. Small, and stimulated with light instead of electric pulses.
 
-- [The circuit](../plants/parkinsons/detorakis2015/README.md): **being checked**.
+- [The circuit](../plants/parkinsons/detorakis2015/README.md): **being checked**. Going off the paper, it passes
+  25 of our 31 checks, and 26 or 27 with facts from the authors' code
+  ([scores so far](../plants/parkinsons/detorakis2015/README.md#scores-so-far)).
 - [GPU version](../plants/parkinsons/detorakis2015/PARITY.md): **matches the original**, our own processor version, over 64 noise runs.
 
 | Runs on it | What it does | State |
