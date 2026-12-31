@@ -32,7 +32,8 @@ both tables differs by up to 2.8 Hz between them.
 | Kp 50,000 | 117.0 / 127.3 | **127.9 / 126.1** | **129.7 / 129.7** | 129.9 / 126.7 |
 | Kp 100,000 | 117.2 / 124.2 | 126.8 / 121.6 | 129.3 / 123.6 | **129.8 / 127.2** |
 
-The Kp rows use target 3. The five targets are printed in the legend of the paper's Fig. 8B.
+The Kp rows use target 3. The five targets are printed in the legend of the paper's Fig. 8B. AI agents
+read them there twice, and a person hasn't checked them yet.
 
 **We're still looking for why the rest differ.** Our 5-minute values are lower than the paper's in every row. The largest gaps are at Kp 100, where
 ours settles near 130 Hz, and the paper's is at 200 Hz after 5 minutes and comes down from there. Three things we chose ourselves could matter:
