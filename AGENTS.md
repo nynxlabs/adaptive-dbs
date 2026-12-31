@@ -135,6 +135,7 @@ tuning are never used for the final result. We've used these up:
 | Duchet et al. 2021 | the quick, full and phase-locked comparisons | 100–129, 200–201, 300 |
 | Sheheitli et al. 2026 | isolated cells, the two operating points, weak to strong coupling | 0–4 |
 | Weerasinghe et al. 2019 | the response curves and their correlation; 0 for exploring | 0, 10–14, 20–24 |
+| Ortone et al. 2023 | firing rates, the helper check, and tests of our code | 0–3, 10–13, 200–203, 900–901, 1000–1031 |
 
 **6. Report what happened.** A failed gate, a null result or a rebuild that doesn't match its paper
 is a result: report it as clearly as a success, with the seeds and settings. Never loosen a

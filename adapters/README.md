@@ -25,6 +25,7 @@ your plant, or only your numbers.
 | `phase_response.py` | `PhaseResponse`: a neuron's phase response curve as a Fourier series, which a plant hands to a phase-based controller |
 | `zimet2025_panels.py` | the pawtrace panel entries for Zimet et al. 2025: neuron pairs, large beta, and the population under event-based stimulation |
 | `tse2026_panels.py` | the pawtrace panel entries for Tse, Ermentrout & Rubin 2026: the rate model with and without the STN over drive, strength and delay, and single cells locked to periodic inhibition. The paper's spiking network isn't included |
+| `ortone2023_panels.py` | the pawtrace panel entries for Ortone et al. 2023: firing rates of the full network, the helper populations of its two-loop version, and the beta protocols, which haven't been run yet |
 | `amplitude_fields.py` | amplitude fields of a noisy oscillator around a stable focus in the plane (Duchet et al. 2021): isostable and Hilbert amplitude, what a pulse changes at each point, and the same along the coming cycle |
 | `duchet2021_panels.py` | builds the phase-space controller of Duchet et al. 2021 from a set of model parameters, checks our discount factor against the text, and holds the pawtrace panel entries |
 | `duchet2021_experiment.py`, `duchet2021_fast.py` | that paper's comparisons of isostable, Hilbert and phase-locked stimulation on three patient fits, and the compiled loop they run on |

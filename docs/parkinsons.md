@@ -98,6 +98,17 @@ The average activity of two areas, the STN and GPe. Small.
 | --- | --- | --- |
 | [Join et al. 2025](../controllers/parkinsons/join2026/README.md) | corrects its error without a model of the brain | being checked |
 
+### Ortone et al. 2023
+
+Single spiking cells: 13,872 of them, in the striatum, GPe and STN. The paper has two loops of cells that each make a
+beta rhythm, and asks what happens to them as dopamine is lost. A simulated second takes about 7 seconds on one processor core.
+
+- [The circuit](../plants/parkinsons/ortone2023/README.md): **being checked**. Our first scores, for its firing
+  rates, are on its page. We haven't looked at its beta yet.
+
+The paper doesn't stimulate it, so it has no controller of its own. We added a simple input, so you can
+[try yours](compare.md).
+
 ### Sheheitli et al. 2026
 
 Single spiking cells: 5,000 in the STN that excite each other, or a loop of 5,000 STN and 2,000 GPe cells. Made to study how cells that

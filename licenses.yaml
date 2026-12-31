@@ -82,6 +82,16 @@ components:
     credit: Detorakis, Chaillet, Palfi & Senova
     note: "read only at commit 178b784 for gap facts (labelled code.* in the spec's ledger); treated as GPL since the paper says GPL, so nothing is copied or vendored, and running it would be a linked opt-in extra"
 
+  - id: plant.ortone2023
+    name: Basal ganglia network with two beta loops (Ortone et al. 2023)
+    kind: plant
+    mode: own
+    license: Apache-2.0
+    credit: "Model: Ortone, Vergani, Ahmadipour, Mannella & Mazzoni (2023), PLoS Comput Biol 19(4):e1010645, CC BY 4.0. Our implementation, written from the paper and its S1 Text; adapters/ortone2023_panels.py runs its conditions. The stimulation is our addition: the paper has none. Read for similar work, no value taken: Ahmadipour et al. (2026), doi:10.1371/journal.pcbi.1013280, and Lindahl & Hellgren Kotaleski (2016), doi:10.1523/ENEURO.0156-16.2016, both CC BY 4.0."
+    path: plants/parkinsons/ortone2023/
+    spec: ortone2023
+    rights: {license: CC-BY-4.0, ai_tools: allowed}
+
   - id: plant.zimet2025
     name: Phase pairs and coupled Hodgkin-Huxley-type population (Zimet, Rajabi & Moehlis 2025)
     kind: plant
@@ -450,7 +460,7 @@ components:
     credit: NeuralEnsemble developers; python-quantities developers
 
   - id: dep.scipy
-    name: "SciPy (the core: the Kumaravelu 2016 plant, the Duchet 2021 plant and its fields and statistics; the `signal` and `bo` extras: the beta ARV readout and .mat datasets, the Grado 2018 optimizers; 1.4.1 in extras/fleming2020)"
+    name: "SciPy (the core: the Kumaravelu 2016 plant, the Duchet 2021 plant and its fields and statistics, the Ortone 2023 spectra; the `signal` and `bo` extras: the beta ARV readout and .mat datasets, the Grado 2018 optimizers; 1.4.1 in extras/fleming2020)"
     kind: library
     mode: linked
     license: BSD-3-Clause
@@ -474,7 +484,7 @@ components:
     credit: NumPy developers
 
   - id: dep.numba
-    name: "Numba (the core: the Kumaravelu 2016 plant's default integrator, and the Duchet 2021 stimulation runs)"
+    name: "Numba (the core: the Kumaravelu 2016 plant's default integrator, the Duchet 2021 stimulation runs, and the Ortone 2023 network)"
     kind: library
     mode: linked
     license: BSD-2-Clause
