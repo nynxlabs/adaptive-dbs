@@ -16,15 +16,24 @@ An environment is a simulated brain circuit. A controller reads its activity and
 stimulate it. The easiest one to start with comes first. The STN (subthalamic nucleus) and GPe
 (external globus pallidus) are two parts of the basal ganglia.
 
-**Runs** means you can run it. **Being checked** means it runs, and we're comparing it with its
-paper. [The tracker](tracker.md) has the details.
+How far along each piece is:
+
+- **planned:** next in line, with nothing to run yet.
+- **runs:** you can run it, and its tests pass. We haven't started checking it against a paper, or
+  there's no paper to check it against.
+- **being checked:** it runs, and we're checking it against its paper. Any numbers or plots are in
+  progress: a difference there may well be ours, not the paper's.
+- **results published:** the check is finished, and you can read here how it compares with its paper
+  or reference data.
+- **matches the original:** for GPU versions, the same statistics as the version we rewrote. It
+  doesn't say whether that version matches its paper.
 
 ### van Albada & Robinson 2009
 
 The average activity of nine groups of cells. A good first one:
 [a short example](../plants/parkinsons/vanalbada2009/README.md#try-it) runs in about a second.
 
-[The circuit](../plants/parkinsons/vanalbada2009/README.md): **being checked**.
+- [The circuit](../plants/parkinsons/vanalbada2009/README.md): **being checked**.
 
 | Runs on it | What it does | State |
 | --- | --- | --- |
@@ -34,7 +43,7 @@ The average activity of nine groups of cells. A good first one:
 
 The average activity of two areas, the STN and GPe. Small.
 
-[The circuit](../plants/parkinsons/holgado2010/README.md): **being checked**.
+- [The circuit](../plants/parkinsons/holgado2010/README.md): **being checked**.
 
 | Runs on it | What it does | State |
 | --- | --- | --- |
@@ -44,7 +53,7 @@ The average activity of two areas, the STN and GPe. Small.
 
 The STN and GPe, spread out in space. Small, and stimulated with light instead of electric pulses.
 
-[The circuit](../plants/parkinsons/detorakis2015/README.md): **being checked**.
+- [The circuit](../plants/parkinsons/detorakis2015/README.md): **being checked**.
 
 | Runs on it | What it does | State |
 | --- | --- | --- |
@@ -52,10 +61,10 @@ The STN and GPe, spread out in space. Small, and stimulated with light instead o
 
 ### Kumaravelu et al. 2016
 
-Single spiking cells, from cortex to thalamus. It also has a
-[GPU version](../plants/parkinsons/kumaravelu2016/PARITY.md).
+Single spiking cells, from cortex to thalamus.
 
-[The circuit](../plants/parkinsons/kumaravelu2016/README.md): **being checked**.
+- [The circuit](../plants/parkinsons/kumaravelu2016/README.md): **being checked**.
+- [GPU version](../plants/parkinsons/kumaravelu2016/PARITY.md): **matches the original**, our own processor version, over 16 seeds.
 
 | Runs on it | What it does | State |
 | --- | --- | --- |
@@ -66,15 +75,21 @@ No paper's own controller runs here yet. You can [try yours](compare.md).
 ### Fleming, Dunn & Lowery 2020
 
 Single spiking cells, with the fibers DBS acts on. Controllers can change the strength of the
-stimulation only. It's slow, so there's a [GPU version](../extras/fleming2020/twin/README.md) too.
+stimulation only. This one is the authors' own code, linked rather than copied. It's slow, so we
+rewrote it for graphics cards.
 
-[The circuit](../extras/fleming2020/README.md): **being checked**.
+- [The circuit](../extras/fleming2020/README.md): **being checked**.
+- [GPU version](../extras/fleming2020/twin/PARITY.md): **matches the original**, the authors' code, over 16
+  seeds in double precision.
+- [GPU version with a controller](../extras/fleming2020/twin/PARITY.md): **matches the original**, on
+  all 19 measures we chose beforehand, with five control settings.
 
 | Runs on it | What it does | State |
 | --- | --- | --- |
 | [Fleming, Orłowski, Lowery & Chaillet 2020](../controllers/parkinsons/baselines/README.md) | stimulates in proportion to beta, and tunes itself | being checked |
 | [Biswas & An 2024](../controllers/parkinsons/neuromorphic/README.md) | a simple artificial neuron that fires when beta is high | being checked |
-| [Opri et al. 2025](../extras/fleming2020/README.md#dlep-panel-opri-et-al-2025) | not a controller: measures the brain's response to each pulse | being checked |
+
+[Studies on the GPU version](../extras/fleming2020/twin/studies/README.md) have their own table.
 
 ### Not on an environment yet
 
@@ -83,3 +98,26 @@ stimulation only. It's slow, so there's a [GPU version](../extras/fleming2020/tw
 | [SEA-DBS](../controllers/parkinsons/rl/sea_dbs/README.md) | reinforcement learning; only its structure is here, never trained | runs |
 | Mehregan et al. 2024 | reinforcement learning | planned |
 | Nguyen et al. 2025 | reinforcement learning | planned |
+
+Someone has to read the Mehregan and Nguyen papers first, because they aren't open to AI tools.
+
+## Measures
+
+| Measure | What it does | State |
+| --- | --- | --- |
+| [Beta amplitude](../adapters/README.md) | how strong beta is; reproduces the values stored in the public PESD dataset to about 1e-4 | results published |
+| [Opri et al. 2025](../extras/fleming2020/README.md#dlep-panel-opri-et-al-2025) | the brain's response to each pulse, on the Fleming network | being checked |
+
+## Open questions
+
+Things to check, not findings. If one interests you, come help us figure it out.
+
+- **Settings.** Papers that share a circuit may each run it with their own step length, signal and
+  readout. Check these before training or comparing anything on it.
+- **Actions.** For each learning controller, what exactly does the network output, and how does that
+  become pulses?
+- **Rewards.** Which constant policy, such as always on or always off, does each reward favour on our
+  circuits? A learner that only finds that policy may still be doing what the reward asks.
+- **Seeds.** How often does a result hold across seeds, rather than on one?
+- **Thresholds.** Levels set from a run without stimulation may sit where the stimulated signal never
+  returns. Check each circuit before using the default percentiles.

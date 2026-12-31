@@ -27,7 +27,7 @@ far we got going off its paper. Code that works but breaks a rule below can't be
 | `controllers/parkinsons/` | `baselines/`, `adc/`, `neuromorphic/`, `rl/` |
 | `extras/<name>/` | opt-in modules under their own license, such as `fleming2020/` (GPL-3.0). The core never imports them |
 | `examples/` | short examples that run in the tests |
-| `docs/` | [compare.md](docs/compare.md) (comparing your work with ours) and [tracker.md](docs/tracker.md) (status, open questions) |
+| `docs/` | [compare.md](docs/compare.md) (comparing your work with ours) and a page per condition, like [parkinsons.md](docs/parkinsons.md) (what runs on what, status, open questions) |
 | `licenses.yaml`, `tools/licenses.py` | the license map and its checker, which renders [LICENSES.md](LICENSES.md) |
 
 ## Set up and test
@@ -113,7 +113,9 @@ So don't open the authors' code, their repository, its README, a port or a model
 while a paper's first two stages are open, not even to check one value. Whoever has read a paper's code
 can't write its paper-only or similar-work version, and from the code stage on, one party reads the code and
 writes down facts while another, who hasn't seen it, writes ours. If you've seen the code by
-accident, say so at once. Watch your own web searches: they often land on repositories.
+accident, say so at once. Watch your own web searches: they often land on repositories. A
+from-the-paper Fleming 2020 rebuild, if we ever do one, needs someone who has never opened
+`extras/fleming2020/`.
 
 **4. No value read off a plot without a person's check.** Numbers printed in text, tables or
 captions are fine. A number you got from a curve, bar or scatter plot, by eye or with a tool, is a
@@ -123,8 +125,12 @@ depend on it before then. Never mark one as checked yourself.
 **5. Write it down before you run it.** Before a run that's meant to answer something, commit the
 question, the metric, the pass criteria, the seeds, how many, and when you'll stop. Don't change
 them after seeing results. If you must, say so and use fresh seeds. Seeds used for exploring or
-tuning are never used for the final result ([tracker.md](docs/tracker.md) lists the ones we've used
-up).
+tuning are never used for the final result. We've used these up:
+
+| Paper | Runs | Seeds |
+| --- | --- | --- |
+| Join et al. 2025 | Scenario 3 | 1000–1199 |
+| Detorakis et al. 2015 | the nominal run and protocols B to E | 1000–1199 |
 
 **6. Report what happened.** A failed gate, a null result or a rebuild that doesn't match its paper
 is a result: report it as clearly as a success, with the seeds and settings. Never loosen a

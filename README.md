@@ -74,7 +74,7 @@ flowchart LR
 | --- | --- |
 | [`adapters/`](adapters/README.md) | the shared interface, the pairing checks and the scores |
 | [`controllers/`](controllers) | the methods that decide when and how to stimulate |
-| [`docs/`](docs) | the tracker, the Parkinson's page, and how to compare your work with ours |
+| [`docs/`](docs) | the Parkinson's page, and how to compare your work with ours |
 | [`examples/`](examples) | short scripts to start from |
 | [`extras/`](extras/fleming2020/README.md) | opt-in pieces that keep their own license |
 | [`plants/`](plants) | the simulated brain circuits |
@@ -116,7 +116,7 @@ Making slow simulations run on a graphics card, many copies at once, and checkin
 
 **Match the original** means the same statistics as the version we rewrote, over many random seeds. It doesn't say whether that version matches its paper.
 
-The [tracker](docs/tracker.md) names every piece that's here, and the ones up next. Our records for each paper are kept separately for now.
+The [Parkinson's page](docs/parkinsons.md) names every piece that's here, and the ones up next. Our records for each paper are kept separately for now.
 
 ## Get involved
 
@@ -144,8 +144,7 @@ uv run python examples/your_controller.py
 
 | You want to | Go to |
 | --- | --- |
-| see what's here and how far along it is | [the tracker](docs/tracker.md) |
-| see each Parkinson's circuit and what runs on it | [the Parkinson's page](docs/parkinsons.md) |
+| see each circuit, what runs on it, and how far along it is | [the Parkinson's page](docs/parkinsons.md) |
 | run a simulated brain circuit on a laptop | [a short example](plants/parkinsons/vanalbada2009/README.md) |
 | test your own controller, circuit or results | [compare.md](docs/compare.md) |
 | add a circuit or controller, or point a coding agent here | [AGENTS.md](AGENTS.md) |

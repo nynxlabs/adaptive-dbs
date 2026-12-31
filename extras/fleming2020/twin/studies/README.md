@@ -2,7 +2,7 @@
 
 Questions we ask on the twin, the GPU rewrite of the Fleming network, because the original is too slow
 for them. [PARITY.md](../PARITY.md) says how far the twin matches the original. The states mean the
-same as in the [tracker](../../../../docs/tracker.md).
+same as on the [Parkinson's page](../../../../docs/parkinsons.md).
 
 | Study | Asks | State | Script |
 | --- | --- | --- | --- |
