@@ -49,6 +49,8 @@ def _states(name: str) -> list[tuple[str, list[str], str]]:
     found = []
     for line in (ROOT / "docs" / name).read_text(encoding="utf-8").splitlines():
         cells = [c.strip() for c in line.strip("|").split("|")] if line.startswith("|") else []
+        if circuit := re.fullmatch(r"(\[The circuit\]\(.*\)): \*\*(.*)\*\*\.", line):
+            cells = list(circuit.groups())
         state = next((c for c in cells[1:] if c in REPLICATION), None)
         if state:
             found.append((re.sub(r"\[([^\]]*)\]\([^)]*\)", r"\1", cells[0]), re.findall(r"\]\(([^)]*)\)", cells[0]), state))

@@ -24,27 +24,30 @@ paper. [The tracker](tracker.md) has the details.
 The average activity of nine groups of cells. A good first one:
 [a short example](../plants/parkinsons/vanalbada2009/README.md#try-it) runs in about a second.
 
-| | What it does | State |
+[The circuit](../plants/parkinsons/vanalbada2009/README.md): **being checked**.
+
+| Runs on it | What it does | State |
 | --- | --- | --- |
-| [The circuit](../plants/parkinsons/vanalbada2009/README.md) | | being checked |
 | [Grado et al. 2018](../controllers/parkinsons/adc/README.md) | learns good settings by trying them | being checked |
 
 ### Nevado-Holgado et al. 2010
 
 The average activity of two areas, the STN and GPe. Small.
 
-| | What it does | State |
+[The circuit](../plants/parkinsons/holgado2010/README.md): **being checked**.
+
+| Runs on it | What it does | State |
 | --- | --- | --- |
-| [The circuit](../plants/parkinsons/holgado2010/README.md) | | being checked |
 | [Join et al. 2025](../controllers/parkinsons/baselines/README.md) | corrects its error without a model of the brain | being checked |
 
 ### Detorakis et al. 2015
 
 The STN and GPe, spread out in space. Small, and stimulated with light instead of electric pulses.
 
-| | What it does | State |
+[The circuit](../plants/parkinsons/detorakis2015/README.md): **being checked**.
+
+| Runs on it | What it does | State |
 | --- | --- | --- |
-| [The circuit](../plants/parkinsons/detorakis2015/README.md) | | being checked |
 | [Detorakis et al. 2015](../controllers/parkinsons/baselines/README.md) | light in proportion to activity, at each point in space | being checked |
 
 ### Kumaravelu et al. 2016
@@ -52,9 +55,10 @@ The STN and GPe, spread out in space. Small, and stimulated with light instead o
 Single spiking cells, from cortex to thalamus. It also has a
 [GPU version](../plants/parkinsons/kumaravelu2016/PARITY.md).
 
-| | What it does | State |
+[The circuit](../plants/parkinsons/kumaravelu2016/README.md): **being checked**.
+
+| Runs on it | What it does | State |
 | --- | --- | --- |
-| [The circuit](../plants/parkinsons/kumaravelu2016/README.md) | | being checked |
 | [Conventional controllers](../controllers/parkinsons/baselines/README.md) | always on, on above a level, or in proportion to the signal | runs |
 
 No paper's own controller runs here yet. You can [try yours](compare.md).
@@ -64,16 +68,17 @@ No paper's own controller runs here yet. You can [try yours](compare.md).
 Single spiking cells, with the fibers DBS acts on. Controllers can change the strength of the
 stimulation only. It's slow, so there's a [GPU version](../extras/fleming2020/twin/README.md) too.
 
-| | What it does | State |
+[The circuit](../extras/fleming2020/README.md): **being checked**.
+
+| Runs on it | What it does | State |
 | --- | --- | --- |
-| [The circuit](../extras/fleming2020/README.md) | | being checked |
 | [Fleming, Orłowski, Lowery & Chaillet 2020](../controllers/parkinsons/baselines/README.md) | stimulates in proportion to beta, and tunes itself | being checked |
 | [Biswas & An 2024](../controllers/parkinsons/neuromorphic/README.md) | a simple artificial neuron that fires when beta is high | being checked |
 | [Opri et al. 2025](../extras/fleming2020/README.md#dlep-panel-opri-et-al-2025) | not a controller: measures the brain's response to each pulse | being checked |
 
 ### Not on an environment yet
 
-| | What it does | State |
+| Controller | What it does | State |
 | --- | --- | --- |
 | [SEA-DBS](../controllers/parkinsons/rl/sea_dbs/README.md) | reinforcement learning; only its structure is here, never trained | runs |
 | Mehregan et al. 2024 | reinforcement learning | planned |
