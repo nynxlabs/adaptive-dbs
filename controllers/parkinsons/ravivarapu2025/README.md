@@ -1,5 +1,9 @@
 # controllers/parkinsons/ravivarapu2025: SEA-DBS skeleton
 
+> **in progress. a difference here may well be ours, not the paper's.**
+
+**State: built, structure only.** It has never been trained, so there's nothing to compare with the paper yet.
+
 SEA-DBS (Ravivarapu et al., arXiv 2507.06326, CC BY 4.0), built from our private pawtrace spec
 `.pawtrace/papers/ravivarapu/spec.yaml` only. This is a skeleton, not a rebuild: it has the
 structure the spec states (actor, critic and predictive model; Gumbel-Softmax exploration with annealing; the
@@ -26,6 +30,10 @@ Install the learner with the `rl` extra (`pip install adaptive-dbs[rl]`; the dev
 already includes it).
 
 ## Open items: where each lives
+
+Going off the paper, this is how far we got: there are 33 things we need that we couldn't find in it
+(`missing`), and 13 we could read more than one way (`ambiguous`). Two AI agents made this reading, the second
+checking the first, and a person hasn't gone through it yet. If you find one of them in the paper, please tell us.
 
 Every non-`stated` item in the spec, checked by `tests/test_sea_dbs.py`. "Required field"
 means `SeaDbsConfig` won't construct without it. "Raises" means that reading, or the whole
