@@ -279,6 +279,25 @@ components:
     spec: weerasinghe2019
     rights: {license: CC-BY-4.0, ai_tools: allowed}
     credit: "Method: Weerasinghe, Duchet, Cagnan, Brown, Bick & Bogacz (2019), PLOS Comput Biol 15:e1006575 (CC BY 4.0). Our implementation, written from the paper."
+  - id: controller.tian2024
+    name: PID control of DBS frequency (Tian et al. 2024, Eq. 10)
+    kind: controller
+    mode: own
+    license: Apache-2.0
+    path: controllers/essential_tremor/tian2024/
+    spec: tian2024
+    rights: {license: CC-BY-4.0, ai_tools: allowed}
+    credit: "Method: Tian, Saradhi, Bello, Johnson, D'Eleuterio, Popovic & Lankarany (2024), Front Netw Physiol 4:1356653, doi:10.3389/fnetp.2024.1356653 (CC BY 4.0). Our implementation, written from the paper and its supplement; adapters/tian2024_panels.py runs it."
+
+  - id: plant.tian2024_table
+    name: Tian et al. 2024's printed outputs as a lookup table (not a brain model)
+    kind: plant
+    mode: own
+    license: Apache-2.0
+    path: plants/essential_tremor/tian2024_table/
+    spec: tian2024
+    rights: {license: CC-BY-4.0, ai_tools: allowed}
+    credit: "14 output values from supplement Table 3 of Tian, Saradhi, Bello, Johnson, D'Eleuterio, Popovic & Lankarany (2024), Front Netw Physiol 4:1356653 (CC BY 4.0). The code is ours."
 
   - id: controller.join2026
     name: Model-free intelligent proportional (iP) controller and beta peak-to-peak readout (Join et al. 2025)

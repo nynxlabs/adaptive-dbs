@@ -29,6 +29,7 @@ your plant, or only your numbers.
 | `duchet2021_panels.py` | builds the phase-space controller of Duchet et al. 2021 from a set of model parameters, checks our discount factor against the text, and holds the pawtrace panel entries |
 | `duchet2021_experiment.py`, `duchet2021_fast.py` | that paper's comparisons of isostable, Hilbert and phase-locked stimulation on three patient fits, and the compiled loop they run on |
 | `weerasinghe2019_panels.py` | the pawtrace panel entries for Weerasinghe et al. 2019: simulated against reduced response curves, how the amplitude and phase curves go together, pulses that reach only some oscillators, and power at negative frequencies |
+| `tian2024_panels.py` | the pawtrace panel entry for Tian et al. 2024: their frequency controller on a table of their model's outputs |
 | `mixed_model.py` | F-tests for a linear model with one random intercept (Satterthwaite's degrees of freedom) |
 | `datasets/pesd.py` | the PESD dataset (CC0, linked, cloned by you): loader and the check of our readout against its own ARV |
 | `scenarios/biswas2024.py` | the 30 s controller comparison of Biswas & An 2024 (off, open loop 2.5 mA, on-off and dual LIF) on any amplitude plant, through `run_scenario`; MSE, power and suppression efficiency in every reading the paper leaves open |
