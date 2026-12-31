@@ -22,9 +22,10 @@ far we got going off its paper. Code that works but breaks a rule below can't be
 | Path | Holds |
 | --- | --- |
 | `adapters/` | the plant and controller interfaces, pairing, metrics, readouts, result files, scenario runners ([README](adapters/README.md)) |
-| `plants/parkinsons/<model>/` | simulated circuits, each with its README and tests |
+| `plants/parkinsons/<model>/`, `plants/essential_tremor/<model>/` | simulated circuits, each with its README and tests |
 | `plants/mock/` | a toy plant for tests. It models nothing: never report a result from it |
 | `controllers/parkinsons/<paper>/` | one folder per paper, named like the circuits; `baselines/` holds the conventional ones (always on, thresholds, P and PI) |
+| `controllers/essential_tremor/<paper>/` | the same, for essential tremor |
 | `extras/<name>/` | opt-in modules under their own license, such as `fleming2020/` (GPL-3.0). The core never imports them |
 | `examples/` | short examples that run in the tests |
 | `docs/` | [compare.md](docs/compare.md) (comparing your work with ours) and a page per condition, like [parkinsons.md](docs/parkinsons.md) (what runs on what, status, open questions) |
@@ -131,6 +132,7 @@ tuning are never used for the final result. We've used these up:
 | --- | --- | --- |
 | Join et al. 2025 | Scenario 3 | 1000–1199 |
 | Detorakis et al. 2015 | the nominal run and protocols B to E | 1000–1199 |
+| Duchet et al. 2021 | the quick, full and phase-locked comparisons | 100–129, 200–201, 300 |
 
 **6. Report what happened.** A failed gate, a null result or a rebuild that doesn't match its paper
 is a result: report it as clearly as a success, with the seeds and settings. Never loosen a

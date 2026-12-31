@@ -1,7 +1,7 @@
 # Parkinson's disease
 
 This is where the hub starts. Parkinson's is the most common use of deep brain stimulation (DBS),
-and it's what every published circuit and controller here is about so far.
+and it's what almost everything here is about so far. [Essential tremor](essential-tremor.md) has its own page.
 
 Many people with Parkinson's have a strong rhythm of about 13 to 30 beats per second, called **beta**,
 in a group of deep brain areas called the basal ganglia. It's linked to slowness and stiffness, and

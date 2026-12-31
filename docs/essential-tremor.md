@@ -1,0 +1,26 @@
+# Essential tremor
+
+Essential tremor makes hands, and sometimes the head or voice, shake at a steady rhythm. Deep brain
+stimulation (DBS) can calm it, usually in a part of the thalamus called the VIM. An adaptive
+controller can follow the tremor and time its pulses to it.
+
+This page is just starting, with one circuit so far. [The Parkinson's page](parkinsons.md) has more.
+
+Everything here is simulation: this is research software, not a medical device.
+
+## Environments, and what runs on each
+
+An environment is a simulated brain circuit. The states mean the same as on
+[the Parkinson's page](parkinsons.md#environments-and-what-runs-on-each).
+
+### Duchet et al. 2021
+
+The average activity of two areas, the VIM and the nRT (reticular nucleus) of the thalamus, fitted to
+three patients. Small. The fitted settings come from an earlier paper by the same group.
+
+- [The circuit](../plants/essential_tremor/duchet2021/README.md): **being checked**. That page has our
+  scores so far. They're in progress: a difference there may well be ours, not the paper's.
+
+| Runs on it | What it does | State |
+| --- | --- | --- |
+| [Duchet et al. 2021](../controllers/essential_tremor/duchet2021/README.md) | one pulse per tremor cycle, timed by how much it should help | being checked |
