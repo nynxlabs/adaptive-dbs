@@ -145,7 +145,7 @@ uv run python examples/your_controller.py
 | You want to | Go to |
 | --- | --- |
 | see what's here and how far along it is | [the tracker](docs/tracker.md) |
-| see the circuits and controllers for Parkinson's | [the Parkinson's page](docs/parkinsons.md) |
+| see each Parkinson's circuit and what runs on it | [the Parkinson's page](docs/parkinsons.md) |
 | run a simulated brain circuit on a laptop | [a short example](plants/parkinsons/vanalbada2009/README.md) |
 | test your own controller, circuit or results | [compare.md](docs/compare.md) |
 | add a circuit or controller, or point a coding agent here | [AGENTS.md](AGENTS.md) |

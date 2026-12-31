@@ -3,7 +3,7 @@
 Where each piece of this repository stands. Everything here is a simulation, and running isn't the
 same as matching the paper.
 
-New to these names? [The Parkinson's page](parkinsons.md) explains each circuit and controller.
+New to these names? [The Parkinson's page](parkinsons.md) shows what runs on each circuit.
 
 - **planned:** next in line, with nothing to run yet.
 - **runs:** you can run it, and its tests pass. We haven't started checking it against a paper, or

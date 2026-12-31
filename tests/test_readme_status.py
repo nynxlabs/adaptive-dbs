@@ -1,4 +1,4 @@
-"""The README's status counts agree with the rows in docs/tracker.md."""
+"""The README's status counts and the Parkinson's page agree with the rows in docs/tracker.md."""
 
 import re
 from pathlib import Path
@@ -42,3 +42,22 @@ def test_rewriting_counts():
     next_up, idle, matches = _tracked("## Rewrites", REWRITING)
     assert (runs, matching) == (idle + matches, matches)
     assert planned >= next_up
+
+
+def _states(name: str) -> list[tuple[str, list[str], str]]:
+    """Each row with a replication state: its name, its links and that state."""
+    found = []
+    for line in (ROOT / "docs" / name).read_text(encoding="utf-8").splitlines():
+        cells = [c.strip() for c in line.strip("|").split("|")] if line.startswith("|") else []
+        state = next((c for c in cells[1:] if c in REPLICATION), None)
+        if state:
+            found.append((re.sub(r"\[([^\]]*)\]\([^)]*\)", r"\1", cells[0]), re.findall(r"\]\(([^)]*)\)", cells[0]), state))
+    return found
+
+
+def test_parkinsons_page_states():
+    """Every circuit and controller in the tracker is on the page, in the same state."""
+    tracked = [r for r in _states("tracker.md") if "beta_arv.py" not in r[0]]
+    page = _states("parkinsons.md")
+    key = lambda rows: sorted((str(links or name.split(",")[0]), state) for name, links, state in rows)
+    assert key(page) == key(tracked)
