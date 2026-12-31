@@ -260,6 +260,26 @@ components:
     rights: {license: CC-BY-4.0, ai_tools: allowed}
     credit: "Method: Duchet, Weerasinghe, Bick & Bogacz (2021), J Neural Eng 18:046023 (CC BY 4.0), whose isostable computation follows Mauroy, Mezić & Moehlis (2013). Our implementation, written from the Duchet papers; the fields are in adapters/amplitude_fields.py."
 
+  - id: plant.weerasinghe2019
+    name: Coupled-oscillator population for essential tremor, with its reduced response curves (Weerasinghe et al. 2019)
+    kind: plant
+    mode: own
+    license: Apache-2.0
+    path: plants/essential_tremor/weerasinghe2019/
+    spec: weerasinghe2019
+    rights: {license: CC-BY-4.0, ai_tools: allowed}
+    credit: "Model: Weerasinghe, Duchet, Cagnan, Brown, Bick & Bogacz (2019), PLOS Comput Biol 15:e1006575, doi:10.1371/journal.pcbi.1006575 (CC BY 4.0). Our implementation, written from the paper and its supplement; adapters/weerasinghe2019_panels.py runs its simulations."
+
+  - id: controller.weerasinghe2019
+    name: Phase-locked and hybrid stimulation (Weerasinghe et al. 2019)
+    kind: controller
+    mode: own
+    license: Apache-2.0
+    path: controllers/essential_tremor/weerasinghe2019/
+    spec: weerasinghe2019
+    rights: {license: CC-BY-4.0, ai_tools: allowed}
+    credit: "Method: Weerasinghe, Duchet, Cagnan, Brown, Bick & Bogacz (2019), PLOS Comput Biol 15:e1006575 (CC BY 4.0). Our implementation, written from the paper."
+
   - id: controller.join2026
     name: Model-free intelligent proportional (iP) controller and beta peak-to-peak readout (Join et al. 2025)
     kind: controller
