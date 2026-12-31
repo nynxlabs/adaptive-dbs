@@ -63,6 +63,16 @@ components:
     spec: detorakis2015
     rights: {license: CC-BY-4.0, ai_tools: allowed}
 
+  - id: plant.ahmadi2026
+    name: Excitatory-inhibitory network with phase-timed pulses (Ahmadi et al. 2026)
+    kind: plant
+    mode: own
+    license: Apache-2.0
+    credit: "Model: Ahmadi, Madadi Asl & Valizadeh (2026), arXiv 2608.15081 (CC BY 4.0). Our implementation, written from the paper."
+    path: plants/parkinsons/ahmadi2026/
+    spec: ahmadi2026
+    rights: {license: CC-BY-4.0, ai_tools: allowed}
+
   - id: code.detorakis2015
     name: Detorakis et al. code (github gdetor/neuralfieldDBSmodel)
     kind: code

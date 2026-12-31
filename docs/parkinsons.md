@@ -104,6 +104,19 @@ The average activity of nine groups of cells. A good first one:
 | --- | --- | --- |
 | [Grado et al. 2018](../controllers/parkinsons/adc/README.md) | learns good settings by trying them | being checked |
 
+### Ahmadi et al. 2026
+
+Single spiking cells: 800 that excite and 200 that inhibit, wired at random, with short pulses into all
+of them at once. It's a generic cortical-style network, not a basal ganglia circuit; Parkinson's is what
+the paper is about.
+
+- [The circuit](../plants/parkinsons/ahmadi2026/README.md): **runs**. It's built, and nothing has been
+  compared with the paper yet.
+
+No controller runs here yet. Our version of the paper's protocols times each pulse by running the
+simulation again, which a controller can't do.
+[Ways to help](../plants/parkinsons/ahmadi2026/README.md#you-could-help-by).
+
 ## Measures
 
 | Measure | What it does | State |
