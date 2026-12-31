@@ -25,6 +25,10 @@ your plant, or only your numbers.
 | `phase_response.py` | `PhaseResponse`: a neuron's phase response curve as a Fourier series, which a plant hands to a phase-based controller |
 | `zimet2025_panels.py` | the pawtrace panel entries for Zimet et al. 2025: neuron pairs, large beta, and the population under event-based stimulation |
 | `tse2026_panels.py` | the pawtrace panel entries for Tse, Ermentrout & Rubin 2026: the rate model with and without the STN over drive, strength and delay, and single cells locked to periodic inhibition. The paper's spiking network isn't included |
+| `amplitude_fields.py` | amplitude fields of a noisy oscillator around a stable focus in the plane (Duchet et al. 2021): isostable and Hilbert amplitude, what a pulse changes at each point, and the same along the coming cycle |
+| `duchet2021_panels.py` | builds the phase-space controller of Duchet et al. 2021 from a set of model parameters, checks our discount factor against the text, and holds the pawtrace panel entries |
+| `duchet2021_experiment.py`, `duchet2021_fast.py` | that paper's comparisons of isostable, Hilbert and phase-locked stimulation on three patient fits, and the compiled loop they run on |
+| `mixed_model.py` | F-tests for a linear model with one random intercept (Satterthwaite's degrees of freedom) |
 | `datasets/pesd.py` | the PESD dataset (CC0, linked, cloned by you): loader and the check of our readout against its own ARV |
 | `scenarios/biswas2024.py` | the 30 s controller comparison of Biswas & An 2024 (off, open loop 2.5 mA, on-off and dual LIF) on any amplitude plant, through `run_scenario`; MSE, power and suppression efficiency in every reading the paper leaves open |
 | `scenarios/fleming2020_selftuning.py` | the three 130 s scenarios of Fleming et al. 2020 (target, beta and impedance changes) as data, `run_scenario` (per-step log written to disk as it runs, finished runs reused), Eq. (10) MSE and Eq. (11) power under both readings, and the Table 2 panel series |

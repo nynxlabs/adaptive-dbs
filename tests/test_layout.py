@@ -4,6 +4,7 @@
 def test_packages_import():
     import adapters  # noqa: F401
     import adapters.scenarios.fleming2020_selftuning  # noqa: F401
+    import controllers.essential_tremor.duchet2021  # noqa: F401
     import controllers.parkinsons.baselines  # noqa: F401
     import controllers.parkinsons.biswas2024  # noqa: F401
     import controllers.parkinsons.detorakis2015  # noqa: F401
@@ -13,6 +14,7 @@ def test_packages_import():
     import controllers.parkinsons.mehregan2024  # noqa: F401
     import controllers.parkinsons.nguyen2025  # noqa: F401
     import controllers.parkinsons.ravivarapu2025  # noqa: F401
+    import plants.essential_tremor.duchet2021  # noqa: F401
     import plants.parkinsons.holgado2010  # noqa: F401
     import plants.parkinsons.detorakis2015  # noqa: F401
     import plants.parkinsons.ahmadi2026  # noqa: F401

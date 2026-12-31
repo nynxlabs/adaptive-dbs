@@ -220,6 +220,36 @@ components:
     rights: {license: CC-BY-4.0, ai_tools: allowed}
     credit: "Model: Nevado-Holgado, Terry & Bogacz (2010), J Neurosci; equations and values from Join, Orłowski, Chaillet, Lowery, Mounier & Fliess (2025), CMSB 2025, LNCS 15959, pp. 388-401, doi:10.1007/978-3-032-01436-8_21, CC BY 4.0 (HAL hal-05551494). Our implementation, written from the Join paper."
 
+  - id: plant.duchet2021
+    name: Wilson-Cowan model of essential tremor (Duchet, Weerasinghe, Bick & Bogacz 2021)
+    kind: plant
+    mode: own
+    license: Apache-2.0
+    path: plants/essential_tremor/duchet2021/
+    spec: duchet2021
+    rights: {license: CC-BY-4.0, ai_tools: allowed}
+    credit: "Model: Duchet, Weerasinghe, Bick & Bogacz (2021), J Neural Eng 18:046023, doi:10.1088/1741-2552/abd90d (CC BY 4.0). Our implementation, written from the paper and its supplement; the fitted parameters in similar_work.py are from Duchet et al. (2020), paper.duchet2020."
+
+  - id: paper.duchet2020
+    name: "Duchet, Weerasinghe, Cagnan et al. 2020 (J Math Neurosci 10:4), cited by Duchet et al. 2021 for its patient fits"
+    kind: paper
+    mode: reference
+    rights: {license: CC-BY-4.0, ai_tools: allowed}
+    spec: duchet2020
+    source: https://pmc.ncbi.nlm.nih.gov/articles/PMC7105566/
+    credit: "Duchet, Weerasinghe, Cagnan, Brown, Bick & Bogacz (2020), J Math Neurosci 10:4, doi:10.1186/s13408-020-00081-0"
+    note: "Facts used: the three patient fits, the phase tracker's rules, the lead-in and the finer time step. Read from the PubMed Central copy, not the bioRxiv preprint, which is under CC BY-NC-ND."
+
+  - id: controller.duchet2021
+    name: Phase-space stimulation from isostable or Hilbert amplitude fields, and phase-locked pulses (Duchet et al. 2021)
+    kind: controller
+    mode: own
+    license: Apache-2.0
+    path: controllers/essential_tremor/duchet2021/
+    spec: duchet2021
+    rights: {license: CC-BY-4.0, ai_tools: allowed}
+    credit: "Method: Duchet, Weerasinghe, Bick & Bogacz (2021), J Neural Eng 18:046023 (CC BY 4.0), whose isostable computation follows Mauroy, Mezić & Moehlis (2013). Our implementation, written from the Duchet papers; the fields are in adapters/amplitude_fields.py."
+
   - id: controller.join2026
     name: Model-free intelligent proportional (iP) controller and beta peak-to-peak readout (Join et al. 2025)
     kind: controller
@@ -371,7 +401,7 @@ components:
     credit: NeuralEnsemble developers; python-quantities developers
 
   - id: dep.scipy
-    name: "SciPy (the core: the Kumaravelu 2016 plant; the `signal` and `bo` extras: the beta ARV readout and .mat datasets, the Grado 2018 optimizers; 1.4.1 in extras/fleming2020)"
+    name: "SciPy (the core: the Kumaravelu 2016 plant, the Duchet 2021 plant and its fields and statistics; the `signal` and `bo` extras: the beta ARV readout and .mat datasets, the Grado 2018 optimizers; 1.4.1 in extras/fleming2020)"
     kind: library
     mode: linked
     license: BSD-3-Clause
@@ -395,7 +425,7 @@ components:
     credit: NumPy developers
 
   - id: dep.numba
-    name: "Numba (the core: the Kumaravelu 2016 plant's default integrator)"
+    name: "Numba (the core: the Kumaravelu 2016 plant's default integrator, and the Duchet 2021 stimulation runs)"
     kind: library
     mode: linked
     license: BSD-2-Clause
