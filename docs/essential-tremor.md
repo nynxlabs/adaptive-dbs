@@ -4,7 +4,7 @@ Essential tremor makes hands, and sometimes the head or voice, shake at a steady
 stimulation (DBS) can calm it, usually in a part of the thalamus called the VIM. An adaptive
 controller can follow the tremor and time its pulses to it.
 
-This page is just starting, with one circuit so far. [The Parkinson's page](parkinsons.md) has more.
+This page is just starting, with two circuits so far. [The Parkinson's page](parkinsons.md) has more.
 
 Everything here is simulation: this is research software, not a medical device.
 
@@ -24,3 +24,15 @@ three patients. Small. The fitted settings come from an earlier paper by the sam
 | Runs on it | What it does | State |
 | --- | --- | --- |
 | [Duchet et al. 2021](../controllers/essential_tremor/duchet2021/README.md) | one pulse per tremor cycle, timed by how much it should help | being checked |
+
+### Weerasinghe et al. 2019
+
+Thousands of simple oscillators that pull each other into step, which stands for the tremor. The paper turns
+them into short formulas for what one pulse does to the tremor's strength and timing. Small. It stands for no
+particular patient.
+
+- [The circuit](../plants/essential_tremor/weerasinghe2019/README.md): **being checked**. Our first scores are on its page.
+
+| Runs on it | What it does | State |
+| --- | --- | --- |
+| [Weerasinghe et al. 2019](../controllers/essential_tremor/weerasinghe2019/README.md) | one pulse at a chosen point of each tremor cycle, and a hybrid that adds a fast train while the tremor is strong | runs |

@@ -30,7 +30,7 @@ So much of this research is scattered across papers. Our goal is to get every ad
 - **Rewriting** the slow ones, so they run on hardware you can afford, or might already own.
 - **Connecting** them through one interface, so we can compare controllers on equal terms: on the same simulated circuits, scored the same way.
 
-DBS is used for Parkinson's disease, essential tremor, dystonia, epilepsy and OCD, and this hub is open to all of them. We're starting with [Parkinson's](docs/parkinsons.md), the most common use, and have a first circuit for [essential tremor](docs/essential-tremor.md). We have nothing for dystonia, epilepsy or OCD yet, and we'd love help there.
+DBS is used for Parkinson's disease, essential tremor, dystonia, epilepsy and OCD, and this hub is open to all of them. We're starting with [Parkinson's](docs/parkinsons.md), the most common use, and have two circuits for [essential tremor](docs/essential-tremor.md). We have nothing for dystonia, epilepsy or OCD yet, and we'd love help there.
 
 There are a lot of papers to replicate, so we made [pawtrace](https://github.com/nynxlabs/pawtrace). It guides and records the whole process of replicating computational research, from what a paper says to what had to be filled in, so people and AI agents can do it faithfully and anyone can check how.
 
@@ -57,7 +57,7 @@ The full rules are in [AGENTS.md](AGENTS.md#rules-that-protect-the-science).
 
 ## How it fits together
 
-A **circuit** (we also call it a plant) is a simulated piece of the brain. A **controller** reads its signals and decides when and how to stimulate. An **adapter** sits between them, so any controller can run on any circuit that gives it what it needs, and every pair is scored the same way. So far, seven of our ten circuits are connected this way. The other three still run on their own.
+A **circuit** (we also call it a plant) is a simulated piece of the brain. A **controller** reads its signals and decides when and how to stimulate. An **adapter** sits between them, so any controller can run on any circuit that gives it what it needs, and every pair is scored the same way. So far, eight of our eleven circuits are connected this way. The other three still run on their own.
 
 The code is Python. Where plain Python is too slow, we use [numba](https://numba.pydata.org) for fast runs on a processor, or [JAX](https://docs.jax.dev) for running many copies at once on a graphics card.
 
@@ -95,11 +95,11 @@ Here's where their circuits and controllers stand:
 
 | | Planned | Runs | Results published |
 | --- | --- | --- | --- |
-| **Circuits** | ~100 | 10 | 0 |
-| **Controllers** | ~120 | 9 | 0 |
+| **Circuits** | ~100 | 11 | 0 |
+| **Controllers** | ~120 | 10 | 0 |
 
 - **Planned:** we want it here, and it's not in this repository yet. These are rough counts from everything we've found, and they'll move as we read more. We've already started building many of them.
-- **Runs:** it's here, you can run it, and its tests pass. That doesn't mean it matches its paper. We're still checking that for all of them, except the conventional controllers, which don't come from one paper, and SEA-DBS, which isn't trained yet. Some pages may show numbers and plots while we work. They're marked as in progress, and a difference there may well be ours, not the paper's.
+- **Runs:** it's here, you can run it, and its tests pass. That doesn't mean it matches its paper. We're still checking that for all of them, except the conventional controllers, which don't come from one paper, SEA-DBS, which isn't trained yet, and Weerasinghe et al.'s, whose settings we haven't found. Some pages may show numbers and plots while we work. They're marked as in progress, and a difference there may well be ours, not the paper's.
 - **Results published:** we've finished checking it, and you can read here how it compares with its paper, whether it matches or not.
 
 The conventional controllers (continuous stimulation, thresholds, proportional and proportional–integral control) count as one.
