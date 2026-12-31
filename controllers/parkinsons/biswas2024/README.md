@@ -1,4 +1,4 @@
-# controllers/parkinsons/neuromorphic
+# controllers/parkinsons/biswas2024
 
 Neuromorphic DBS controllers on the shared interfaces (`adapters/interface.py`): each reads a
 biomarker every control period and sets the stimulation amplitude.

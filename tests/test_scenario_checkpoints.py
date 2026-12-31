@@ -6,7 +6,7 @@ import re
 import pytest
 
 from adapters.scenarios.fleming2020_selftuning import S1, load_result, run_scenario
-from controllers.parkinsons.baselines.self_tuning import SelfTuningController
+from controllers.parkinsons.fleming2020selftuning.self_tuning import SelfTuningController
 from pawtrace.checkpoint import Checkpoints
 from plants.mock import MockConfig, MockPlant
 

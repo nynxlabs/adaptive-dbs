@@ -679,7 +679,7 @@ Our job queue's timeout sends SIGTERM and SIGKILL 30 s later, so a stop that sav
 The maintainers asked for the Biswas & An 2024 controller comparison (arXiv 2407.17756, §IV) on the
 twin: DBS off, open loop at 2.5 mA, the on-off LIF, the dual LIF and the dual LIF with a reset
 (`studies/biswas2024.py`). The scenario, controllers and measures are the core's, written from the
-paper only (`adapters/scenarios/biswas2024.py`, `controllers/parkinsons/neuromorphic/lif.py`); the
+paper only (`adapters/scenarios/biswas2024.py`, `controllers/parkinsons/biswas2024/lif.py`); the
 twin runner imports them unchanged, as the Table 2 runner does. The NEURON reference is the plant
 runner's 10 seeds (`runs/biswas2024/biswas30s-high-<controller>-s<seed>.json` in the main checkout:
 current control, Z = 0.5 kOhm, the high drive 0.245 nA throughout, 30 s of control after the 2.02 s

@@ -7,7 +7,7 @@ import pytest
 
 from adapters.scenarios.biswas2024 import ConstantAmplitude, checkpoint_store
 from adapters.scenarios.fleming2020_selftuning import S1, run_scenario
-from controllers.parkinsons.neuromorphic.lif import LifController
+from controllers.parkinsons.biswas2024.lif import LifController
 from pawtrace.checkpoint import Checkpoints
 from plants.mock import MockConfig, MockPlant
 

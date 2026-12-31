@@ -7,7 +7,7 @@ import numpy as np
 import pytest
 
 from adapters.interface import Observation, SignalSpec, StimCommand
-from controllers.parkinsons.neuromorphic.lif import LifController, LifStep
+from controllers.parkinsons.biswas2024.lif import LifController, LifStep
 
 SIG = "beta_arv"
 DT = 0.02          # control period (s)

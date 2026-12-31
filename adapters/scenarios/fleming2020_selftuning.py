@@ -38,7 +38,7 @@ import numpy as np
 
 from adapters.interface import Observation, Plant, SignalSpec, StimCommand, whole_steps
 from adapters.pairing import Adapter, controller_seed
-from controllers.parkinsons.baselines.self_tuning import (
+from controllers.parkinsons.fleming2020selftuning.self_tuning import (
     SelfTuningController,
     as_schedule,
     schedule_at,

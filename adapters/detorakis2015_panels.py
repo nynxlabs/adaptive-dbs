@@ -23,7 +23,7 @@ import time
 
 import numpy as np
 
-from controllers.parkinsons.baselines.field_proportional import FieldProportional
+from controllers.parkinsons.detorakis2015.field_proportional import FieldProportional
 from plants.parkinsons.detorakis2015 import (
     Params,
     STNGPeField,

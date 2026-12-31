@@ -1,7 +1,7 @@
 import numpy as np
 import pytest
 
-from controllers.parkinsons.baselines.model_free_ip import IPConfig, ModelFreeIP, pi_gains
+from controllers.parkinsons.join2026.model_free_ip import IPConfig, ModelFreeIP, pi_gains
 
 
 def test_lowpass_estimator_exact_for_constant_F():

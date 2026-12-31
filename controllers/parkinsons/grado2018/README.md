@@ -1,4 +1,4 @@
-# controllers/parkinsons/adc
+# controllers/parkinsons/grado2018
 
 The Bayesian adaptive dual controller of Grado, Johnson & Netoff (2018, PLoS Comput Biol, CC BY
 4.0), written from the paper. `adapters/grado2018.py` runs it on the van Albada 2009 plant

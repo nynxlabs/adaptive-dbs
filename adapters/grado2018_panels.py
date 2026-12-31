@@ -19,7 +19,7 @@ from pathlib import Path
 import numpy as np
 
 from adapters.grado2018 import PARAMS, ADCConfig, baselines, regret_fit, run_trials, sweep
-from controllers.parkinsons.adc.inner import ContinuousStimulator, power_db
+from controllers.parkinsons.grado2018.inner import ContinuousStimulator, power_db
 from plants.parkinsons.vanalbada2009 import BGTCS, full_parkinsonian, healthy
 
 
@@ -194,7 +194,7 @@ def fig7(config: dict, seed: int) -> dict:
 
 # ---------------------------------------------------------------- grado-table1
 def _factories(config: dict):
-    from controllers.parkinsons.adc.optimizers import Direct, GPLCB, NelderMead
+    from controllers.parkinsons.grado2018.optimizers import Direct, GPLCB, NelderMead
     return {
         "bo": lambda b, p, r: GPLCB(b, periodic=p, rng=r),
         "direct": lambda b, p, r: Direct(b, periodic=p, rng=r),

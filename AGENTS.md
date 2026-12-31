@@ -24,7 +24,7 @@ far we got going off its paper. Code that works but breaks a rule below can't be
 | `adapters/` | the plant and controller interfaces, pairing, metrics, readouts, result files, scenario runners ([README](adapters/README.md)) |
 | `plants/parkinsons/<model>/` | simulated circuits, each with its README and tests |
 | `plants/mock/` | a toy plant for tests. It models nothing: never report a result from it |
-| `controllers/parkinsons/` | `baselines/`, `adc/`, `neuromorphic/`, `rl/` |
+| `controllers/parkinsons/<paper>/` | one folder per paper, named like the circuits; `baselines/` holds the conventional ones (always on, thresholds, P and PI) |
 | `extras/<name>/` | opt-in modules under their own license, such as `fleming2020/` (GPL-3.0). The core never imports them |
 | `examples/` | short examples that run in the tests |
 | `docs/` | [compare.md](docs/compare.md) (comparing your work with ours) and a page per condition, like [parkinsons.md](docs/parkinsons.md) (what runs on what, status, open questions) |
@@ -55,8 +55,8 @@ same commit**. For anything big, [ask first](https://github.com/nynxlabs/adaptiv
   README what the paper leaves open and what you chose. To run controllers on it, give it the
   `Plant` interface: [examples/your_plant.py](examples/your_plant.py) is the short version,
   `plants/parkinsons/kumaravelu2016/controlled.py` a real one.
-- **A controller** goes in the matching folder under `controllers/parkinsons/`, with tests in
-  `tests/`. It declares what it reads and sets (`ControllerNeeds`):
+- **A controller** goes in `controllers/parkinsons/<firstauthor><year>/`, with tests in `tests/`. Several
+  from one paper share a folder. It declares what it reads and sets (`ControllerNeeds`):
   [examples/your_controller.py](examples/your_controller.py). Required settings the paper doesn't
   give stay required arguments. Don't invent a default.
 - **An adapter piece** (a readout, a metric, an action map, a scenario) goes in `adapters/`.

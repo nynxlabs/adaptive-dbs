@@ -22,7 +22,7 @@ import time
 import numpy as np
 
 from adapters.beta_p2p import BetaP2P
-from controllers.parkinsons.baselines.model_free_ip import IPConfig, ModelFreeIP, pi_gains
+from controllers.parkinsons.join2026.model_free_ip import IPConfig, ModelFreeIP, pi_gains
 from plants.parkinsons.holgado2010 import Params, STNGPeRate
 
 PLANT_KEYS = ("u2_sign", "delay_interp", "history")

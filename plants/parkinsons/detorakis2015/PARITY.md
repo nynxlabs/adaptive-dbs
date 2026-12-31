@@ -100,7 +100,7 @@ used-up seeds. It shows that the script runs. Its verdicts mean nothing and aren
 
 Run dec 25 2026, once each, from a clean tree, JAX 0.12.1, RTX 3070, 4 CPU threads. The code came to this repository
 after the runs, so its history here doesn't show the rules being committed first. Since the runs, the NumPy
-reference, the backend and `parity/check.py` have changed only in comments and docstrings.
+reference, the backend and `parity/check.py` have changed only in comments, docstrings and one import path.
 
 **What changed after the pre-registration.** The code changed once after these runs were pre-registered, before
 any of them:

@@ -51,8 +51,8 @@ Wrap your simulator in a class with `capabilities`, `reset(seed)` and `step(dura
 as `YourPlant` does. It keeps its own clock, units and solver. If your signal has another name, pass
 `signal_map={"name the controller uses": "name in your plant"}` to `Adapter`.
 
-Our controllers are in `controllers/parkinsons/`. Threshold and PI rules can take their levels from
-your plant's own no-stimulation run (`calibrate`), so they work in any units.
+Our controllers are in `controllers/parkinsons/`, one folder per paper. Threshold and PI rules can take
+their levels from your plant's own no-stimulation run (`calibrate`), so they work in any units.
 
 ## You have only traces or numbers
 

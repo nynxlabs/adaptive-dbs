@@ -39,7 +39,7 @@ The STN and GPe, spread out in space. Small, and stimulated with light instead o
 
 | Runs on it | What it does | State |
 | --- | --- | --- |
-| [Detorakis et al. 2015](../controllers/parkinsons/baselines/README.md) | light in proportion to activity, at each point in space | being checked |
+| [Detorakis et al. 2015](../controllers/parkinsons/detorakis2015/README.md) | light in proportion to activity, at each point in space | being checked |
 
 ### Fleming, Dunn & Lowery 2020
 
@@ -56,8 +56,8 @@ rewrote it for graphics cards.
 
 | Runs on it | What it does | State |
 | --- | --- | --- |
-| [Biswas & An 2024](../controllers/parkinsons/neuromorphic/README.md) | a simple artificial neuron that fires when beta is high | being checked |
-| [Fleming, Orłowski, Lowery & Chaillet 2020](../controllers/parkinsons/baselines/README.md) | stimulates in proportion to beta, and tunes itself | being checked |
+| [Biswas & An 2024](../controllers/parkinsons/biswas2024/README.md) | a simple artificial neuron that fires when beta is high | being checked |
+| [Fleming, Orłowski, Lowery & Chaillet 2020](../controllers/parkinsons/fleming2020selftuning/README.md) | stimulates in proportion to beta, and tunes itself | being checked |
 
 [Studies on the GPU version](../extras/fleming2020/twin/studies/README.md) have their own table.
 
@@ -77,7 +77,7 @@ three on it:
 
 | Planned on it | What it does | State |
 | --- | --- | --- |
-| [SEA-DBS](../controllers/parkinsons/rl/sea_dbs/README.md) | reinforcement learning; only its structure is here, never trained | runs |
+| [SEA-DBS](../controllers/parkinsons/ravivarapu2025/README.md) | reinforcement learning; only its structure is here, never trained | runs |
 | Mehregan et al. 2024 | reinforcement learning | planned |
 | Nguyen et al. 2025 | reinforcement learning | planned |
 
@@ -94,7 +94,7 @@ The average activity of two areas, the STN and GPe. Small.
 
 | Runs on it | What it does | State |
 | --- | --- | --- |
-| [Join et al. 2025](../controllers/parkinsons/baselines/README.md) | corrects its error without a model of the brain | being checked |
+| [Join et al. 2025](../controllers/parkinsons/join2026/README.md) | corrects its error without a model of the brain | being checked |
 
 ### van Albada & Robinson 2009
 
@@ -105,7 +105,7 @@ The average activity of nine groups of cells. A good first one:
 
 | Runs on it | What it does | State |
 | --- | --- | --- |
-| [Grado et al. 2018](../controllers/parkinsons/adc/README.md) | learns good settings by trying them | being checked |
+| [Grado et al. 2018](../controllers/parkinsons/grado2018/README.md) | learns good settings by trying them | being checked |
 
 ### Ahmadi et al. 2026
 

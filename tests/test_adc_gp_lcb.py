@@ -1,4 +1,4 @@
-"""Tests for the GP-LCB optimizer (controllers/parkinsons/adc/optimizers/gp_lcb.py).
+"""Tests for the GP-LCB optimizer (controllers/parkinsons/grado2018/optimizers/gp_lcb.py).
 
 Fixed seeds throughout; the whole file runs in well under a minute.
 """
@@ -7,7 +7,7 @@ import time
 
 import numpy as np
 
-from controllers.parkinsons.adc.optimizers.gp_lcb import GPLCB, _standardize, matern52_ard
+from controllers.parkinsons.grado2018.optimizers.gp_lcb import GPLCB, _standardize, matern52_ard
 
 
 def _phase_to_unit(p):

@@ -5,7 +5,7 @@ import numpy as np
 import pytest
 
 from adapters.interface import Observation, SignalSpec, StimParam
-from controllers.parkinsons.baselines.self_tuning import (
+from controllers.parkinsons.fleming2020selftuning.self_tuning import (
     SIGMA,
     TAU_THETA_S,
     SelfTuningController,

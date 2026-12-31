@@ -1,4 +1,4 @@
-# controllers/parkinsons/rl/sea_dbs — SEA-DBS skeleton
+# controllers/parkinsons/ravivarapu2025: SEA-DBS skeleton
 
 SEA-DBS (Ravivarapu et al., arXiv 2507.06326, CC BY 4.0), built from our private pawtrace spec
 `.pawtrace/papers/ravivarapu/spec.yaml` only. This is a skeleton, not a rebuild: it has the

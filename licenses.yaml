@@ -59,7 +59,7 @@ components:
     mode: own
     license: Apache-2.0
     credit: "Method: Detorakis, Chaillet, Palfi & Senova (2015), Front Neurosci 9:237 (CC BY 4.0). Our implementation, written from the paper; adapters/detorakis2015_panels.py runs its protocols."
-    path: controllers/parkinsons/baselines/field_proportional.py
+    path: controllers/parkinsons/detorakis2015/field_proportional.py
     spec: detorakis2015
     rights: {license: CC-BY-4.0, ai_tools: allowed}
 
@@ -119,7 +119,7 @@ components:
     kind: controller
     mode: own
     license: Apache-2.0
-    path: controllers/parkinsons/rl/sea_dbs/
+    path: controllers/parkinsons/ravivarapu2025/
     spec: ravivarapu
     rights: {license: CC-BY-4.0, ai_tools: allowed}
     credit: "Method: Ravivarapu et al., arXiv 2507.06326 (CC BY 4.0). Our implementation."
@@ -129,7 +129,7 @@ components:
     kind: controller
     mode: own
     license: Apache-2.0
-    path: controllers/parkinsons/rl/ddpg/
+    path: controllers/parkinsons/mehregan2024/
     spec: mehregan
     rights: {license: publisher-copyright, ai_tools: never}
     credit: "Method: Mehregan et al. (2024), IEEE MobileCloud. Our implementation."
@@ -139,7 +139,7 @@ components:
     kind: controller
     mode: own
     license: Apache-2.0
-    path: controllers/parkinsons/rl/snn/
+    path: controllers/parkinsons/nguyen2025/
     spec: nguyen
     rights: {license: publisher-copyright, ai_tools: never}
     credit: "Method: Nguyen et al. (2025), IEEE ISCAS. Our implementation."
@@ -185,7 +185,7 @@ components:
     kind: controller
     mode: own
     license: Apache-2.0
-    path: controllers/parkinsons/baselines/self_tuning.py
+    path: controllers/parkinsons/fleming2020selftuning/self_tuning.py
     spec: fleming2020selftuning
     rights: {license: CC-BY-4.0, ai_tools: allowed}
     credit: "Method: Fleming, Orłowski, Lowery & Chaillet (2020), CC BY. Our implementation, written from the paper only; the scenarios and measures are in adapters/scenarios/fleming2020_selftuning.py."
@@ -205,7 +205,7 @@ components:
     kind: controller
     mode: own
     license: Apache-2.0
-    path: controllers/parkinsons/baselines/model_free_ip.py
+    path: controllers/parkinsons/join2026/model_free_ip.py
     spec: join2026
     rights: {license: CC-BY-4.0, ai_tools: allowed}
     credit: "Method: Join, Orłowski, Chaillet, Lowery, Mounier & Fliess (2025), CMSB 2025, LNCS 15959, pp. 388-401, doi:10.1007/978-3-032-01436-8_21, CC BY 4.0 (HAL hal-05551494); model-free control after Fliess & Join. Our implementation, written from the paper; the readout is adapters/beta_p2p.py and adapters/join2026_panels.py runs its three scenarios."
@@ -234,7 +234,7 @@ components:
     kind: controller
     mode: own
     license: Apache-2.0
-    path: controllers/parkinsons/neuromorphic/lif.py
+    path: controllers/parkinsons/biswas2024/lif.py
     spec: biswas2024
     rights: {license: CC-BY-NC-SA-4.0, ai_tools: allowed}
     credit: "Method: Biswas & An (2024). Our implementation from the paper's equations and tables; the comparison and its measures are in adapters/scenarios/biswas2024.py, the beta ARV readout in adapters/beta_arv.py."
@@ -272,7 +272,7 @@ components:
     kind: controller
     mode: own
     license: Apache-2.0
-    path: controllers/parkinsons/adc/
+    path: controllers/parkinsons/grado2018/
     spec: grado2018
     rights: {license: CC-BY-4.0, ai_tools: allowed}
     credit: "Method: Grado, Johnson & Netoff (2018), PLoS Comput Biol 14(12):e1006606 (CC BY 4.0). Our implementation, written from the paper; adapters/grado2018.py runs it on the van Albada plant."

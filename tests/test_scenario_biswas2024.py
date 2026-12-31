@@ -21,7 +21,7 @@ from adapters.scenarios.biswas2024 import (
     run_comparison,
     suppression_efficiency,
 )
-from controllers.parkinsons.neuromorphic.lif import LifController
+from controllers.parkinsons.biswas2024.lif import LifController
 
 SIG = "beta_arv"
 PERIOD = 0.02

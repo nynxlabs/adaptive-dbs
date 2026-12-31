@@ -4,7 +4,7 @@ from __future__ import annotations
 import numpy as np
 import pytest
 
-from controllers.parkinsons.baselines.field_proportional import FieldProportional
+from controllers.parkinsons.detorakis2015.field_proportional import FieldProportional
 from plants.parkinsons.detorakis2015 import (
     Params,
     STNGPeField,

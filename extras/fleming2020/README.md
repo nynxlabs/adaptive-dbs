@@ -709,7 +709,7 @@ Entry: `extras.fleming2020.biswas2024_panel:comparison`, for the panels
 project). The paper (arXiv 2407.17756) runs an on-off and a dual LIF amplitude controller on this
 circuit for 30 s and compares them with DBS off and open-loop DBS at 2.5 mA.
 
-- **Thin glue:** the controllers (`controllers/parkinsons/neuromorphic/lif.py`), the runs and the
+- **Thin glue:** the controllers (`controllers/parkinsons/biswas2024/lif.py`), the runs and the
   measures (`adapters/scenarios/biswas2024.py`) are the core's, written from the paper only. This
   module hands the core runner the self-tuning entry's `FlemingPlant` factory with a 30 s run
   length and its own model folders (`runs/fleming2020/biswas2024/model/`). Runs are saved in

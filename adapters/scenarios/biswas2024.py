@@ -37,7 +37,7 @@ from adapters.scenarios.fleming2020_selftuning import (
     run_scenario,
 )
 from adapters.scenarios.fleming2020_selftuning import score as _score
-from controllers.parkinsons.neuromorphic.lif import LifController
+from controllers.parkinsons.biswas2024.lif import LifController
 
 # The paper (spec meas.*, ctrl.*)
 DURATION_S = 30.0

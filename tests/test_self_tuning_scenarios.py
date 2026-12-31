@@ -19,7 +19,7 @@ from adapters.scenarios.fleming2020_selftuning import (
     run_table2,
     score,
 )
-from controllers.parkinsons.baselines.self_tuning import SelfTuningController
+from controllers.parkinsons.fleming2020selftuning.self_tuning import SelfTuningController
 from plants.mock import MockConfig, MockPlant
 
 MOCK = dict(signal="beta_power", units="a.u.", amplitude_units=None)

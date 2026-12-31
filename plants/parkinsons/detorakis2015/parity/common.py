@@ -1,6 +1,6 @@
 """The paper's proportional laws as a JAX control hook, for the parity runs and the tests.
 
-FieldProportional (controllers/parkinsons/baselines/field_proportional.py) stays the controller;
+FieldProportional (controllers/parkinsons/detorakis2015/field_proportional.py) stays the controller;
 this is the same law written for STNGPeFieldJax.run(control=...), checked against it in
 test_jax.py."""
 from __future__ import annotations

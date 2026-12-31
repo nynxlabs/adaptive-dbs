@@ -6,8 +6,8 @@ import math
 import numpy as np
 import pytest
 
-from controllers.parkinsons.adc.optimizers import Direct, NelderMead
-from controllers.parkinsons.adc.optimizers.nelder_mead import fit_to_bounds
+from controllers.parkinsons.grado2018.optimizers import Direct, NelderMead
+from controllers.parkinsons.grado2018.optimizers.nelder_mead import fit_to_bounds
 
 OPTIMIZERS = [NelderMead, Direct]
 

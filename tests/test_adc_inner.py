@@ -2,7 +2,7 @@
 import numpy as np
 import pytest
 
-from controllers.parkinsons.adc.inner import AlphaSwift, ContinuousStimulator, PhasePowerStimulator, power_db, wrap
+from controllers.parkinsons.grado2018.inner import AlphaSwift, ContinuousStimulator, PhasePowerStimulator, power_db, wrap
 
 
 def test_swift_reads_amplitude_and_phase_of_a_cosine():

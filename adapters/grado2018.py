@@ -1,4 +1,4 @@
-"""Glue between the adaptive dual controller (controllers/parkinsons/adc) and the van Albada &
+"""Glue between the adaptive dual controller (controllers/parkinsons/grado2018) and the van Albada &
 Robinson BGTCS plant (plants/parkinsons/vanalbada2009), plus the batched runners for the
 Grado, Johnson & Netoff 2018 protocols: parameter sweep (Results § Parameter sweep), optimizer
 trials (§ Empirical analyses) and the regret fit (§ Regret).
@@ -14,7 +14,7 @@ from typing import Callable
 
 import numpy as np
 
-from controllers.parkinsons.adc.inner import ContinuousStimulator, PhasePowerStimulator, power_db
+from controllers.parkinsons.grado2018.inner import ContinuousStimulator, PhasePowerStimulator, power_db
 from plants.parkinsons.vanalbada2009 import BGTCS, full_parkinsonian, healthy
 
 PARAMS = ("phase", "threshold_db", "amplitude_ma")   # inner.params order

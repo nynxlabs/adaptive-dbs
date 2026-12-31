@@ -2,7 +2,7 @@
 .pawtrace/papers/ravivarapu/spec.yaml only. See README.md for which spec items live where.
 
 This package imports without torch; the learner (`agent`, `networks`, `controller`) needs the
-`rl` extra: `from controllers.parkinsons.rl.sea_dbs.controller import SeaDbsController`.
+`rl` extra: `from controllers.parkinsons.ravivarapu2025.controller import SeaDbsController`.
 """
 from .action_map import SeaDbsActionMap
 from .config import SeaDbsConfig

@@ -26,14 +26,14 @@ Gaussian STN-GPe kernels, a sparse GPe-GPe kernel, axonal delays of about 5 ms (
 rate `u(r, t)` added to the STN input through a light gain `alpha(r)` (optogenetics).
 
 The closed-loop controller from the same paper is
-`controllers/parkinsons/baselines/field_proportional.py` (Eq. 2, 5, 6); the paper's five protocols
+`controllers/parkinsons/detorakis2015/field_proportional.py` (Eq. 2, 5, 6); the paper's five protocols
 run from `adapters/detorakis2015_panels.py`.
 
 ## Use
 
 ```python
 from plants.parkinsons.detorakis2015 import STNGPeField, Params
-from controllers.parkinsons.baselines.field_proportional import FieldProportional
+from controllers.parkinsons.detorakis2015.field_proportional import FieldProportional
 
 plant = STNGPeField(Params(), lanes=4, seed=0)     # 4 independent noise realizations
 ctrl = FieldProportional(kc=2.0)                   # u = -k_c (z1 - 0)

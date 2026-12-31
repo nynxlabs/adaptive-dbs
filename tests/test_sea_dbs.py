@@ -10,8 +10,8 @@ import pytest
 import yaml
 
 from adapters import Adapter, IncompatiblePairError, StimCommand
-from controllers.parkinsons.rl.sea_dbs import SeaDbsActionMap, SeaDbsConfig, anneal_tau, mean_beta, reward
-from controllers.parkinsons.rl.sea_dbs import not_built
+from controllers.parkinsons.ravivarapu2025 import SeaDbsActionMap, SeaDbsConfig, anneal_tau, mean_beta, reward
+from controllers.parkinsons.ravivarapu2025 import not_built
 from plants.mock import MockPlant
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -73,7 +73,7 @@ def test_stated_values_come_from_the_spec():
     assert (c.step_s * 1000, c.episode_steps) == (ep["step_ms"], ep["steps"])
     stated = {k for k, v in spec.items() if v["status"] == "stated"}
     defaults = {f.name for f in dataclasses.fields(SeaDbsConfig) if f.default is not dataclasses.MISSING}
-    src = (ROOT / "controllers/parkinsons/rl/sea_dbs/config.py").read_text()
+    src = (ROOT / "controllers/parkinsons/ravivarapu2025/config.py").read_text()
     for name in defaults:  # each default's comment cites a stated item
         line = next(l for l in src.splitlines() if re.match(rf"\s+{name}:", l))
         assert any(i in line for i in stated), line
@@ -114,7 +114,7 @@ def test_not_built_pieces_name_their_items():
 @needs_spec
 def test_readme_table_covers_every_open_item():
     spec = yaml.safe_load(SPEC.read_text())["items"]
-    readme = (ROOT / "controllers/parkinsons/rl/sea_dbs/README.md").read_text()
+    readme = (ROOT / "controllers/parkinsons/ravivarapu2025/README.md").read_text()
     rows = {m.group(1): m.group(0) for m in re.finditer(r"^\| `([\w.]+)` \|.*$", readme, re.M)}
     for item in spec:
         if item["status"] != "stated":
@@ -156,8 +156,8 @@ def test_mean_and_anneal():
 # ---------------------------------------------------------------- torch parts
 
 torch = pytest.importorskip("torch")
-from controllers.parkinsons.rl.sea_dbs.agent import SeaDbsAgent, gumbel_noise, relaxed_sample, soft_update  # noqa: E402
-from controllers.parkinsons.rl.sea_dbs.controller import SeaDbsController  # noqa: E402
+from controllers.parkinsons.ravivarapu2025.agent import SeaDbsAgent, gumbel_noise, relaxed_sample, soft_update  # noqa: E402
+from controllers.parkinsons.ravivarapu2025.controller import SeaDbsController  # noqa: E402
 
 
 def test_gumbel_noise_and_relaxed_sample():

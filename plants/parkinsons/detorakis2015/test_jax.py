@@ -14,7 +14,7 @@ import pytest
 
 os.environ.setdefault("JAX_PLATFORMS", "cpu")  # tests never touch the GPU
 
-from controllers.parkinsons.baselines.field_proportional import FieldProportional  # noqa: E402
+from controllers.parkinsons.detorakis2015.field_proportional import FieldProportional  # noqa: E402
 from plants.parkinsons.detorakis2015 import Params, STNGPeField, build  # noqa: E402
 
 needs_jax = pytest.mark.skipif(importlib.util.find_spec("jax") is None, reason="jax not installed (uv sync --group gpu)")
