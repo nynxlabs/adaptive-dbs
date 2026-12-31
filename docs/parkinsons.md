@@ -13,8 +13,10 @@ Everything here is simulation: this is research software, not a medical device.
 ## Environments, and what runs on each
 
 An environment is a simulated brain circuit. A controller reads its activity and decides how to
-stimulate it. The easiest one to start with comes first. The STN (subthalamic nucleus) and GPe
-(external globus pallidus) are two parts of the basal ganglia.
+stimulate it. The STN (subthalamic nucleus) and GPe (external globus pallidus) are two parts of the basal ganglia.
+
+**New here?** Start with [van Albada & Robinson 2009](#van-albada--robinson-2009), whose short example
+runs in about a second. The furthest along come first, and ties go alphabetically.
 
 How far along each piece is:
 
@@ -28,27 +30,6 @@ How far along each piece is:
 - **matches the original:** for GPU versions, the same statistics as the version we rewrote. It
   doesn't say whether that version matches its paper.
 
-### van Albada & Robinson 2009
-
-The average activity of nine groups of cells. A good first one:
-[a short example](../plants/parkinsons/vanalbada2009/README.md#try-it) runs in about a second.
-
-- [The circuit](../plants/parkinsons/vanalbada2009/README.md): **being checked**.
-
-| Runs on it | What it does | State |
-| --- | --- | --- |
-| [Grado et al. 2018](../controllers/parkinsons/adc/README.md) | learns good settings by trying them | being checked |
-
-### Nevado-Holgado et al. 2010
-
-The average activity of two areas, the STN and GPe. Small.
-
-- [The circuit](../plants/parkinsons/holgado2010/README.md): **being checked**.
-
-| Runs on it | What it does | State |
-| --- | --- | --- |
-| [Join et al. 2025](../controllers/parkinsons/baselines/README.md) | corrects its error without a model of the brain | being checked |
-
 ### Detorakis et al. 2015
 
 The STN and GPe, spread out in space. Small, and stimulated with light instead of electric pulses.
@@ -58,19 +39,6 @@ The STN and GPe, spread out in space. Small, and stimulated with light instead o
 | Runs on it | What it does | State |
 | --- | --- | --- |
 | [Detorakis et al. 2015](../controllers/parkinsons/baselines/README.md) | light in proportion to activity, at each point in space | being checked |
-
-### Kumaravelu et al. 2016
-
-Single spiking cells, from cortex to thalamus.
-
-- [The circuit](../plants/parkinsons/kumaravelu2016/README.md): **being checked**.
-- [GPU version](../plants/parkinsons/kumaravelu2016/PARITY.md): **matches the original**, our own processor version, over 16 seeds.
-
-| Runs on it | What it does | State |
-| --- | --- | --- |
-| [Conventional controllers](../controllers/parkinsons/baselines/README.md) | always on, on above a level, or in proportion to the signal | runs |
-
-No paper's own controller runs here yet. You can [try yours](compare.md).
 
 ### Fleming, Dunn & Lowery 2020
 
@@ -86,20 +54,55 @@ rewrote it for graphics cards.
 
 | Runs on it | What it does | State |
 | --- | --- | --- |
-| [Fleming, Orłowski, Lowery & Chaillet 2020](../controllers/parkinsons/baselines/README.md) | stimulates in proportion to beta, and tunes itself | being checked |
 | [Biswas & An 2024](../controllers/parkinsons/neuromorphic/README.md) | a simple artificial neuron that fires when beta is high | being checked |
+| [Fleming, Orłowski, Lowery & Chaillet 2020](../controllers/parkinsons/baselines/README.md) | stimulates in proportion to beta, and tunes itself | being checked |
 
 [Studies on the GPU version](../extras/fleming2020/twin/studies/README.md) have their own table.
 
-### Not on an environment yet
+### Kumaravelu et al. 2016
 
-| Controller | What it does | State |
+Single spiking cells, from cortex to thalamus.
+
+- [The circuit](../plants/parkinsons/kumaravelu2016/README.md): **being checked**.
+- [GPU version](../plants/parkinsons/kumaravelu2016/PARITY.md): **matches the original**, our own processor version, over 16 seeds.
+
+| Runs on it | What it does | State |
+| --- | --- | --- |
+| [Conventional controllers](../controllers/parkinsons/baselines/README.md) | always on, on above a level, or in proportion to the signal | runs |
+
+No paper's own controller runs here yet, so you can [try yours](compare.md). We plan to run these
+three on it:
+
+| Planned on it | What it does | State |
 | --- | --- | --- |
 | [SEA-DBS](../controllers/parkinsons/rl/sea_dbs/README.md) | reinforcement learning; only its structure is here, never trained | runs |
 | Mehregan et al. 2024 | reinforcement learning | planned |
 | Nguyen et al. 2025 | reinforcement learning | planned |
 
-Someone has to read the Mehregan and Nguyen papers first, because they aren't open to AI tools.
+A follow-up paper says Nguyen's circuit is built on this one. For the other two it's our best guess:
+the SEA-DBS paper doesn't name its circuit, and a person still has to read Mehregan's, because it
+isn't open to AI tools. Nguyen's needs a person to read it too.
+
+### Nevado-Holgado et al. 2010
+
+The average activity of two areas, the STN and GPe. Small.
+
+- [The circuit](../plants/parkinsons/holgado2010/README.md): **being checked**.
+
+| Runs on it | What it does | State |
+| --- | --- | --- |
+| [Join et al. 2025](../controllers/parkinsons/baselines/README.md) | corrects its error without a model of the brain | being checked |
+
+### van Albada & Robinson 2009
+
+The average activity of nine groups of cells. A good first one:
+[a short example](../plants/parkinsons/vanalbada2009/README.md#try-it) runs in about a second.
+
+- [The circuit](../plants/parkinsons/vanalbada2009/README.md): **being checked**.
+
+| Runs on it | What it does | State |
+| --- | --- | --- |
+| [Grado et al. 2018](../controllers/parkinsons/adc/README.md) | learns good settings by trying them | being checked |
 
 ## Measures
 
