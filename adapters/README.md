@@ -24,6 +24,7 @@ your plant, or only your numbers.
 | `join2026_panels.py` | the pawtrace panel entries for Join et al. 2025: the three scenarios (open and closed loop, iP controller, Holgado plant) and the iP / sampled-PI checks |
 | `phase_response.py` | `PhaseResponse`: a neuron's phase response curve as a Fourier series, which a plant hands to a phase-based controller |
 | `zimet2025_panels.py` | the pawtrace panel entries for Zimet et al. 2025: neuron pairs, large beta, and the population under event-based stimulation |
+| `tse2026_panels.py` | the pawtrace panel entries for Tse, Ermentrout & Rubin 2026: the rate model with and without the STN over drive, strength and delay, and single cells locked to periodic inhibition. The paper's spiking network isn't included |
 | `datasets/pesd.py` | the PESD dataset (CC0, linked, cloned by you): loader and the check of our readout against its own ARV |
 | `scenarios/biswas2024.py` | the 30 s controller comparison of Biswas & An 2024 (off, open loop 2.5 mA, on-off and dual LIF) on any amplitude plant, through `run_scenario`; MSE, power and suppression efficiency in every reading the paper leaves open |
 | `scenarios/fleming2020_selftuning.py` | the three 130 s scenarios of Fleming et al. 2020 (target, beta and impedance changes) as data, `run_scenario` (per-step log written to disk as it runs, finished runs reused), Eq. (10) MSE and Eq. (11) power under both readings, and the Table 2 panel series |

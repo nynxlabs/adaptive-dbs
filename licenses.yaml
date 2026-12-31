@@ -268,6 +268,17 @@ components:
     commit: f976b8babd4c2ca392f4123af86a824810f5cea5
     credit: "Brain-Inspired AI Lab, Michigan Tech; the dataset asks users to cite Biswas & An (2024), arXiv:2407.17756"
     note: "About 770 MB; cloned by the user, never copied into this repo. adapters/datasets/pesd.py reads it to check our beta ARV readout."
+
+  - id: plant.tse2026
+    name: Tse 2026 STN-GPe-striatum beta circuit, four-population rate model and single cells under periodic inhibition (the paper's spiking network isn't included)
+    kind: plant
+    mode: own
+    license: Apache-2.0
+    path: plants/parkinsons/tse2026/
+    spec: tse2026
+    rights: {license: CC-BY-4.0, ai_tools: allowed}
+    credit: "Model: Tse, Ermentrout & Rubin (2026), PLoS Comput Biol 22(8):e1013942, CC BY 4.0. Our implementation, written from the paper; adapters/tse2026_panels.py runs its conditions. The stimulation input is our addition: the paper has none."
+
   - id: plant.vanalbada2009
     name: van Albada & Robinson 2009 basal ganglia-thalamocortical mean-field plant (clean-room rebuild)
     kind: plant

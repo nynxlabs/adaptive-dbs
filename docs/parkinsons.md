@@ -96,6 +96,17 @@ The average activity of two areas, the STN and GPe. Small.
 | --- | --- | --- |
 | [Join et al. 2025](../controllers/parkinsons/join2026/README.md) | corrects its error without a model of the brain | being checked |
 
+### Tse, Ermentrout & Rubin 2026
+
+The average activity of four groups of cells: the STN, one type of GPe cell and two types in the
+striatum. Small, and it comes with models of a single cell. The paper asks when the STN weakens beta
+and when it strengthens it. Its large spiking network isn't here.
+
+- [The circuit](../plants/parkinsons/tse2026/README.md): **being checked**.
+
+The paper doesn't stimulate it, so it has no controller of its own. We added a simple input, so you can
+[try yours](compare.md).
+
 ### van Albada & Robinson 2009
 
 The average activity of nine groups of cells. A good first one:
