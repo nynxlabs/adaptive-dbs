@@ -96,6 +96,17 @@ The average activity of two areas, the STN and GPe. Small.
 | --- | --- | --- |
 | [Join et al. 2025](../controllers/parkinsons/join2026/README.md) | corrects its error without a model of the brain | being checked |
 
+### Sheheitli et al. 2026
+
+Single spiking cells: 5,000 in the STN that excite each other, or a loop of 5,000 STN and 2,000 GPe cells. Made to study how cells that
+fire in bursts together can produce beta and much faster activity at once.
+
+- [The circuit](../plants/parkinsons/sheheitli2026/README.md): **being checked**. At its two operating points, 14 of 15
+  checks pass so far ([results so far](../plants/parkinsons/sheheitli2026/README.md#where-it-stands)). The STN-GPe loop hasn't been run
+  at full size yet.
+
+No controller runs here yet, so you can [try yours](compare.md). The paper has no stimulation, so the pulses are our own addition.
+
 ### Tse, Ermentrout & Rubin 2026
 
 The average activity of four groups of cells: the STN, one type of GPe cell and two types in the

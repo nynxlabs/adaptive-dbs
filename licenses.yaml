@@ -102,6 +102,16 @@ components:
     spec: zimet2025
     rights: {license: CC-BY-4.0, ai_tools: allowed}
 
+  - id: plant.sheheitli2026
+    name: Bursting STN network and STN-GPe loop (Sheheitli et al. 2026)
+    kind: plant
+    mode: own
+    license: Apache-2.0
+    credit: "Model: Sheheitli, Johnson, Wang, Aman & Vitek (2026), PLOS Comput Biol 22(10): e1014921 (CC BY 4.0). Our implementation, written from the paper; the stimulation is ours."
+    path: plants/parkinsons/sheheitli2026/
+    spec: sheheitli2026
+    rights: {license: CC-BY-4.0, ai_tools: allowed}
+
   - id: paper.so2012
     name: So, Kent & Grill 2012 (cited by the plant for synapse conventions)
     kind: paper

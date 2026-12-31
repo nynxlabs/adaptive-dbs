@@ -133,6 +133,7 @@ tuning are never used for the final result. We've used these up:
 | Join et al. 2025 | Scenario 3 | 1000–1199 |
 | Detorakis et al. 2015 | the nominal run and protocols B to E | 1000–1199 |
 | Duchet et al. 2021 | the quick, full and phase-locked comparisons | 100–129, 200–201, 300 |
+| Sheheitli et al. 2026 | isolated cells, the two operating points, weak to strong coupling | 0–4 |
 
 **6. Report what happened.** A failed gate, a null result or a rebuild that doesn't match its paper
 is a result: report it as clearly as a success, with the seeds and settings. Never loosen a
