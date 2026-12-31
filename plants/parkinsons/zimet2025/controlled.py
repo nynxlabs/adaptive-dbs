@@ -32,6 +32,8 @@ class ZimetPlant:
     """`ZimetPlant(config, seed, max_current=...)`. The paper's limit belongs to the stimulus, not to
     the neurons, so the largest current the plant accepts is yours to give."""
 
+    population_type = Population  # a paper that shares these neurons can bring its own
+
     def __init__(self, config: PopulationConfig, seed: int = 0, *, max_current: float, hold_ms: float = 0.05):
         self._per_hold = whole_steps(hold_ms, config.dt_ms)
         if self._per_hold is None:
@@ -54,7 +56,7 @@ class ZimetPlant:
 
     def reset(self, seed: int | None = None) -> Observation:
         self.seed = self.seed if seed is None else seed
-        self.population = Population(self.config, self.seed)
+        self.population = self.population_type(self.config, self.seed)
         self._stim, self._n = self._caps.initial_stim, 0
         return self._observe(0, np.zeros((0, 2)))
 
