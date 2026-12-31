@@ -167,6 +167,18 @@ No controller runs here yet. Our version of the paper's protocols times each pul
 simulation again, which a controller can't do.
 [Ways to help](../plants/parkinsons/ahmadi2026/README.md#you-could-help-by).
 
+### Moehlis, Zimet & Rajabi 2025
+
+One hundred identical spiking cells that pull each other into step, with some noise. Like the Zimet circuit, it's
+a general model of cells that fire in rhythm, not a basal ganglia circuit. Small enough for a laptop.
+
+- [The circuit](../plants/parkinsons/moehlis2025/README.md): **runs**. It's built, and nothing has been
+  compared with the paper yet.
+
+| Runs on it | What it does | State |
+| --- | --- | --- |
+| [Moehlis et al. 2025](../controllers/parkinsons/moehlis2025/README.md) | plays a short waveform that drives the cells out of step, each time their average voltage crosses a level; a simple formula stands in for the cheapest one | runs |
+
 ## Measures
 
 | Measure | What it does | State |

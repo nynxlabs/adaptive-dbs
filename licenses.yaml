@@ -122,6 +122,26 @@ components:
     spec: sheheitli2026
     rights: {license: CC-BY-4.0, ai_tools: allowed}
 
+  - id: plant.moehlis2025
+    name: Phase pairs and coupled reduced Hodgkin-Huxley population (Moehlis, Zimet & Rajabi 2025)
+    kind: plant
+    mode: own
+    license: Apache-2.0
+    credit: "Model: Moehlis, Zimet & Rajabi (2025), IEEE CDC, arXiv 2509.19531 (CC BY 4.0). Our implementation, written from the arXiv copy."
+    path: plants/parkinsons/moehlis2025/
+    spec: moehlis2025
+    rights: {license: CC-BY-4.0, ai_tools: allowed}
+
+  - id: controller.moehlis2025
+    name: Nearly optimal chaotic desynchronization (Moehlis, Zimet & Rajabi 2025)
+    kind: controller
+    mode: own
+    license: Apache-2.0
+    credit: "Method: Moehlis, Zimet & Rajabi (2025), IEEE CDC, arXiv 2509.19531 (CC BY 4.0). Our implementation, written from the arXiv copy."
+    path: controllers/parkinsons/moehlis2025/
+    spec: moehlis2025
+    rights: {license: CC-BY-4.0, ai_tools: allowed}
+
   - id: paper.so2012
     name: So, Kent & Grill 2012 (cited by the plant for synapse conventions)
     kind: paper
