@@ -26,6 +26,7 @@ your plant, or only your numbers.
 | `beta_bursts.py` | beta bursts as Tinkhauser et al. 2017 count them: one percentile threshold for all conditions, bursts of 100 ms or more, nine duration windows |
 | `scenarios/clinical_rules.py` | our own comparison of rules tested in people with constant stimulation of the same power, on any plant with an LFP and an amplitude ([scores](../extras/fleming2020/twin/studies/clinical-rules.md)) |
 | `scenarios/clinical_bursts.py` | the same rules while beta comes in bursts: each against a constant of exactly its own power, and against its own amplitudes played blind |
+| `scenarios/clinical_slow.py` | the same rules and rivals while the drive stays high or low for 30 s at a time, with starts spread over the cycle so a blind replay is really blind |
 | `phase_locking.py` | how closely each cell's spikes, and a whole population's, follow a rhythm, with spectra, band power and bursts (Koelman & Lowery 2019); for any circuit that records single cells ([example](../plants/parkinsons/koelman2019/README.md#the-phase-locking-measure)); needs the `signal` extra (scipy) |
 | `join2026_panels.py` | the pawtrace panel entries for Join et al. 2025: the three scenarios (open and closed loop, iP controller, Holgado plant) and the iP / sampled-PI checks |
 | `grado2018_jax.py`, `grado2018_parity.py` | the phase-triggered loop of Grado et al. 2018 on the van Albada plant's optional JAX backend, and the runs that check both against our NumPy versions |

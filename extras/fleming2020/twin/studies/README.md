@@ -16,6 +16,7 @@ same as on the [Parkinson's page](../../../../docs/parkinsons.md).
 | Biswas & An 2024: drive x ramp sensitivity map | how the drive and the controller's ramp speed act together | being checked | `biswas2024.py` |
 | [Clinical rules](clinical-rules.md) | do two rules tested in people remove more beta than constant stimulation of the same power? (a third rule was run and isn't published yet) | being checked | `clinical_rules.py`, `clinical_rules_queue.sh`, `clinical_rules_follow.sh`, `clinical_rules_replay.sh` |
 | [Clinical rules with bursts](clinical-rules.md#beta-in-bursts) | the same, while beta comes in bursts, and against each rule's own amplitudes played blind | being checked | `clinical_bursts.py`, `clinical_bursts_queue.sh`, `clinical_band.py` |
+| [Clinical rules with a slow change](clinical-rules.md#beta-that-changes-slowly) | the same, while the drive switches every 30 s; the answer depends on which beta is counted | being checked | `clinical_slow.py`, `clinical_slow_queue.sh`, `clinical_band.py` |
 
 The self-tuning paper is Fleming, Orłowski, Lowery & Chaillet (2020).
 

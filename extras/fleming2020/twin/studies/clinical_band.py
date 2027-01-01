@@ -1,12 +1,13 @@
 # SPDX-License-Identifier: GPL-3.0-only
 # Copyright (c) 2026 nynxlabs LLC
-"""Beta over other bands in the finished burst study. Unplanned: written after its result, and it changes no answer.
+"""Beta over other bands in the finished burst and slow-change studies. Unplanned: done after their results.
 
     twin/.venv/bin/python -I twin/studies/clinical_band.py bursts --root <checkout> --out DIR
+    twin/.venv/bin/python -I twin/studies/clinical_band.py slow   --root <checkout> --out DIR
 
 The circuit's own reading covers 21-29 Hz. At the drive's low level the beta peak sits lower, partly outside it. This
 reads the saved LFPs again: a zero-phase 4th-order Butterworth band-pass, rectified and averaged over the scored
-seconds, with the study's own intervals. 21-29 Hz is a check of the method against the circuit's reading.
+seconds, with each study's own intervals. 21-29 Hz is a check of the method against the circuit's reading.
 Writes ``DIR/band.json``.
 """
 from __future__ import annotations
@@ -20,8 +21,9 @@ import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import clinical_bursts as bursts  # noqa: E402
 import clinical_rules as base  # noqa: E402
+import clinical_slow  # noqa: E402
 
-FS = 2000
+FS, SLOW_SEEDS = 2000, clinical_slow.SCORED["seeds"]
 
 
 def levels(recs, up, scored_s, band):
@@ -65,7 +67,16 @@ def burst_study(n):
     return up, cb.SCORED_S, interval, ((13, 35), (21, 29))
 
 
-STUDIES = {"bursts": burst_study}
+def slow_study(n):
+    """The same for the slow-change study."""
+    from adapters.scenarios import clinical_slow as cs
+    start = cs.starts(SLOW_SEEDS)
+    block, t = cs.blocks(SLOW_SEEDS), np.arange(n) / FS
+    return ({s: cs.is_high(g, t) for s, g in start.items()}, cs.SCORED_S, lambda x: cs.blocked_ci(x, block),
+            ((13, 35), (13, 21), (21, 29)))
+
+
+STUDIES = {"bursts": burst_study, "slow": slow_study}
 
 
 def main(argv=None):

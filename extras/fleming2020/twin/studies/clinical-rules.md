@@ -92,6 +92,38 @@ different filter from the circuit's, so the columns differ a little in method to
 | Dual threshold: constant | +0.0 [−2.4, 2.5] | +0.8 [−1.0, 2.5] |
 | Dual threshold: played blind | −0.1 [−2.5, 2.2] | −0.1 [−2.0, 1.7] |
 
+## Beta that changes slowly
+
+Here the drive is high for 30 s and low for 30 s in turn, the schedule of Fleming, Orłowski, Lowery & Chaillet 2020, started at four points of its cycle. The rules keep the levels found at
+steady beta. The rivals and the words better, worse and unclear are those of the burst study. 20 seeds (640–659), 90 s each, scored from 8 s.
+
+**The answer depends on which beta is counted, so the two readings belong together:**
+
+| | 21–29 Hz, circuit's reading (planned) | 13–35 Hz (**unplanned look**, after the result) |
+| --- | --- | --- |
+| Single threshold minus constant [98.3%] | +4.5 [2.9, 6.2] | **−2.7 [−4.4, −0.9]** |
+| Single threshold minus played blind | +8.6 [7.7, 9.6] | +0.5 [−0.2, 1.3] |
+| Dual threshold minus constant | +4.8 [3.8, 5.8] | **−1.3 [−2.4, −0.1]** |
+| Dual threshold minus played blind | +7.8 [6.3, 9.3] | +2.1 [1.5, 2.6] |
+
+- **The low drive mostly moves beta from about 26 Hz to about 20 Hz.** It hardly lowers it. Without DBS, beta in the high stretches is 3.2 times the low stretches' on the circuit's reading, but
+  only 1.16 times over 13–35 Hz. Over 13–21 Hz it's the other way round: 2.6 times higher in the *low* stretches.
+- **By the plan's rule both are better than both rivals on the circuit's reading.** They listen near 26 Hz, so they put their power where that reading is high. When beta moves to 20 Hz they take it for gone
+  and hold back, while the constant goes on lowering it. That's why both fall behind the constant over the wider band.
+- The columns also differ in method: the wider band uses our own filter on the saved signals. That filter over 21–29 Hz gives +6.0 [4.0, 8.0] and +6.9 [5.9, 8.0] against the constant, 1.5 to 2 points more
+  than the circuit's reading, so the change of sign comes from the band, not the filter.
+- So this doesn't show that beta fell and the rules followed it, and it isn't a result to quote without the second column.
+
+On the circuit's reading:
+
+| | Suppression %: rule | Constant | Played blind | Power, % of 2.5 mA: all, high stretches, low stretches |
+| --- | --- | --- | --- | --- |
+| Single threshold | 15.5 | 11.0 | 6.9 | 9.4, 18.8, 0.1 |
+| Dual threshold | 28.3 | 23.6 | 20.5 | 24.5, 29.0, 20.0 |
+
+**The single threshold's gain over the constant depends on where in the cycle a run starts:** +0.4, +10.5, +10.7 and −3.5 points for the four starts, and above 0 on 14 of the 20 seeds. Its interval holds for the average
+of these four starts only. Its gain over playing blind, and both of the dual threshold's, are above 0 on all 20 seeds.
+
 ## Limits
 
 - One network. The seeds only change its starting state, so the intervals cover less than they seem to. The 95% ones aren't corrected for
@@ -102,8 +134,10 @@ different filter from the circuit's, so the columns differ a little in method to
 - GPU only. We haven't repeated it on the original model.
 - The circuit's striatal input stops 22 s into each run. With steady beta, neither rule's answer changes between the seconds before and after. With bursts, the single threshold's loss is about as big
   after as before (−5.8 and −5.4 points), but after it the interval reaches 0.
-- We didn't vary the rules' amplitudes, so other settings may do better. And bursts last a second at most, so this says nothing about slower changes.
-- The steady and bursting results aren't a clean comparison: the rules were set again, and the single threshold used more power with bursts.
+- We didn't vary the rules' amplitudes, so other settings may do better.
+- The steady and bursting results aren't a clean comparison: the rules were set again, and the single threshold used more power with bursts. For the same reason, slowness alone doesn't explain why the
+  slow and bursting results differ.
+- The slow change is a model test: two levels, one hold time, three changes a run. It's much faster than medication, movement or sleep.
 
 ## Running it
 
@@ -112,10 +146,21 @@ bash twin/studies/clinical_rules_queue.sh     # from extras/fleming2020: set the
 bash twin/studies/clinical_rules_follow.sh    # the 1.37 mA constant
 bash twin/studies/clinical_rules_replay.sh    # the amplitudes played blind
 bash twin/studies/clinical_bursts_queue.sh all     # bursts: a short check, then every step
+bash twin/studies/clinical_slow_queue.sh all       # the slow change, the same way
 ```
 
-`clinical_bursts.py score` then scores the burst study, and `clinical_band.py bursts` reads it over the wider band.
+`clinical_bursts.py score` and `clinical_slow.py score` then score those two, and `clinical_band.py` (`bursts` or `slow`) reads them over the wider band.
 
 The comparisons themselves are in [`adapters/scenarios/clinical_rules.py`](../../../../adapters/scenarios/clinical_rules.py), which runs on any circuit that records an LFP
-and takes an amplitude, and [`clinical_bursts.py`](../../../../adapters/scenarios/clinical_bursts.py) beside it. This is the code of our runs with the third rule taken out. We scored the saved runs again with it, and every
+and takes an amplitude, and [`clinical_bursts.py`](../../../../adapters/scenarios/clinical_bursts.py) and [`clinical_slow.py`](../../../../adapters/scenarios/clinical_slow.py) beside it. This is the code of our runs with the third rule taken out. We scored the saved runs again with it, and every
 number for these two rules and the constants came out the same.
+
+## Patents
+
+- **Bronte-Stewart et al.'s rule:** [US 10,864,368](https://patents.google.com/patent/US10864368) (Medtronic) describes keeping beta between two bounds, and how each one is set. Our upper
+  threshold is set in a similar way, our lower one isn't.
+- **Little et al.'s rule:** the application [US 2025/0194986](https://patents.google.com/patent/US20250194986A1) (Newronika) describes acting when
+  beta reaches a threshold measured off medication. Ours is set so that stimulation is on about half the time.
+
+This only says what the patents describe. We're not lawyers, and we haven't checked whether they're still in force. Our code runs on simulated
+neurons. If you want to use the method in a device or on people, check the patents first.

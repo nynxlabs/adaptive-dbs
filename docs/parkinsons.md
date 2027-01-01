@@ -100,7 +100,7 @@ The self-tuning controller passes all 13 of our checks, which compare the order 
 Five of its ten errors are within half to double the printed value ([results so far](../controllers/parkinsons/fleming2020selftuning/README.md#where-it-stands)).
 
 Little's and Bronte-Stewart's rules come from studies in people, so there's no simulated result to match. In [our own study](../extras/fleming2020/twin/studies/clinical-rules.md)
-we hold them against constant stimulation of the same power. We ran a third rule there too. It isn't published yet, so that comparison isn't complete.
+we hold them against constant stimulation of the same power. We ran a third rule there too. It isn't published yet, so that comparison isn't complete. When beta changes slowly, the answer depends on which beta is counted.
 
 [Studies on the GPU version](../extras/fleming2020/twin/studies/README.md) have their own table.
 
