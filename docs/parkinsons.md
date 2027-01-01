@@ -121,6 +121,18 @@ about how the cells are wired. Small enough for a laptop.
 
 No controller runs here yet, so you can [try yours](compare.md). It can set when the cortical pulses come, not how strong they are.
 
+### Krylov, Dylov & Rosenblum 2019
+
+One thousand simple oscillators that spike regularly, or 5,000 that fire in bursts, all pulling each other into step. A general model of
+cells in rhythm, not a basal ganglia circuit: Parkinson's is the paper's motivation. Small enough for a laptop.
+
+- [The circuit](../plants/parkinsons/krylov2019/README.md): **being checked**. Without stimulation, 5 of 6 checks pass so far. The other 14 are
+  about the trained controller and haven't been run ([scores so far](../plants/parkinsons/krylov2019/README.md#scores-so-far)).
+
+| Runs on it | What it does | State |
+| --- | --- | --- |
+| [Krylov et al. 2019](../controllers/parkinsons/krylov2019/README.md) | reinforcement learning: sets the height of each pulse from the cells' recent average activity. No training has been run yet | runs |
+
 ### Kumaravelu et al. 2016
 
 Single spiking cells, from cortex to thalamus.

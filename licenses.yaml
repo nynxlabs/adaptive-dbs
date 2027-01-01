@@ -474,6 +474,28 @@ components:
     rights: {license: CC-BY-4.0, ai_tools: allowed}
     credit: "Yuan & Li (2022), Sci Rep 12:13938, doi:10.1038/s41598-022-18267-9"
 
+  - id: plant.krylov2019
+    name: Two populations of coupled oscillators (Krylov, Dylov & Rosenblum 2019)
+    kind: plant
+    mode: own
+    license: Apache-2.0
+    path: plants/parkinsons/krylov2019/
+    spec: krylov2019
+    rights: {license: arXiv-nonexclusive, ai_tools: allowed}
+    credit: "Model: Krylov, Dylov & Rosenblum (2020), Chaos 30:033126, doi:10.1063/1.5128909, read from arXiv 1909.12154v2 (arXiv's license). Our implementation; adapters/krylov2019_panels.py runs its conditions."
+    note: "Facts only, written in our own words. We didn't read the journal copy. The authors offer their code on request; we haven't asked for it or seen it."
+
+  - id: controller.krylov2019
+    name: Learned pulse heights, with PPO (Krylov, Dylov & Rosenblum 2019)
+    kind: controller
+    mode: own
+    license: Apache-2.0
+    path: controllers/parkinsons/krylov2019/
+    spec: krylov2019
+    rights: {license: arXiv-nonexclusive, ai_tools: allowed}
+    credit: "Method: Krylov, Dylov & Rosenblum (2020), Chaos 30:033126, doi:10.1063/1.5128909, read from arXiv 1909.12154v2 (arXiv's license). Our implementation; adapters/krylov2019.py and krylov2019_jax.py train and play it."
+    note: "Facts only, written in our own words."
+
   - id: plant.lindahl2016
     name: Basal ganglia spiking network with and without dopamine (Lindahl & Hellgren Kotaleski 2016)
     kind: plant

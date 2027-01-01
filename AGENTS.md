@@ -154,6 +154,7 @@ tuning are never used for the final result. We've used these up:
 | West et al. 2022 | the search for missing values; the phase estimate; the rest for tests of our code | 0; 10–14; 1–3, 5, 99, 1000 |
 | Leblois et al. 2006 | the full network at rest; 900 for timing, the rest for tests of our code | 0–3, 10–13; 900; 1, 3–5 |
 | Olumuyiwa & Kumar 2025 | the unstimulated network, with learning off (0–9) and on (0–4) | 0–9 |
+| Krylov et al. 2019 | both populations without stimulation; 561–576 are set aside for the trainings, which haven't been run; the rest for tests and timing | 551–558; 561–576; 0–15, 501, 511–512 |
 | Fleming, Orłowski, Lowery & Chaillet 2020 | Table 2 and its gap tests | 0–31, 48–63 |
 | Shi, Du & Wang 2021 | the GPe at three levels of striatal input; 1 is set aside for the two main experiments; 2 for a later try that isn't here yet; 3–8 and 103 for tests of our code | 0–8, 103 |
 | So, Kent & Grill 2012 | the network; 1 and 2 for a later try that isn't here yet; 3–7 for tests of our code | 0–7 |
