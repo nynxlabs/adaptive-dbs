@@ -99,7 +99,7 @@ Here's where their circuits and controllers stand:
 | **Controllers** | ~120 | 27 | 0 |
 
 - **Planned:** we want it here, and it's not in this repository yet. These are rough counts from everything we've found, and they'll move as we read more. We've already started building many of them.
-- **Runs:** it's here, you can run it, and its tests pass. That doesn't mean it matches its paper. We're still checking that for all of them, except the conventional controllers, which don't come from one paper, SEA-DBS, which isn't trained yet, and Weerasinghe et al.'s and Fleming, Senneff & Lowery's, which wait for settings we haven't found. Some pages may show numbers and plots while we work. They're marked as in progress, and a difference there may well be ours, not the paper's.
+- **Runs:** it's here, you can run it, and its tests pass. That doesn't mean it matches its paper. We're still checking that for all of them, except the conventional controllers, which don't come from one paper, SEA-DBS, which isn't trained yet, and Weerasinghe et al.'s, Fleming, Senneff & Lowery's and Olumuyiwa & Kumar's, which wait for settings we haven't found. Some pages may show numbers and plots while we work. They're marked as in progress, and a difference there may well be ours, not the paper's.
 - **Results published:** we've finished checking it, and you can read here how it compares with its paper, whether it matches or not.
 
 The conventional controllers (continuous stimulation, thresholds, proportional and proportional–integral control) count as one.
