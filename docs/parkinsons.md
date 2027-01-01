@@ -215,6 +215,17 @@ The average activity of nine groups of cells. A good first one:
 | --- | --- | --- |
 | [Grado et al. 2018](../controllers/parkinsons/grado2018/README.md) | learns good settings by trying them; our first scores are on its page | being checked |
 
+### Wilson & Moehlis 2015
+
+One thousand identical spiking cells of one of two kinds (one from the thalamus), with some noise, under regular DBS pulses. The
+paper asks when such pulses split the cells into a few equal groups, so they stop firing all together. The cells' own equations
+come from similar work, not from the paper.
+
+- [The circuit](../plants/parkinsons/wilson2015/README.md): **being checked**. It passes 18 of our 27 checks
+  ([scores so far](../plants/parkinsons/wilson2015/README.md#how-it-compares-so-far)).
+
+No controller runs here yet: the paper's pulses follow a fixed schedule, and the circuit isn't connected to our shared interface.
+
 ### Zimet, Rajabi & Moehlis 2025
 
 One hundred identical spiking cells that pull each other into step, with some noise. A general model of

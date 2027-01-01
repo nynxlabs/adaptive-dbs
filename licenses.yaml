@@ -222,6 +222,56 @@ components:
     spec: popovych2019
     rights: {license: CC-BY-4.0, ai_tools: allowed}
 
+  - id: plant.wilson2015
+    name: Noisy, pulsed neuron populations and their phase reduction (Wilson & Moehlis 2015)
+    kind: plant
+    mode: own
+    license: Apache-2.0
+    credit: "Model: Wilson & Moehlis (2015), PLOS Comput Biol 11(12):e1004673 (CC BY 4.0). Our implementation, written from the paper; the two neurons' equations follow Rajabi, Gibou & Moehlis (2025), Spiliotis et al. (2022), Alavi et al. (2022) and Yuan & Li (2022), all CC BY 4.0."
+    path: plants/parkinsons/wilson2015/
+    spec: wilson2015
+    rights: {license: CC-BY-4.0, ai_tools: allowed}
+
+  - id: paper.rajabi2025
+    name: Rajabi, Gibou & Moehlis 2025 (read for the neurons of Wilson & Moehlis 2015)
+    kind: paper
+    mode: reference
+    spec: rajabi2025
+    rights: {license: CC-BY-4.0, ai_tools: allowed}
+    credit: "Rajabi, Gibou & Moehlis (2025), Biol Cybern 119:9, doi:10.1007/s00422-025-01007-3"
+
+  - id: paper.wilson2014
+    name: Wilson & Moehlis 2014 (read for the neurons of Wilson & Moehlis 2015)
+    kind: paper
+    mode: reference
+    spec: wilson2014
+    rights: {license: CC-BY-4.0, ai_tools: allowed}
+    credit: "Wilson & Moehlis (2014), J Comput Neurosci 37:243-257, doi:10.1007/s10827-014-0499-3"
+
+  - id: paper.spiliotis2022
+    name: Spiliotis et al. 2022 (read for the neurons of Wilson & Moehlis 2015)
+    kind: paper
+    mode: reference
+    spec: spiliotis2022
+    rights: {license: CC-BY-4.0, ai_tools: allowed}
+    credit: "Spiliotis, Starke, Franz, Richter & Köhling (2022), Biol Cybern 116:93-116, doi:10.1007/s00422-021-00909-2"
+
+  - id: paper.alavi2022
+    name: Alavi et al. 2022 (read for the neurons of Wilson & Moehlis 2015)
+    kind: paper
+    mode: reference
+    spec: alavi2022
+    rights: {license: CC-BY-4.0, ai_tools: allowed}
+    credit: "Alavi, Mirzaei, Valizadeh & Ebrahimpour (2022), Sci Rep 12:7845, doi:10.1038/s41598-022-10084-4"
+
+  - id: paper.yuan2022
+    name: Yuan & Li 2022 (read for the neurons of Wilson & Moehlis 2015)
+    kind: paper
+    mode: reference
+    spec: yuan2022
+    rights: {license: CC-BY-4.0, ai_tools: allowed}
+    credit: "Yuan & Li (2022), Sci Rep 12:13938, doi:10.1038/s41598-022-18267-9"
+
   - id: paper.so2012
     name: So, Kent & Grill 2012 (cited by the plant for synapse conventions)
     kind: paper
