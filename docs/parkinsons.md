@@ -99,7 +99,8 @@ No controller runs here yet, so you can [try yours](compare.md). It can set when
 
 Single spiking cells, from cortex to thalamus.
 
-- [The circuit](../plants/parkinsons/kumaravelu2016/README.md): **being checked**.
+- [The circuit](../plants/parkinsons/kumaravelu2016/README.md): **being checked**. Going off the paper, 5 of our 14 checks pass so far. In our
+  build, cortex and striatum stay silent, and we're still working on that ([scores so far](../plants/parkinsons/kumaravelu2016/README.md#scores-so-far)).
 - [GPU version](../plants/parkinsons/kumaravelu2016/PARITY.md): **matches the original**, our own processor version, over 16 seeds.
 
 | Runs on it | What it does | State |

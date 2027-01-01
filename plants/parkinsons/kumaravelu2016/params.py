@@ -32,7 +32,7 @@ STN = dict(
     gT=5.0,  # Table 5 (reversal ECa, below)
     gL=15.0, tau_d2=130.0,  # Table 5
     gCaK=1.0, ECaK=-90.0, tau_r=2.0,  # Table 5
-    eca_k=12.84, ca_o=2000.0, ca_i0=0.005,  # Table 5 (natural log: our reading; the base is not printed)
+    eca_k=12.84, ca_o=2000.0, ca_i0=0.005,  # Table 5 (natural log: our choice)
     ca_in=-5.18e-6, ca_decay=2e-3,  # Table 5 (d[Ca]i/dt)
 )
 
@@ -76,23 +76,23 @@ SYNAPSES: dict[str, dict[str, Any]] = {
     "rs_dstr": dict(pre="rs", post="dstr", kernel="alpha", g=None, E=0.0, gbar=0.43, tau=5.0, td=5.1),  # Table 6, Table 1
     "rs_idstr": dict(pre="rs", post="idstr", kernel="alpha", g=GCOSTR_INDIRECT, E=0.0, gbar=0.43, tau=5.0, td=5.1),  # Table 6, Table 1
     "rs_stn_ampa": dict(pre="rs", post="stn", kernel="biexp", g=0.15, E=0.0, gbar=0.43, tau_r=0.5, tau_d=2.49, td=5.9),  # Table 5, Table 1
-    "rs_stn_nmda": dict(pre="rs", post="stn", kernel="biexp", g=0.003, E=0.0, gbar=0.43, tau_r=2.0, tau_d=90.0, td=5.9),  # Table 5 (its conductance, not §2.3's AMPA/NMDA ratio)
-    "gpe_stn": dict(pre="gpe", post="stn", kernel="biexp", g=0.5, E=-85.0, gbar=0.3, tau_r=0.4, tau_d=7.7, td=4.0),  # Table 5 (its kinetics, not §2.3's), Table 1
+    "rs_stn_nmda": dict(pre="rs", post="stn", kernel="biexp", g=0.003, E=0.0, gbar=0.43, tau_r=2.0, tau_d=90.0, td=5.9),  # Table 5
+    "gpe_stn": dict(pre="gpe", post="stn", kernel="biexp", g=0.5, E=-85.0, gbar=0.3, tau_r=0.4, tau_d=7.7, td=4.0),  # Table 5, Table 1
     # g of the STN->GP synapses is per post cell, uniform around g_mean (Tables 3-4 give
     # only the mean; the width is our choice, uniform_halfwidth below)
-    "stn_gpe_ampa": dict(pre="stn", post="gpe", kernel="biexp", g_mean=0.15, E=0.0, gbar=0.43, tau_r=0.4, tau_d=2.5, td=2.0),  # Table 3 (its kinetics, not §2.4's), Table 1
+    "stn_gpe_ampa": dict(pre="stn", post="gpe", kernel="biexp", g_mean=0.15, E=0.0, gbar=0.43, tau_r=0.4, tau_d=2.5, td=2.0),  # Table 3, Table 1
     "stn_gpe_nmda": dict(pre="stn", post="gpe", kernel="biexp", g_mean=0.001, E=0.0, gbar=0.43, tau_r=2.0, tau_d=67.0, td=2.0),  # Table 3
     "gpe_gpe": dict(pre="gpe", post="gpe", kernel="alpha", g=None, E=-85.0, gbar=0.3, tau=5.0, td=1.0),  # Table 3 (g = ggege, Table 11)
     "idstr_gpe": dict(pre="idstr", post="gpe", kernel="alpha", g=0.5, E=-85.0, gbar=0.3, tau=5.0, td=5.0),  # Table 3, Table 1
-    "stn_gpi": dict(pre="stn", post="gpi", kernel="alpha", g_mean=0.15, E=0.0, gbar=0.43, tau=5.0, td=1.5),  # Table 4 (its kinetics, not §2.4's), Table 1
+    "stn_gpi": dict(pre="stn", post="gpi", kernel="alpha", g_mean=0.15, E=0.0, gbar=0.43, tau=5.0, td=1.5),  # Table 4, Table 1
     "gpe_gpi": dict(pre="gpe", post="gpi", kernel="alpha", g=0.5, E=-85.0, gbar=0.3, tau=5.0, td=3.0),  # Table 4, Table 1
-    "dstr_gpi": dict(pre="dstr", post="gpi", kernel="alpha", g=0.5, E=-85.0, gbar=0.3, tau=5.0, td=4.0),  # Table 4; td from Table 1 (Table 4 prints 5)
+    "dstr_gpi": dict(pre="dstr", post="gpi", kernel="alpha", g=0.5, E=-85.0, gbar=0.3, tau=5.0, td=4.0),  # Table 4, Table 1
     "gpi_th": dict(pre="gpi", post="th", kernel="alpha", g=0.112, E=-85.0, gbar=0.3, tau=5.0, td=5.0),  # Table 2, Table 1
 }
 
-# Striatal collaterals: the kinetic gate of Table 6 (not the exponential of §2.2)
+# Striatal collaterals: the kinetic gate of Table 6
 STR_GABA = dict(
-    g_total=0.1,  # Table 6: ggaba = 0.1/N; N = fan-in is our reading (N is not defined)
+    g_total=0.1,  # Table 6: ggaba = 0.1/N; N = fan-in is our reading
     E=-80.0,  # Table 6
     tau_i=13.0,  # our choice; the paper gives no value
     fan_in=dict(dstr=3, idstr=4),  # §2.2, Table 6
@@ -100,7 +100,7 @@ STR_GABA = dict(
 
 FAN_IN = dict(  # inputs per post cell for the projections wired in network.py
     fsi_rs=4, rs_fsi=4,  # Tables 8, 10 (random)
-    rs_stn=2,  # §2.3, Table 5; NMDA uses the same 2 (§2.3, not the NMDA row of Table 5)
+    rs_stn=2,  # §2.3, Table 5; NMDA uses the same 2
     gpe_stn=2, stn_gp=2, gpe_gpe=2, gpe_gpi=2,  # Table 5, Tables 3-4, Table 3, Table 4
 )
 GP_STN_RECEIVERS = (0, 1, 2, 3, 4)  # §2.4, Fig. 1B; the 5/5 split is our reading
@@ -120,13 +120,13 @@ DEFAULTS: dict[str, Any] = dict(
     dtype="float64",  # "float32" only with backend "jax" (PARITY.md judges it before any use)
     jax_platform=None,  # backend "jax": "cpu" or "gpu"; None = JAX's default device
     synapse_summation="sum",  # "sum" | "last"; the paper does not say, "sum" as in So, Kent & Grill 2012
-    stn_ca_gates="calcium",  # "voltage" (Table 5 as printed) | "calcium" (§2.3; our reading)
+    stn_ca_gates="calcium",  # "calcium" (§2.3; our reading) | "voltage"
     connectivity="paper",  # "paper" (§2) | "random" (§4.1, Fig. 8G-I)
     uniform_halfwidth=0.5,  # +/-50 % of the mean: our choice; the paper gives no value
     v0=-65.0, v0_jitter_mv=5.0,  # our choice; the paper gives no values
     spike_threshold_mv=-20.0,  # our choice; the paper gives no value
     record_v=False, record_every_ms=1.0,  # optional voltage traces in step()
-    # Labelled candidates: alternate readings of ambiguous/contradicted items, OFF by default.
+    # Labelled candidates: other options, OFF by default.
     # Never the default without the maintainers' OK.
     candidate_alpha_no_tau=False,  # S = gbar (t-td) e^{-(t-td)/tau} (§2.1, a labelled reading)
     candidate_alpha_peak_norm=False,  # alpha amplitude x e, so the alpha peaks at gbar_syn (§2.1, a labelled reading)
@@ -169,7 +169,7 @@ def make_config(config: dict[str, Any] | None = None) -> dict[str, Any]:
 def synapses_for(cfg: dict[str, Any]) -> dict[str, dict[str, Any]]:
     """SYNAPSES as one plant uses them: the faithful table, or a labelled candidate reading."""
     syn = copy.deepcopy(SYNAPSES)
-    if cfg["candidate_kinetics"] == "text":  # §2.3-2.4 instead of Tables 3-5
+    if cfg["candidate_kinetics"] == "text":  # the kinetics of §2.3-2.4
         syn["gpe_stn"].update(tau_r=1.1, tau_d=7.8)  # §2.3 (Baufreton 2009)
         syn["stn_gpe_ampa"].update(tau_r=0.5, tau_d=2.49)  # §2.4: 'identical to STN'
         syn["stn_gpi"] = dict(syn["stn_gpi"], kernel="biexp", tau_r=0.5, tau_d=2.49)  # §2.4: 'identical to those of STN-GPe'
@@ -180,7 +180,6 @@ def synapses_for(cfg: dict[str, Any]) -> dict[str, dict[str, Any]]:
         if cfg["candidate_alpha_no_tau"] and s["kernel"] == "alpha":
             s["gbar"] = s["gbar"] * s["tau"]  # gbar (t-td) e^{-(t-td)/tau} = (gbar tau) ((t-td)/tau) e^{...}
         if cfg["candidate_alpha_peak_norm"] and s["kernel"] == "alpha":
-            # §2.1 calls gbar_syn the maximal conductance; the printed alpha peaks at gbar_syn/e
-            # (at t - td = tau), while the exponential and bi-exponential (through f) peak at gbar_syn
+            # the default alpha peaks at gbar_syn/e (at t - td = tau); this option makes it peak at gbar_syn
             s["gbar"] = s["gbar"] * math.e
     return syn

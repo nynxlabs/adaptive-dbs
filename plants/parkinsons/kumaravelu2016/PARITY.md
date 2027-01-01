@@ -200,8 +200,19 @@ transient, 10 s analysed. Reference: numba. Judged: JAX float64 on the GPU; floa
 
 **Verdict: float64 33 of 33 equivalent, float32 33 of 33 equivalent; no inconclusive, no fail.**
 
-The per-metric values (reference and JAX means, Delta with its 90 % CI, delta) are not published
-yet. Paired differences, the secondary readout, are in `runs/k16_parity/c_stats.json`.
+In every network, on both sides, cortex and striatum are silent, and so is the STN without DBS. So 12 of the 33
+metrics compare 0 with 0 and say nothing about the backend. In PD without DBS every network gives the same values on both sides.
+In the healthy state, where the two sides do drift apart (float64):
+
+| metric | reference | JAX | Delta [90 % CI] | delta |
+|---|---|---|---|---|
+| GPe rate (spikes/s) | 71.70 | 71.70 | 0 | 7.17 |
+| GPi rate | 35.15 | 35.12 | -0.036 [-0.099, 0.028] | 3.52 |
+| TH rate | 35.06 | 35.07 | +0.006 [-0.028, 0.039] | 3.51 |
+| GPe 13-30 Hz power | 2.013 | 2.013 | 0 | 0.302 |
+| GPi 13-30 Hz power | 113.8 | 111.7 | -2.04 [-9.09, 5.01] | 17.1 |
+
+The values with DBS aren't published yet. Paired differences, the secondary readout, are in `runs/k16_parity/c_stats.json`.
 
 **What this shows.** The JAX backend is the same plant as our numba and NumPy builds, statistically.
 It is not a comparison with the paper. A labelled candidate gets its own (c)-style check before its
@@ -241,4 +252,5 @@ is slower than numba.
 
 ### After parity: the gates
 
-Gate results: not published yet.
+On the checks that rest on the paper's text, the JAX backend scores the default the same as numba does:
+5 of 14 ([README.md](README.md#scores-so-far)). The checks that use values read off Figs. 6 and 11E aren't published yet.

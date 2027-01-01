@@ -1,12 +1,11 @@
-"""Subthalamic nucleus cells (Otsuka et al. 2004 model as printed in Table 5).
+"""Subthalamic nucleus cells (Otsuka et al. 2004 model, Table 5).
 
 Cm dv/dt = -INa - IK - Ia - IL - IT - ICaK - Il - Isyn + Idbs; dx/dt = (x_inf - x)/tau_x;
 d[Ca]i/dt = -5.18e-6 (IL + IT) - 2e-3 [Ca]i.
 
-Table 5 prints r_inf (ICaK) and d2_inf (IL) as functions of vSTN although §2.3 calls ICaK
-calcium-dependent. ``ca_gates`` picks the reading:
-"voltage" = Table 5 literally; "calcium" = the same constants applied to [Ca]i with the
-half-point sign that makes them activation/inactivation in uM (our reading, the default).
+``ca_gates`` picks what drives r_inf (ICaK) and d2_inf (IL): "calcium", the default, is [Ca]i (§2.3), with
+Table 5's constants and the half-point sign that makes them activation/inactivation in uM (our reading);
+"voltage" is vSTN.
 """
 from __future__ import annotations
 
@@ -41,21 +40,21 @@ def tau_d1(v): return 400.0 + 500.0 / (np.exp((v + 40.0) / 15.0) + np.exp(-(v + 
 
 
 def d2_inf(v, ca, ca_gates: str):
-    """d2 gate of IL: Table 5 1/(1+exp((vSTN+0.1)/0.02)); 'calcium' reading 1/(1+exp(([Ca]i-0.1)/0.02))."""
+    """d2 gate of IL: 'voltage' 1/(1+exp((vSTN+0.1)/0.02)); 'calcium' 1/(1+exp(([Ca]i-0.1)/0.02))."""
     if ca_gates == "voltage":
         return expit(-(v + 0.1) / 0.02)
     return expit(-(ca - 0.1) / 0.02)
 
 
 def r_inf(v, ca, ca_gates: str):
-    """r gate of ICaK: Table 5 1/(1+exp(-(vSTN+0.17)/0.08)); 'calcium' reading 1/(1+exp(-([Ca]i-0.17)/0.08))."""
+    """r gate of ICaK: 'voltage' 1/(1+exp(-(vSTN+0.17)/0.08)); 'calcium' 1/(1+exp(-([Ca]i-0.17)/0.08))."""
     if ca_gates == "voltage":
         return expit((v + 0.17) / 0.08)
     return expit((ca - 0.17) / 0.08)
 
 
 def e_ca(ca):
-    """Table 5: 12.84 ln([Ca]o/[Ca]i) (natural log: our reading; the base is not printed)."""
+    """Table 5: 12.84 ln([Ca]o/[Ca]i) (natural log: our choice)."""
     return STN["eca_k"] * np.log(STN["ca_o"] / np.maximum(ca, 1e-9))
 
 

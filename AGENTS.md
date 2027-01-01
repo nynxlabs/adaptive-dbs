@@ -131,6 +131,7 @@ tuning are never used for the final result. We've used these up:
 | Paper | Runs | Seeds |
 | --- | --- | --- |
 | Join et al. 2025 | Scenario 3 | 1000–1199 |
+| Kumaravelu et al. 2016 | rates and spectra, and comparing the three backends | 2016–2019 |
 | Detorakis et al. 2015 | the nominal run and protocols B to E | 1000–1199 |
 | Moehlis et al. 2026 | the populations | 1000–1099 |
 | Mirkhani et al. 2025 | the blocks, the coupling sweep and the runs without pulses; 9000–9002 for exploring | 101–103, 9000–9002 |
