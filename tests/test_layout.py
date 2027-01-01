@@ -25,6 +25,7 @@ def test_packages_import():
     import plants.parkinsons.holgado2010  # noqa: F401
     import plants.parkinsons.detorakis2015  # noqa: F401
     import plants.parkinsons.ahmadi2026  # noqa: F401
+    import plants.parkinsons.ahmadipour2026  # noqa: F401
     import plants.parkinsons.kumaravelu2016  # noqa: F401
     import plants.parkinsons.moehlis2025  # noqa: F401
     import plants.parkinsons.moehlis2026  # noqa: F401

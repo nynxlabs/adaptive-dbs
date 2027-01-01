@@ -30,6 +30,17 @@ How far along each piece is:
 - **matches the original:** for GPU versions, the same statistics as the version we rewrote. It
   doesn't say whether that version matches its paper.
 
+### Ahmadipour et al. 2026
+
+Single spiking cells: 13,872 of them, in the striatum, GPe and STN, with connections from the STN that weaken or
+strengthen as they're used. The paper asks how much of the STN has to be stimulated to bring beta down. A simulated second
+takes about 5 seconds on one processor core.
+
+- [The circuit](../plants/parkinsons/ahmadipour2026/README.md): **being checked**. Going off the paper, 40 of our 45 checks
+  pass so far ([scores so far](../plants/parkinsons/ahmadipour2026/README.md#how-far-we-got)).
+
+The paper's stimulation is always on, so it has no controller of its own. You can [try yours](compare.md).
+
 ### Detorakis et al. 2015
 
 The STN and GPe, spread out in space. Small, and stimulated with light instead of electric pulses.

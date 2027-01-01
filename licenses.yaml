@@ -112,6 +112,16 @@ components:
     until: we reach the code stage for this paper and its license has been checked
     note: "Not opened. The address is the one the paper prints."
 
+  - id: plant.ahmadipour2026
+    name: Striatum-GPe-STN spiking network with short-term plasticity (Ahmadipour et al. 2026)
+    kind: plant
+    mode: own
+    license: Apache-2.0
+    credit: "Model: Ahmadipour, Fattorini, Meneghetti & Mazzoni (2026), PLOS Comput Biol 22:e1013280, CC BY 4.0. Our implementation, written from the paper; adapters/ahmadipour2026_panels.py runs its conditions."
+    path: plants/parkinsons/ahmadipour2026/
+    spec: ahmadipour2026
+    rights: {license: CC-BY-4.0, ai_tools: allowed}
+
   - id: plant.zimet2025
     name: Phase pairs and coupled Hodgkin-Huxley-type population (Zimet, Rajabi & Moehlis 2025)
     kind: plant

@@ -137,6 +137,7 @@ tuning are never used for the final result. We've used these up:
 | Sheheitli et al. 2026 | isolated cells, the two operating points, weak to strong coupling | 0–4 |
 | Weerasinghe et al. 2019 | the response curves and their correlation; 0 for exploring | 0, 10–14, 20–24 |
 | Pavlides et al. 2015 | the refit's chains, for each model | 0–199 |
+| Ahmadipour et al. 2026 | every run of the network; 0–9 for tests of our code | 0–9, 401–404 |
 | Ortone et al. 2023 | firing rates, the helper check, and tests of our code | 0–3, 10–13, 200–203, 900–901, 1000–1031 |
 
 **6. Report what happened.** A failed gate, a null result or a rebuild that doesn't match its paper

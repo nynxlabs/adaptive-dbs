@@ -28,6 +28,7 @@ your plant, or only your numbers.
 | `tse2026_panels.py` | the pawtrace panel entries for Tse, Ermentrout & Rubin 2026: the rate model with and without the STN over drive, strength and delay, and single cells locked to periodic inhibition. The paper's spiking network isn't included |
 | `ortone2023_panels.py` | the pawtrace panel entries for Ortone et al. 2023: firing rates of the full network, the helper populations of its two-loop version, and the beta protocols, which haven't been run yet |
 | `pavlides2015_panels.py`, `pavlides2015_fit.py` | the pawtrace panel entries for Pavlides et al. 2015: each model intact and with its connections blocked, the linear models' stability, frequency against delay, and the paper's fit run again |
+| `ahmadipour2026_panels.py` | the pawtrace panel entries for Ahmadipour et al. 2026: healthy and parkinsonian networks, sweeps over the share of stimulated axons, and single plastic synapses; the frequency map and the variants haven't been run yet |
 | `fourier_prc.py` | `FourierPRC`: a phase response curve as a Fourier series with its derivatives, which the Moehlis et al. 2025 plant computes and its controller reads |
 | `moehlis2025_panels.py` | the pawtrace panel entries for Moehlis et al. 2025: phase pairs, and the population under event-triggered stimulation |
 | `amplitude_fields.py` | amplitude fields of a noisy oscillator around a stable focus in the plane (Duchet et al. 2021): isostable and Hilbert amplitude, what a pulse changes at each point, and the same along the coming cycle |
