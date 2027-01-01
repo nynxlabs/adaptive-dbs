@@ -34,6 +34,7 @@ your plant, or only your numbers.
 | `ahmadipour2026_panels.py` | the pawtrace panel entries for Ahmadipour et al. 2026: healthy and parkinsonian networks, sweeps over the share of stimulated axons, and single plastic synapses; the frequency map and the variants haven't been run yet |
 | `popovych2019_panels.py` | the pawtrace panel entries for Popovych & Tass 2019: conditions over several networks and ramp times in a resumable process pool, sweeps over K, LFP burst lengths, and the choice of wave-free networks. Only the unstimulated network has been run |
 | `popovych2017_panels.py` | the pawtrace panel entries for Popovych, Lysyansky & Tass 2017: runs whose K ramps or steps up, read over one window per K, and power-law fits. Only the unstimulated networks have been run |
+| `popovych2017pulsatile_panels.py` | the pawtrace panel entries for Popovych et al. 2017 (PLOS ONE): conditions, sweeps over K and sweeps over the delay. Only the unstimulated network has been run |
 | `popovych2018_panels.py` | the pawtrace panel entries for Popovych & Tass 2018: the unstimulated network at three couplings, and smooth stimulation at four sites. Not run yet |
 | `wave_free.py` | starting networks without a travelling wave for the other papers on the Popovych 2019 circuit: that paper's rule and search at another coupling |
 | `run_pool.py` | long simulation runs in a process pool, each saved as it finishes under its settings and code, so an interrupted panel resumes |

@@ -217,6 +217,18 @@ weakly. The paper asks whether a pause inside each feedback pulse helps pull the
 | --- | --- | --- |
 | [Popovych, Lysyansky & Tass 2017](../controllers/parkinsons/popovych2017/README.md) | pulses sized by the signal now and a short delay ago, in two ways, with a strength that goes up slowly. We haven't run its comparisons yet | runs |
 
+### Popovych, Lysyansky, Rosenblum, Pikovsky & Tass 2017
+
+The same two networks as the circuit above. The paper compares feedback as a smooth current with four kinds of pulses, and asks which ones
+still pull the cells apart.
+
+- [The circuit](../plants/parkinsons/popovych2017pulsatile/README.md): **being checked**. Without stimulation, 6 of 9 checks pass so far. The
+  synchronized networks are the picked ones from above ([scores so far](../plants/parkinsons/popovych2017pulsatile/README.md#where-it-stands)).
+
+| Runs on it | What it does | State |
+| --- | --- | --- |
+| [Popovych, Lysyansky, Rosenblum, Pikovsky & Tass 2017](../controllers/parkinsons/popovych2017pulsatile/README.md) | a current or pulses sized by the signal now and a short delay ago, in two ways; one of them can tune itself. We haven't run its comparisons yet | runs |
+
 ### Sermon et al. 2024
 
 Fifty simple oscillators that pull on each other. Each stands for a cell, and the pull weakens as its synapses run out of the packets of

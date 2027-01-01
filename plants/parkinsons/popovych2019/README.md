@@ -89,7 +89,8 @@ number of turns of every candidate at every second. Seeds 323 to 325 were alread
 listed but not counted. All three had waves.
 
 The choice holds for the paper's coupling and our settings only: another coupling needs its own list, and
-`wave-free-synchronized.json` is the one for [the 2017 paper](../popovych2017/README.md). This made ours, in about 5
+`wave-free-synchronized.json` is the one for [Popovych, Lysyansky & Tass 2017](../popovych2017/README.md). `wave-free-strong.json` is
+the same list for [the other 2017 paper](../popovych2017pulsatile/README.md). This made ours, in about 5
 hours of CPU time. For other settings, add them as JSON, such as `--network '{"g_gs": 1.34}'`. It won't overwrite a file, and the
 conditions find a list by its name once it's in this folder.
 

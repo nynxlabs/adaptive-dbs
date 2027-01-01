@@ -242,6 +242,26 @@ components:
     spec: popovych2017gap
     rights: {license: CC-BY-4.0, ai_tools: allowed}
 
+  - id: plant.popovych2017pulsatile
+    name: The Popovych STN-GPe network under smooth and pulsatile feedback, four pulse types (Popovych et al. 2017, PLOS ONE)
+    kind: plant
+    mode: own
+    license: Apache-2.0
+    credit: "Model: Popovych, Lysyansky, Rosenblum, Pikovsky & Tass (2017), PLOS ONE 12:e0173363 (CC BY 4.0), after Terman, Rubin, Yew & Wilson (2002). Our implementation, written from the paper and its supplement, on plants/parkinsons/popovych2019."
+    path: plants/parkinsons/popovych2017pulsatile/
+    spec: popovych2017pulsatile
+    rights: {license: CC-BY-4.0, ai_tools: allowed}
+
+  - id: controller.popovych2017pulsatile
+    name: Linear and nonlinear delayed feedback, and self-calibrating linear delayed feedback (Popovych et al. 2017, PLOS ONE)
+    kind: controller
+    mode: own
+    license: Apache-2.0
+    credit: "Method: Popovych, Lysyansky, Rosenblum, Pikovsky & Tass (2017), PLOS ONE 12:e0173363 (CC BY 4.0). Our implementation, written from the paper and its supplement; adapters/popovych2017pulsatile_panels.py runs its conditions."
+    path: controllers/parkinsons/popovych2017pulsatile/
+    spec: popovych2017pulsatile
+    rights: {license: CC-BY-4.0, ai_tools: allowed}
+
   - id: plant.popovych2018
     name: STN-GPe network with four-site smooth stimulation (Popovych & Tass 2018)
     kind: plant
@@ -808,7 +828,7 @@ components:
     credit: NumPy developers
 
   - id: dep.numba
-    name: "Numba (the core: the Kumaravelu 2016 plant's default integrator, the Duchet 2021 stimulation runs, the Ortone 2023 network, and the Popovych 2019 network)"
+    name: "Numba (the core: the Kumaravelu 2016 plant's default integrator, the Duchet 2021 stimulation runs, the Ortone 2023 network, and the Popovych 2019 and 2017 (PLOS ONE) networks)"
     kind: library
     mode: linked
     license: BSD-2-Clause
