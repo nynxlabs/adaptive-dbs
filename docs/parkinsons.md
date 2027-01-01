@@ -406,6 +406,7 @@ Pieces of published circuits that don't run as a whole yet. We don't count them 
 | Measure | What it does | State |
 | --- | --- | --- |
 | [Beta amplitude](../adapters/README.md) | how strong beta is; reproduces the values stored in the public PESD dataset to about 1e-4 | results published |
+| [Koelman & Lowery 2019](../plants/parkinsons/koelman2019/README.md) | how closely cells fire in step with a rhythm, such as beta, on any circuit that records single cells. Some parts of the paper's STN and GPe network are there too, but not the cells, so it isn't a circuit you can run yet | runs |
 | [Opri et al. 2025](../extras/fleming2020/README.md#dlep-panel-opri-et-al-2025) | the brain's response to each pulse, on the Fleming network | being checked |
 
 ## Open questions

@@ -93,6 +93,34 @@ components:
     until: we reach the code stage for this paper and its license has been checked
     note: "Not opened. The address is the one the paper prints."
 
+  - id: plant.koelman2019
+    name: Phase-locking measures, and parts of the STN-GPe network, of Koelman & Lowery 2019 (not a runnable plant)
+    kind: plant
+    mode: own
+    license: Apache-2.0
+    credit: "Measures and model: Koelman & Lowery (2019), Front Comput Neurosci 13:77, doi:10.3389/fncom.2019.00077 (CC BY 4.0). Our implementation, written from the paper; adapters/phase_locking.py holds the measures."
+    path: plants/parkinsons/koelman2019/
+    spec: koelman2019
+    rights: {license: CC-BY-4.0, ai_tools: allowed}
+
+  - id: paper.gillies2006
+    name: "Gillies & Willshaw 2006 (the STN cell Koelman & Lowery 2019 uses)"
+    kind: paper
+    mode: reference
+    spec: gillies2006
+    rights: {license: publisher-copyright, ai_tools: never}
+    credit: "Gillies & Willshaw (2006), J Neurophysiol, doi:10.1152/jn.00525.2005"
+    note: "Not read. We found no copy that's open to AI tools."
+
+  - id: paper.gunay2008
+    name: "Günay, Edgerton & Jaeger 2008 (the GPe cell Koelman & Lowery 2019 uses)"
+    kind: paper
+    mode: reference
+    spec: gunay2008
+    rights: {license: CC-BY-NC-SA-4.0, ai_tools: allowed}
+    credit: "Günay, Edgerton & Jaeger (2008), J Neurosci 28:7476, doi:10.1523/JNEUROSCI.4198-07.2008"
+    note: "No value here comes from it. Facts only, from the PubMed Central author manuscript (PMC5771640)."
+
   - id: plant.kromer2023
     name: STN-GPe network with cortically evoked responses (Kromer, Bokil & Tass 2023)
     kind: plant
