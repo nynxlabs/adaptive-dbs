@@ -669,13 +669,13 @@ entries:
             script_default: "the DBS script also injects a StepCurrentSource of 0.02 * burst_level_1.txt at burst_times_1.txt (bursts from 6100 ms)",
             parity_runs: "the NEURON step (c) runs hold the drive constant (runner's 'constant' beta drive: an all-zero modulation file), as the twin does"}
     source: reference-code
-    reason: "We haven't ported the beta-burst modulation current or the drive-level changes that stepper.py can make at a controller call. The twin's cortical drive is a per-copy constant. The NEURON runs we compare against use the runner's constant drive, so parity isn't affected, but the twin can't yet run the authors' burst-modulated scenarios or our scenario-2 drive levels as a schedule."
+    reason: "The default drive is a per-copy constant. Twin.set_bias_schedule steps it at given times on the step grid, and studies/clinical_bursts.py plays the shipped burst files through it (levels x 0.02 nA); that path has no NEURON parity run. The drive-level changes that stepper.py can make at a controller call aren't ported. The NEURON runs we compare against use the runner's constant drive, so parity isn't affected, but the stepping drive hasn't been compared with NEURON."
     status: proposed
     evidence:
       - "replaces: extras/fleming2020/.upstream/run_CBG_Model_Amplitude_Modulation_Controller.py:182-188 (burst files, StepCurrentSource on the cortex)"
       - "replaces: extras/fleming2020/runner.py:324-328 (_write_constant_drive), extras/fleming2020/twin/neuron_net.py:195 (the step (c) NEURON runs use it)"
       - "twin: extras/fleming2020/twin/fleming_twin/batch.py:171 (bias per copy), extras/fleming2020/twin/fleming_twin/network.py:251 (ctx_bias)"
-    tested_on: {seeds: [], runs: [], tier: none, result: "not ported; parity runs avoid it by design"}
+    tested_on: {seeds: [], runs: [], tier: none, result: "the stepping drive has no parity run; the parity runs avoid it by design"}
     decided: 2026-12-10
 
   - id: dev.no_pulse_schedule_or_fd_protocol

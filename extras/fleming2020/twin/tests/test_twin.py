@@ -362,6 +362,35 @@ def test_a_copy_runs_the_same_alone_and_in_a_batch():
         assert c["identical"], c
 
 
+@needs_upstream
+def test_bias_schedule_steps_exactly_and_leaves_constant_runs_alone():
+    """A flat schedule gives the constant run bit for bit; a step acts from its own step on, also when it
+    falls inside a chunk, and however the run is cut."""
+    keys = batch.seed_keys([5, 5, 5])
+
+    def run(schedule, cuts):
+        tw = batch.Twin(keys, jnp.float64, kernel="xla")
+        tw.set_bias_schedule(schedule)
+        for L in cuts:
+            tw.run(L)
+        return jax.device_get(tw.state)
+    flat, step = ([0.0], [0.245]), ([0.0, 1.03], [0.245, 0.225])  # the step lands on step 103
+    plain, sched = run(None, (100, 100)), run([flat, flat, step], (100, 100))
+    v = lambda st, c: st["ctx"]["v"].reshape(st["ctx"]["v"].shape[0], 3, -1)[:, c]
+    assert np.array_equal(v(plain, 0), v(sched, 0)) and np.array_equal(v(plain, 0), v(sched, 1))
+    assert not np.array_equal(v(sched, 0), v(sched, 2))
+    before = run([flat, flat, step], (103,))
+    assert np.array_equal(v(before, 0), v(before, 2))          # steps 0-102 still at the old bias
+    after = run([flat, flat, step], (104,))
+    assert not np.array_equal(v(after, 0), v(after, 2))        # step 103 at the new one
+    assert _same_tree(sched, run([flat, flat, step], (103, 97)))
+    tw = batch.Twin(keys, jnp.float64, kernel="xla")
+    with pytest.raises(ValueError):
+        tw.set_bias_schedule([flat, flat])
+    with pytest.raises(ValueError):
+        tw.set_bias_schedule([flat, flat, ([1.0], [0.2])])
+
+
 def _same_tree(a, b):
     la, lb = jax.tree_util.tree_leaves(jax.device_get(a)), jax.tree_util.tree_leaves(jax.device_get(b))
     return len(la) == len(lb) and all(np.asarray(x).dtype == np.asarray(y).dtype and np.array_equal(x, y) for x, y in zip(la, lb))

@@ -92,10 +92,10 @@ def _pack(st, max_size):
     return packed, unpack
 
 
-def make_chunk(step, B, L, dtype, synnoise, gpe_rank):
+def make_chunk(step, B, L, dtype, synnoise, gpe_rank, scheduled=False):
     """One compiled run of L steps. Returns (state, out): ``lfp`` (K, B) at the samples t = 0.5 j ms
     inside the chunk (``lfp_j``, ``lfp_ok``), ``spk`` (nb, B, 6) population spike counts per 0.5 ms
-    bin from bin ``bin0``."""
+    bin from bin ``bin0``. ``scheduled``: ``bias`` is (L, B), a value per step, instead of (B,)."""
     M = L // 100 + 2
     K = L // LFP_EVERY + 1
     nb = L // LFP_EVERY + 2
@@ -119,7 +119,8 @@ def make_chunk(step, B, L, dtype, synnoise, gpe_rank):
             mi = n // 100 - m0
             x = dict(ctx_noise=cn[:, mi], int_noise=inn[:, mi],
                      syn_noise=_syn_noise(keys, n, dtype) if synnoise else jnp.zeros((3, B, N), dtype),
-                     is_mid=0.5 * (col[i] + col[i + 1]), gpe_dbs=0.5 * (ent(i) + ent(i + 1)), ctx_bias=bias)
+                     is_mid=0.5 * (col[i] + col[i + 1]), gpe_dbs=0.5 * (ent(i) + ent(i + 1)),
+                     ctx_bias=bias[i] if scheduled else bias)
             s, y = step(s, x)
             cnt = jnp.stack([jnp.sum(y["spk"][p], axis=1, dtype=jnp.int32) for p in POPS], axis=1)  # (B, 6)
             return s, (y["lfp"], cnt)
@@ -194,6 +195,7 @@ class Twin:
         st = state if state is not None else network.init_state(B, self.prec)
         self.state = jax.tree.map(lambda a: jnp.array(a, copy=True), st)  # own buffers: chunks donate them
         self.bias = jnp.asarray(np.full(B, network.BIAS_NA["ctx"]) if bias_nA is None else np.asarray(bias_nA, float), self.dtype)
+        self.bias_schedule = None  # (set_bias_schedule) a bias that steps inside a run, instead of ``bias``
         self.noise_until_ms = noise_until_ms
         cs = None
         if kernel == "pallas":
@@ -208,11 +210,34 @@ class Twin:
         self.spk_acc = np.zeros((B, len(POPS)), np.int64)  # spikes since the last take_spikes()
         self.n_acc = 0
 
-    def _chunk(self, L, synnoise):
-        key = (L, synnoise)
+    def _chunk(self, L, synnoise, scheduled=False):
+        key = (L, synnoise, scheduled)
         if key not in self._chunks:
-            self._chunks[key] = make_chunk(self._step, self.B, L, self.dtype, synnoise, self.topo.gpe_rank)
+            self._chunks[key] = make_chunk(self._step, self.B, L, self.dtype, synnoise, self.topo.gpe_rank, scheduled)
         return self._chunks[key]
+
+    def set_bias_schedule(self, schedules):
+        """Cortical bias (nA) that steps at given times, as a StepCurrentSource does: per copy
+        ``(times_ms, values_nA)`` with ``values[j]`` from ``times[j]`` (on the step grid) until the next, and
+        ``times[0]`` at or before the current time; None goes back to the constant ``bias``. Without a
+        schedule a run compiles and computes exactly as before. ``copies`` and checkpoints don't carry it: set it again."""
+        if schedules is None:
+            self.bias_schedule = None
+            return
+        if len(schedules) != self.B:
+            raise ValueError("one schedule per copy: %d for %d copies" % (len(schedules), self.B))
+        out = []
+        for times, values in schedules:
+            steps = np.round(np.asarray(times, float) / DT).astype(np.int64)
+            if len(steps) != len(values) or np.any(np.diff(steps) <= 0) or steps[0] > self.n:
+                raise ValueError("a schedule needs a value per time, rising times, and a value for the current step")
+            out.append((steps, np.asarray(values, float)))
+        self.bias_schedule = out
+
+    def _bias_rows(self, L):
+        """(L, B) nA: the scheduled bias at steps n .. n+L-1."""
+        n = self.n + np.arange(L)
+        return np.stack([v[np.searchsorted(s, n, side="right") - 1] for s, v in self.bias_schedule], axis=1)
 
     def run(self, L, unit=None, sel=None, A=None, NE=None):
         """Advance L steps. DBS: ``unit`` (L+1,) samples at steps n .. n+L, ``sel`` (L+1,) which column of
@@ -222,8 +247,10 @@ class Twin:
             unit, sel, A, NE = np.zeros(L + 1), np.zeros(L + 1, np.int32), np.zeros((self.B, 2)), np.zeros((self.B, 2))
         syn = self.n < SYN_ON_STEPS[1] and self.n + L > SYN_ON_STEPS[0]
         m_stop = NO_STOP_MS if self.noise_until_ms is None else int(round(self.noise_until_ms))
-        self.state, out = self._chunk(L, syn)(self.state, self.keys, f(unit), jnp.asarray(sel, jnp.int32), f(A),
-                                               f(NE), self.bias, jnp.asarray(m_stop, jnp.int32))
+        sched = self.bias_schedule is not None
+        bias = f(self._bias_rows(L)) if sched else self.bias
+        self.state, out = self._chunk(L, syn, sched)(self.state, self.keys, f(unit), jnp.asarray(sel, jnp.int32), f(A),
+                                                     f(NE), bias, jnp.asarray(m_stop, jnp.int32))
         out = jax.device_get(out)
         for j, ok, v in zip(out["lfp_j"], out["lfp_ok"], out["lfp"]):
             if ok and j >= self.keep_from_j:

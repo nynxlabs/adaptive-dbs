@@ -73,6 +73,8 @@ controllers clip). The authors' own `Controllers.py` classes work on it unchange
 - **Clinical rules:** `studies/clinical_rules.py` compares two rules tested in people with constant stimulation
   ([studies/clinical-rules.md](studies/clinical-rules.md)). It saves every 10 minutes and goes on from there after a
   stop. `parity/clinical_resume.sh` checks that on the twin: every saved array was the same as in an unbroken run.
+- **A drive that changes:** `Twin.set_bias_schedule` steps the cortical drive at given times. `studies/clinical_bursts.py` plays the
+  authors' shipped burst signals through it. That path hasn't been compared with NEURON.
 - **Batch size:** a copy's run shouldn't depend on how many copies share its batch, so nothing in a
   step mixes copies, and the LFP is summed cell by cell in a fixed order rather than as a dot (whose
   summation order XLA picks per shape). `parity/batch_identity.py` checks it bit for bit on the Table 2

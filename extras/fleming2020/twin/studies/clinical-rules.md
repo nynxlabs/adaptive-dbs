@@ -18,7 +18,7 @@ that correct for the number of rules are 98.3% ones, because they count all thre
 ## The question
 
 Does a rule remove more beta than **constant stimulation of the same power**? If not, only the amount of stimulation matters here, not when it
-comes. In all of these runs beta is the circuit's own reading, 21–29 Hz. Suppression is the percentage below the same seed without DBS, and a
+comes. Unless it says otherwise, beta is the circuit's own reading, 21–29 Hz. Suppression is the percentage below the same seed without DBS, and a
 difference is in points of that percentage.
 
 ## Steady beta
@@ -64,6 +64,34 @@ We played each rule's amplitudes back on the next seed, where they have nothing 
 
 **No clear effect of feedback with steady beta.** It could still be up to about 2 points either way, so this isn't "feedback does nothing".
 
+## Beta in bursts
+
+Here the circuit's drive goes up and down, using the ten burst signals that come with the authors' model: bursts of 0.1 s or 0.6 to 1 s, with 0.3 s between them. Nothing is read off
+a curve this time. On each seed, each rule meets two rivals with its own power: **a constant**, and **its own amplitudes from another seed, played blind**. 20 seeds (480–499), two
+per burst signal, scored from 8 s to 30 s. The rules were set again, on bursting beta.
+
+Written before the run: a rule is **better** if it's at least 3 points above both rivals and both 98.3% intervals are above 0, and **worse** if an interval is below 0 against either one.
+Anything else is **unclear**.
+
+| | Suppression %: rule | Constant | Played blind | Rule minus constant [98.3%] | Rule minus blind [98.3%] | Power, % of 2.5 mA | |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Single threshold | 24.3 | 29.9 | 21.8 | −5.6 [−10.0, −1.2] | +2.5 [−0.1, 5.1] | 26.4 | worse than the constant |
+| Dual threshold | 41.5 | 41.5 | 41.6 | +0.0 [−2.4, 2.5] | −0.1 [−2.5, 2.2] | 32.5 | unclear |
+
+- **Single threshold, as we set it:** its timing may have helped a little (+2.5), but that interval reaches 0. Played blind it lost 8.1 points to the constant [−13.2, −3.0], so here the switching
+  between 0 and 2.5 mA is what costs, as far as this can tell.
+- **Dual threshold:** it moves too slowly for bursts this short. Its amplitude strayed only about 0.05 mA around 1.42 mA, so it was nearly a constant itself. This hardly tests its feedback.
+
+**Over a wider band (not planned, done after the result).** Between bursts the beta peak drops to about 18 Hz, which the circuit's reading misses. So we read the saved signals again over 13–35 Hz. That's also a
+different filter from the circuit's, so the columns differ a little in method too: with this filter, the single threshold's loss to the constant over 21–29 Hz is −6.0 instead of −5.6. The answers stay the same:
+
+| Rule minus | 21–29 Hz, circuit's reading | 13–35 Hz, unplanned |
+| --- | --- | --- |
+| Single threshold: constant | −5.6 [−10.0, −1.2] | −5.0 [−6.8, −3.3] |
+| Single threshold: played blind | +2.5 [−0.1, 5.1] | +0.1 [−1.4, 1.6] |
+| Dual threshold: constant | +0.0 [−2.4, 2.5] | +0.8 [−1.0, 2.5] |
+| Dual threshold: played blind | −0.1 [−2.5, 2.2] | −0.1 [−2.0, 1.7] |
+
 ## Limits
 
 - One network. The seeds only change its starting state, so the intervals cover less than they seem to. The 95% ones aren't corrected for
@@ -72,7 +100,10 @@ We played each rule's amplitudes back on the next seed, where they have nothing 
 - The two rules have different amplitude limits, so the numbers don't compare them with each other.
 - The circuit has no side effects, so ramps and limits only cost something here.
 - GPU only. We haven't repeated it on the original model.
-- The circuit's striatal input stops 22 s into each run. Neither rule's answer changes between the seconds before and after.
+- The circuit's striatal input stops 22 s into each run. With steady beta, neither rule's answer changes between the seconds before and after. With bursts, the single threshold's loss is about as big
+  after as before (−5.8 and −5.4 points), but after it the interval reaches 0.
+- We didn't vary the rules' amplitudes, so other settings may do better. And bursts last a second at most, so this says nothing about slower changes.
+- The steady and bursting results aren't a clean comparison: the rules were set again, and the single threshold used more power with bursts.
 
 ## Running it
 
@@ -80,8 +111,11 @@ We played each rule's amplitudes back on the next seed, where they have nothing 
 bash twin/studies/clinical_rules_queue.sh     # from extras/fleming2020: set the rules, then the comparison
 bash twin/studies/clinical_rules_follow.sh    # the 1.37 mA constant
 bash twin/studies/clinical_rules_replay.sh    # the amplitudes played blind
+bash twin/studies/clinical_bursts_queue.sh all     # bursts: a short check, then every step
 ```
 
-The comparison itself is in [`adapters/scenarios/clinical_rules.py`](../../../../adapters/scenarios/clinical_rules.py) and runs on any circuit that records an LFP
-and takes an amplitude. This is the code of our runs with the third rule taken out. We scored the saved runs again with it, and every
+`clinical_bursts.py score` then scores the burst study, and `clinical_band.py bursts` reads it over the wider band.
+
+The comparisons themselves are in [`adapters/scenarios/clinical_rules.py`](../../../../adapters/scenarios/clinical_rules.py), which runs on any circuit that records an LFP
+and takes an amplitude, and [`clinical_bursts.py`](../../../../adapters/scenarios/clinical_bursts.py) beside it. This is the code of our runs with the third rule taken out. We scored the saved runs again with it, and every
 number for these two rules and the constants came out the same.

@@ -55,9 +55,10 @@ def git(path, *args):
     return subprocess.run(["git", "-C", path, *args], capture_output=True, text=True).stdout.strip()
 
 
-def simulate(a, cr, copies, key):
+def simulate(a, cr, copies, key, drive=None):
     """Run ``copies`` [(seed, controller)] together; one core record per copy. ``key`` (JSON) says what the run
-    depends on: a checkpoint made with another one isn't used."""
+    depends on: a checkpoint made with another one isn't used. ``drive``: {seed: (times_ms, values_nA)}, a cortical
+    drive that steps during the run (``Twin.set_bias_schedule``); without it the drive stays at ``HIGH_NA``."""
     import jax
     jax.config.update("jax_enable_x64", True)
     import jax.numpy as jnp
@@ -69,6 +70,10 @@ def simulate(a, cr, copies, key):
     for p in sorted(glob.glob(os.path.join(TWIN_DIR, "fleming_twin", "*.py"))) + [os.path.abspath(__file__)]:
         with open(p, "rb") as fh:
             code.update(fh.read() + b"\0")
+    schedules = None if drive is None else [drive[s] for s, _ in copies]
+    if drive is not None:
+        key = dict(key, drive=hashlib.sha256(b"".join(
+            np.asarray(x, float).tobytes() for s in sorted(drive) for x in drive[s])).hexdigest())
     key = dict(key, twin_code=code.hexdigest(), jax=jax.__version__, backend=jax.default_backend())
     store = pck.for_run(default_root=os.path.join(a.out, "checkpoints"), every_s=a.checkpoint_every_s, keep=2)
     lane = store.lane("clinical-" + key["name"], key=key)
@@ -84,6 +89,7 @@ def simulate(a, cr, copies, key):
     if ck is not None:
         s_ = ck.read_json("runner.json")
         tw = ckpt.load_twin(ck.path, s_["twin"])
+        tw.set_bias_schedule(schedules)   # not in the saved state: the key holds the drive
         loop = ckpt.load_loop(tw, ck.path, s_["loop"])
         with open(ck.file("run.pkl"), "rb") as fh:   # our own file, checked against the store's hashes
             state = pickle.load(fh)
@@ -92,6 +98,7 @@ def simulate(a, cr, copies, key):
         print("going on from t = %.1f s, %.0f s wall before" % (done[0] * 0.02, before), flush=True)
     else:
         tw = settle(a, copies, seeds, prec, batch, network, jax, jnp)
+        tw.set_bias_schedule(schedules)
         print("%d steady states, %d copies, %.0f s" % (len(seeds), len(copies), time.time() - t0), flush=True)
         loop = batch.ClosedLoop(tw, a.ss_ms)
     n = int(round(a.duration_s / 0.02))

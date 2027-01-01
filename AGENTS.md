@@ -157,7 +157,7 @@ tuning are never used for the final result. We've used these up:
 | Fleming, Orłowski, Lowery & Chaillet 2020 | Table 2 and its gap tests | 0–31, 48–63 |
 | Shi, Du & Wang 2021 | the GPe at three levels of striatal input; 1 is set aside for the two main experiments; 2 for a later try that isn't here yet; 3–8 and 103 for tests of our code | 0–8, 103 |
 | So, Kent & Grill 2012 | the network; 1 and 2 for a later try that isn't here yet; 3–7 for tests of our code | 0–7 |
-| [Clinical rules on the Fleming twin](extras/fleming2020/twin/studies/clinical-rules.md), our own study | setting the rules; steady beta; 900 and up for tests of our code | 400–407; 420–435; 900–911 |
+| [Clinical rules on the Fleming twin](extras/fleming2020/twin/studies/clinical-rules.md), our own study | setting the rules; steady beta; the same for bursts; 900 and up for tests of our code | 400–407; 420–435; 470–479, 480–499; 900–919 |
 
 **6. Report what happened.** A failed gate, a null result or a rebuild that doesn't match its paper
 is a result: report it as clearly as a success, with the seeds and settings. Never loosen a
