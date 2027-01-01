@@ -73,6 +73,26 @@ components:
     spec: dovzhenok2012
     rights: {license: CC-BY-4.0, ai_tools: allowed}
 
+  - id: plant.girard2021
+    name: Parts of a primate basal ganglia network, not a runnable circuit yet (Girard et al. 2021)
+    kind: plant
+    mode: own
+    license: Apache-2.0
+    credit: "Model and measures: Girard, Liénard, Gutierrez, Delord & Doya (2021), Eur J Neurosci 53:2254 (CC BY 4.0). Our implementation, written from the paper."
+    path: plants/parkinsons/girard2021/
+    spec: girard2021
+    rights: {license: CC-BY-4.0, ai_tools: allowed}
+
+  - id: code.girard2021
+    name: Girard et al. code (the authors' GitHub repository)
+    kind: code
+    mode: excluded
+    license: unknown
+    source: https://github.com/benoit-girard/sBCBG
+    credit: Girard, Liénard, Gutierrez, Delord & Doya
+    until: we reach the code stage for this paper and its license has been checked
+    note: "Not opened. The address is the one the paper prints."
+
   - id: plant.kromer2023
     name: STN-GPe network with cortically evoked responses (Kromer, Bokil & Tass 2023)
     kind: plant

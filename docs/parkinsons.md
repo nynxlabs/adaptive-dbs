@@ -393,6 +393,13 @@ Pieces of published controllers that we can't run the way their papers do yet. W
 | --- | --- | --- |
 | [Cole et al. 2024](../controllers/parkinsons/cole2024/README.md) | a search for a good stimulation amplitude that tries to avoid unsafe ones, and its scores. Made in healthy rats, and not about Parkinson's in particular | the rats' scores its simulated subjects are fitted to, and the search's settings |
 | [Mohammed, Bayford & Demosthenous 2020](../controllers/parkinsons/mohammed2020/README.md) | pieces of a controller that estimates how parkinsonian the brain signal looks, and turns the DBS frequency up or down with if-then rules: the rule tables, the frequency bands and two scores for a detector | the patients' signals, the trained estimators, and most of the rules' fuzzy sets as numbers |
+## Parts of circuits
+
+Pieces of published circuits that don't run as a whole yet. We don't count them as circuits.
+
+| Paper | What's here | What's missing |
+| --- | --- | --- |
+| [Girard et al. 2021](../plants/parkinsons/girard2021/README.md) | a basal ganglia network of a healthy macaque, made to study how it chooses between actions: how its cells connect, the single cells, and two scores for how clearly one option wins | the values of any one of its fifteen versions, and the delays |
 
 ## Measures
 
