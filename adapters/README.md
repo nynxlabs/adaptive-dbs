@@ -47,6 +47,7 @@ your plant, or only your numbers.
 | `popovych2017_panels.py` | the pawtrace panel entries for Popovych, Lysyansky & Tass 2017: runs whose K ramps or steps up, read over one window per K, and power-law fits. Only the unstimulated networks have been run |
 | `popovych2017pulsatile_panels.py` | the pawtrace panel entries for Popovych et al. 2017 (PLOS ONE): conditions, sweeps over K and sweeps over the delay. Only the unstimulated network has been run |
 | `popovych2018_panels.py` | the pawtrace panel entries for Popovych & Tass 2018: the unstimulated network at three couplings, and smooth stimulation at four sites. Not run yet |
+| `rosenblum2020_panels.py` | the pawtrace panel entries for Rosenblum 2020: both ensembles alone and under its controller with fixed and self-tuned settings, nine pulse shapes, a mistuned phase estimate, and strong coupling |
 | `wave_free.py` | starting networks without a travelling wave for the other papers on the Popovych 2019 circuit: that paper's rule and search at another coupling |
 | `run_pool.py` | long simulation runs in a process pool, each saved as it finishes under its settings and code, so an interrupted panel resumes |
 | `kromer2023_panels.py` | the pawtrace panel entries for Kromer, Bokil & Tass 2023: firing rates, responses to cortical pulses with and without one input cut, and three sets that haven't been run yet (spread of rates, responses along the line, two pulses) |

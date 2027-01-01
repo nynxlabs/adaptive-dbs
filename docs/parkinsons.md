@@ -294,6 +294,18 @@ still pull the cells apart.
 | --- | --- | --- |
 | [Popovych, Lysyansky, Rosenblum, Pikovsky & Tass 2017](../controllers/parkinsons/popovych2017pulsatile/README.md) | a current or pulses sized by the signal now and a short delay ago, in two ways; one of them can tune itself. We haven't run its comparisons yet | runs |
 
+### Rosenblum 2020
+
+Two groups of simple oscillators that pull each other into step: 1,000 that each follow a steady cycle, and 5,000 chaotic ones, whose cycles
+never repeat exactly. A general model of a shared rhythm, with no brain areas in it: Parkinson's is the paper's motivation. Small enough for a laptop.
+
+- [The circuit](../plants/parkinsons/rosenblum2020/README.md): **being checked**. Going off the paper, 28 of our 32 checks pass so far, and our
+  pulses don't work yet when the oscillators pull on each other strongly ([scores so far](../plants/parkinsons/rosenblum2020/README.md#scores-so-far)).
+
+| Runs on it | What it does | State |
+| --- | --- | --- |
+| [Rosenblum 2020](../controllers/parkinsons/rosenblum2020/README.md) | gives a few short pulses per cycle, at the point where they weaken the rhythm most, and finds that point and the strength by itself | being checked |
+
 ### Sermon et al. 2024
 
 Fifty simple oscillators that pull on each other. Each stands for a cell, and the pull weakens as its synapses run out of the packets of

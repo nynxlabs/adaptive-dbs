@@ -752,6 +752,28 @@ components:
     rights: {license: CC-BY-4.0, ai_tools: allowed}
     credit: "Method: Zhu, Wang, Li, Liu & Grill (2021), Front Neurosci 15:750806, doi:10.3389/fnins.2021.750806 (CC BY 4.0). Our implementation, written from the paper; adapters/su2019_panels.py runs it."
 
+  - id: plant.rosenblum2020
+    name: Globally coupled Bonhoeffer-van der Pol and Roessler ensembles (Rosenblum 2020)
+    kind: plant
+    mode: own
+    license: Apache-2.0
+    path: plants/parkinsons/rosenblum2020/
+    spec: rosenblum2020
+    rights: {license: arXiv-nonexclusive, ai_tools: allowed}
+    credit: "Model: Rosenblum (2020), Chaos 30:093131; read from the author's arXiv posting 2006.14355v2. Our implementation, written from the paper; adapters/rosenblum2020_panels.py runs its conditions."
+    note: "Facts only, written in our own words: the arXiv license gives no right to reuse the paper's text or figures, so none of either is here."
+
+  - id: controller.rosenblum2020
+    name: Self-tuning pulses at the vulnerable phase (Rosenblum 2020)
+    kind: controller
+    mode: own
+    license: Apache-2.0
+    path: controllers/parkinsons/rosenblum2020/
+    spec: rosenblum2020
+    rights: {license: arXiv-nonexclusive, ai_tools: allowed}
+    credit: "Method: Rosenblum (2020), Chaos 30:093131; read from the author's arXiv posting 2006.14355v2. Our implementation, written from the paper; adapters/rosenblum2020_panels.py runs its conditions."
+    note: "Facts only, written in our own words: the arXiv license gives no right to reuse the paper's text or figures, so none of either is here."
+
   - id: plant.sermon2024
     name: Sermon 2024 phase-oscillator model of evoked resonant neural activity, with vesicle depletion
     kind: plant
@@ -1197,7 +1219,7 @@ components:
     credit: NeuralEnsemble developers; python-quantities developers
 
   - id: dep.scipy
-    name: "SciPy (the core: the Kumaravelu 2016 plant, the Duchet 2021 plant and its fields and statistics, the Ortone 2023 spectra, the Popovych 2019 burst-length test; the `signal` and `bo` extras: the beta ARV readout and .mat datasets, the Grado 2018 optimizers; 1.4.1 in extras/fleming2020)"
+    name: "SciPy (the core: the Kumaravelu 2016 plant, the Duchet 2021 plant and its fields and statistics, the Ortone 2023 spectra, the Popovych 2019 burst-length test, the Rosenblum 2020 phase estimate; the `signal` and `bo` extras: the beta ARV readout and .mat datasets, the Grado 2018 optimizers; 1.4.1 in extras/fleming2020)"
     kind: library
     mode: linked
     license: BSD-3-Clause
@@ -1221,7 +1243,7 @@ components:
     credit: NumPy developers
 
   - id: dep.numba
-    name: "Numba (the core: the Kumaravelu 2016 plant's default integrator, the Duchet 2021 stimulation runs, the Ortone 2023 network, and the Popovych 2019 and 2017 (PLOS ONE) networks)"
+    name: "Numba (the core: the Kumaravelu 2016 plant's default integrator, the Duchet 2021 stimulation runs, the Ortone 2023 network, the Popovych 2019 and 2017 (PLOS ONE) networks, and the Rosenblum 2020 ensembles)"
     kind: library
     mode: linked
     license: BSD-2-Clause

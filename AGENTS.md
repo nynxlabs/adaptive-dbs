@@ -146,6 +146,7 @@ tuning are never used for the final result. We've used these up:
 | Popovych & Tass 2019 | the unstimulated network, and choosing wave-free ones; 0–9 for exploring, 10–21 for counting waves | 0–21, 301–303, 311–325 |
 | Popovych, Lysyansky & Tass 2017 | the unstimulated networks, and choosing wave-free ones; 701–708 for a closer look at the weak one; 0 for exploring | 0, 401–408, 701–708 |
 | Popovych, Lysyansky, Rosenblum, Pikovsky & Tass 2017 | the unstimulated network, on the same networks as the row above | 401–405 |
+| Rosenblum 2020 | every scored run; 90000–90020 for tests and timing, 91000 for exploring | 100–109, 90000–90020, 91000 |
 | Kromer et al. 2023 | firing rates, responses to a pulse, cut inputs; the rest for tests and timing | 0, 1–7, 900–901 |
 | Dovzhenok & Rubchinsky 2012 | the four states and the dopamine sweep; 5–9 for a later try that isn't here yet | 0–9 |
 | Wilson & Moehlis 2015 | shares per cluster; 0–9 for building | 0–12 |
