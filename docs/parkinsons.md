@@ -75,15 +75,16 @@ Single spiking cells, from cortex to thalamus.
 | [Conventional controllers](../controllers/parkinsons/baselines/README.md) | always on, on above a level, or in proportion to the signal | runs |
 
 No paper's own controller runs here yet, so you can [try yours](compare.md). We plan to run these
-three on it:
+four on it:
 
 | Planned on it | What it does | State |
 | --- | --- | --- |
+| [Chen et al. 2026](../controllers/parkinsons/chen2026/README.md) | turns the DBS frequency up or down to hold beta at a target, with fuzzy rules that adjust how strongly it reacts; tested on made-up signals so far | runs |
 | [SEA-DBS](../controllers/parkinsons/ravivarapu2025/README.md) | reinforcement learning; only its structure is here, never trained | runs |
 | Mehregan et al. 2024 | reinforcement learning | planned |
 | Nguyen et al. 2025 | reinforcement learning | planned |
 
-A follow-up paper says Nguyen's circuit is built on this one. For the other two it's our best guess:
+Chen's paper names this circuit, and a follow-up paper says Nguyen's is built on it. For the other two it's our best guess:
 the SEA-DBS paper doesn't name its circuit, and a person still has to read Mehregan's, because it
 isn't open to AI tools. Nguyen's needs a person to read it too.
 

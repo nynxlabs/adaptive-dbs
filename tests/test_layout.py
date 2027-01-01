@@ -9,6 +9,7 @@ def test_packages_import():
     import controllers.essential_tremor.tian2024  # noqa: F401
     import controllers.parkinsons.baselines  # noqa: F401
     import controllers.parkinsons.biswas2024  # noqa: F401
+    import controllers.parkinsons.chen2026  # noqa: F401
     import controllers.parkinsons.detorakis2015  # noqa: F401
     import controllers.parkinsons.fleming2020selftuning  # noqa: F401
     import controllers.parkinsons.grado2018  # noqa: F401

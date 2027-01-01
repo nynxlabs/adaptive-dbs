@@ -194,6 +194,16 @@ components:
     credit: Zhu et al. (2021)
     note: "CC BY. Cited by name in controllers/parkinsons/baselines/pi.py; no values taken yet. Spec lands with its baseline presets."
 
+  - id: controller.chen2026
+    name: PI and fuzzy adaptive PI control of DBS frequency (Chen et al. 2026)
+    kind: controller
+    mode: own
+    license: Apache-2.0
+    path: controllers/parkinsons/chen2026/
+    spec: chen2026
+    rights: {license: CC-BY-4.0, ai_tools: allowed}
+    credit: "Method: Chen, Zhao, Zhang, Shen, Liu, Lv & Chen (2026), Data Research 10(1):58, doi:10.31058/j.data.2026.10106 (CC BY 4.0). Our implementation, written from the paper; the circuit settings, targets and scores are in adapters/scenarios/chen2026.py and adapters/chen2026_panels.py runs them."
+
   - id: controller.ravivarapu
     name: SEA-DBS controller (Ravivarapu et al.)
     kind: controller
