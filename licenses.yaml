@@ -1067,6 +1067,34 @@ components:
     rights: {license: CC-BY-NC-SA-4.0, ai_tools: allowed}
     credit: "Method: Siddique, Orłowski, Zhang & An (2026). Our implementation from the paper's equations and values; the comparison is adapters/scenarios/siddique2026.py, and its runners on the Fleming 2020 circuit are in extras/fleming2020/ (GPL-3.0)."
 
+  - id: extra.siddique2026_circuit
+    name: The SiLIF neuron as a transistor circuit (Siddique et al. 2026), opt-in
+    kind: controller
+    mode: own
+    license: Apache-2.0
+    path: extras/siddique2026_circuit/
+    spec: siddique2026
+    rights: {license: CC-BY-NC-SA-4.0, ai_tools: allowed}
+    credit: "Circuit: Siddique, Orłowski, Zhang & An (2026). Our netlist and tools, written from the paper's wiring and values; none of its figures or text are here. The core never imports it."
+
+  - id: data.sky130
+    name: SkyWater SKY130 transistor models (sky130_fd_pr, open_pdks build)
+    kind: data
+    mode: linked
+    license: Apache-2.0
+    source: https://github.com/google/skywater-pdk
+    credit: "The SkyWater PDK Authors; built with open_pdks (Apache-2.0) and released by the FOSSi Foundation (github.com/fossi-foundation/ciel-releases)"
+    note: "Release sky130-f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7, fetched and checked by extras/siddique2026_circuit/fetch.sh; never copied into this repo."
+
+  - id: dep.ngspice
+    name: ngspice (circuit simulator, extras/siddique2026_circuit only)
+    kind: library
+    mode: linked
+    license: "BSD-3-Clause (main program; some parts under other licenses, see its COPYING)"
+    source: https://ngspice.sourceforge.io
+    credit: The ngspice developers and UC Berkeley
+    note: Installed from the system's packages and run as a separate program; not redistributed.
+
   - id: controller.biswas2024
     name: On-off and dual LIF DBS controllers and their comparison runner (Biswas & An 2024)
     kind: controller

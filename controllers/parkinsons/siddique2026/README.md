@@ -7,7 +7,8 @@ on its GPU version and in the original simulator, [with scores so far](#where-it
 
 The SiLIF-DBS controller of Siddique, Orłowski, Zhang & An (2026), ICONS 2026
 ([arXiv 2607.05453](https://arxiv.org/abs/2607.05453)): an artificial neuron, made to be built as a small chip, turns beta
-into spikes, and the rate of its spikes sets the strength of the stimulation. This is the software model. In our own code and
+into spikes, and the rate of its spikes sets the strength of the stimulation. This is the software model. We're also building
+[the neuron out of transistors](../../../extras/siddique2026_circuit/README.md), in simulation. In our own code and
 words, from the arXiv version alone. We found no code for it.
 
 ```python
