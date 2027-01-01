@@ -26,3 +26,15 @@ own folder next to this one, named after the paper.
   25th. Gains, limits, ramp rates and the continuous-DBS frequency have no defaults.
 - **Paper presets come later,** from each paper's pawtrace spec. We don't fill them in from
   memory.
+
+## Patents
+
+- **`ProportionalController`:** [US 10,596,379](https://patents.google.com/patent/US10596379) (Newronika) describes setting stimulation from the power in a frequency band, in a straight
+  line between a lowest and a highest value.
+- **`DualThreshold`:** [US 10,864,368](https://patents.google.com/patent/US10864368) (Medtronic) describes keeping beta between two bounds that are set in a certain way. Ours takes any two
+  numbers.
+- **`SingleThreshold`:** the application [US 2025/0194986](https://patents.google.com/patent/US20250194986A1) (Newronika) describes acting when
+  beta reaches a threshold measured off medication. Ours takes any number.
+
+This only says what the patents describe. We're not lawyers, and we haven't checked whether they're still in force. Our code runs on simulated
+neurons. If you want to use the method in a device or on people, check the patents first.

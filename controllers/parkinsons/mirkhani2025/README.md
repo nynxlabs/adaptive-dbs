@@ -15,3 +15,12 @@ Only forward crossings count. That's our choice: with little synchrony, noise al
 target.
 
 Tests: `tests/test_mirkhani2025_controller.py`.
+
+## Patents
+
+[US 12,329,532](https://patents.google.com/patent/US12329532) (University of Oxford) describes tracking a rhythm's phase, and checking whether a crossing of the target phase came too
+soon after the one before. Our wait is similar, but counts from the last pulse. The paper also says that two of its authors have a pending patent
+application on its subject.
+
+This only says what the patents describe. We're not lawyers, and we haven't checked whether they're still in force. Our code runs on simulated
+neurons. If you want to use the method in a device or on people, check the patents first.

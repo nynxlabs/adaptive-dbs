@@ -16,3 +16,11 @@ It needs four smooth signals at once, which the shared interface doesn't carry, 
 [its circuit](../../../plants/parkinsons/popovych2018/README.md), and a command sets K. Only the smooth version is here.
 
 Tests: `tests/test_multisite_feedback.py`.
+
+## Patents
+
+[US 7,974,698](https://patents.google.com/patent/US7974698) (Forschungszentrum Jülich) describes feeding a delayed copy of the measured activity back through several electrodes, as
+the direct version does. It was filed in 2004.
+
+This only says what the patents describe. We're not lawyers, and we haven't checked whether they're still in force. Our code runs on simulated
+neurons. If you want to use the method in a device or on people, check the patents first.

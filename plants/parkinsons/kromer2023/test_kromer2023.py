@@ -10,7 +10,6 @@ import pytest
 from adapters.interface import Plant, StimCommand, StimCommandError, StimParam
 from plants.parkinsons.kromer2023 import KromerPlant, Network, build_wiring
 from plants.parkinsons.kromer2023 import model as M
-from plants.parkinsons.kromer2023.controlled import two_site
 from plants.parkinsons.kromer2023.params import DELAY, G, GPE, N_CELLS, STN
 
 
@@ -212,7 +211,7 @@ def test_plant_contract_and_repeatability():
 def test_step_length_does_not_change_the_run():
     out = []
     for sizes in ([0.3], [0.1, 0.007, 0.193]):
-        p = KromerPlant({"sites": two_site(0.1, 20.0)}, seed=4)
+        p = KromerPlant({"sites": ((-0.05, 0.0), (0.05, 20.0))}, seed=4)
         p.reset()
         r = [p.step(s, StimCommand(on=True, frequency_hz=7.0)) for s in sizes]
         out.append((np.concatenate([x.observation.values["gpe_rate"] for x in r]),

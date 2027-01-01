@@ -5,16 +5,15 @@ evoked      responses of the center STN and GPe cell to cortical pulses (Fig. 3)
 blocks      the same with one input to the center cells cut (Fig. 4)
 rates       spread of single-cell firing rates in N-, D- and S-networks (Fig. 6)
 spatial     responses along the coordinate in the three networks (Fig. 5, 7)
-two_site    how a priming pulse changes the response to a test pulse (Fig. 9, Eq. 13-14)
 
 One panel seed fixes the network; trial j of a condition has its own noise. The paper's design is 40 s
 without pulses, then 500 pulses 1.7 s apart, five trials for the center cell and 24 for the maps (§2.3).
 
 We found no rule in the paper for its features of a response ("early excitation", "late inhibition").
-`stn_features` and `gpe_features` are our rules, fixed before any run. Three other rules (`half_width`, `bump_z`
+`stn_features` and `gpe_features` are our rules, fixed before any run. Two other rules (`half_width`
 and the late-inhibition area in `blocks`) counted noise as signal in our first version. We fixed them on dec 25 2026,
-after the first runs of `tuning` and `evoked` and before any panel that uses them ran. `rates`, `spatial` and
-`two_site` haven't been run.
+after the first runs of `tuning` and `evoked` and before any panel that uses them ran. `rates` and
+`spatial` haven't been run. The paper's experiment with two pulses (Fig. 9) isn't here.
 """
 from __future__ import annotations
 
@@ -26,13 +25,13 @@ import numpy as np
 from scipy.signal import find_peaks
 
 from plants.parkinsons.kromer2023 import Network, build_wiring
-from plants.parkinsons.kromer2023.controlled import network_rngs, two_site
+from plants.parkinsons.kromer2023.controlled import network_rngs
 from plants.parkinsons.kromer2023.model import stim_profile
 from plants.parkinsons.kromer2023.params import (G_MSN_GPE_TEXT, MU_SCALE, POISSON_GPE_HZ, POISSON_STN_HZ, SIGMA_S,
                                                  TUNING_TARGETS)
 
 PRE_MS, POST_MS = 200, 700              # the stretch around a test pulse that is kept, 1 ms bins (§2.3)
-AREA_WIDTH, T_MINUS, T_PLUS = 0.045, 190, 200           # A, T-, T+ (§3.6, Fig. 9 caption)
+AREA_WIDTH = 0.045                      # A (§3.6)
 NETWORK_KEYS = ("msn_ramp", "u2_off", "dt_ms")
 
 
@@ -204,18 +203,6 @@ def half_width(size: np.ndarray, s: np.ndarray) -> float:
     if not len(left) or not len(right):
         return np.nan
     return float(grid[mid + right[0]] - grid[left[-1]])
-
-
-def bump_z(at: float, neighbors: tuple[float, ...], noise: float, n_bins: int) -> float:
-    """How far one L (Eq. 13-14) stands above its highest neighbor, in standard errors of that difference.
-
-    With noise alone every bin's difference has variance v = noise / n_bins, where `noise` is the L of two
-    independent sets of the same condition. An L then has variance 2 n v^2 + 4 v (L - n v), the second term
-    only if L is above the noise."""
-    v = noise / n_bins
-    var = lambda x: 2 * n_bins * v ** 2 + 4 * v * max(x - noise, 0.0)  # noqa: E731
-    top = max(neighbors)
-    return float((at - top) / np.sqrt(var(at) + var(top)))
 
 
 def modes(x: np.ndarray, width: float) -> int:
@@ -404,47 +391,3 @@ def spatial(config: dict, seed: int) -> dict:
         feats[f"S_over_N_{p}_center"] = feats[f"S_{p}_center"] / feats[f"N_{p}_center"]
         feats[f"S_over_N_{p}_width"] = feats[f"S_{p}_width"] / feats[f"N_{p}_width"]
     return {"features": _table(feats), **out}
-
-
-def modulation(with_prime: np.ndarray, alone: np.ndarray, s: np.ndarray, ds: float) -> tuple[float, float]:
-    """(L_base, L_re) of Eq. 13-14 from two (cells, bins) maps, over the cells within A/2 of ds/2.
-    Units: (spikes/ms)^2 ms."""
-    near = np.abs(s - ds / 2) <= AREA_WIDTH / 2
-    d = (with_prime[near].mean(0) - alone[near].mean(0)) ** 2
-    return float(d[PRE_MS - T_MINUS:PRE_MS].sum()), float(d[PRE_MS:PRE_MS + T_PLUS].sum())
-
-
-def two_site_panel(config: dict, seed: int) -> dict:
-    """Fig. 9. Case (i) is the test pulse alone at ds/2, case (ii) has the priming pulse at -ds/2 too."""
-    kinds, dss, lags = config["networks"], config["ds"], config["lags_ms"]
-    cond = {(k, d, 0.0): ((d / 2, 0.0),) for k in kinds for d in dss}
-    cond |= {(k, d, float(t)): two_site(d, t) for k in kinds for d in dss for t in lags}
-    # a second set of case (i) gives the size of L from noise alone
-    cond |= {(k, d, -1.0): ((d / 2, 0.0),) for k in kinds for d in dss}
-    maps, s = _maps(config, seed, cond)
-    feats, out = {}, {}
-    for k in kinds:
-        for p in ("stn", "gpe"):
-            for d in dss:
-                for t in (-1.0, *map(float, lags)):
-                    lb, lr = modulation(maps[k, d, t][p], maps[k, d, 0.0][p], s[k][p], d)
-                    tag = "noise" if t < 0 else f"{t:g}ms"
-                    feats |= {f"{k}_{p}_base_{d:g}_{tag}": lb, f"{k}_{p}_re_{d:g}_{tag}": lr}
-            for t in lags:
-                for q in ("base", "re"):
-                    out[f"{k}_{p}_{q}_{t:g}ms"] = _curve(dss, [np.log(feats[f"{k}_{p}_{q}_{d:g}_{t:g}ms"]) for d in dss])
-    long, near, far = f"{max(lags):g}ms", f"{min(dss):g}", f"{max(dss):g}"
-    der = {}
-    noise = lambda k, p, q: float(np.mean([feats[f"{k}_{p}_{q}_{d:g}_noise"] for d in dss]))  # noqa: E731
-    bump = lambda k, p, q, t: bump_z(feats[f"{k}_{p}_{q}_0.15_{t}"], tuple(feats[f"{k}_{p}_{q}_{d}_{t}"] for d in ("0.1", "0.2")),  # noqa: E731
-                                     noise(k, p, q), T_MINUS if q == "base" else T_PLUS)
-    for k in kinds:
-        for p in ("stn", "gpe"):
-            b = lambda d, t: np.log(feats[f"{k}_{p}_base_{d}_{t}"])  # noqa: B023, E731
-            der[f"{k}_{p}_base_long_vs_short"] = b(near, long) - b(near, f"{min(lags):g}ms")
-            der[f"{k}_{p}_base_near_vs_far"] = b(near, long) - b(far, long)
-            if {0.1, 0.15, 0.2} <= set(dss):
-                der[f"{k}_{p}_base_bump"] = bump(k, p, "base", long)
-    if 35 in lags and {0.1, 0.15, 0.2} <= set(dss) and "D" in kinds:
-        der["D_stn_re_bump_35ms"] = bump("D", "stn", "re", "35ms")
-    return {"features": _table(feats), "derived": _table(der), **out}

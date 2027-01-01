@@ -15,3 +15,11 @@ value, refine every solution, and keep the one with the lowest cost. The control
 `mean_voltage` signal and signed `amplitude`; `plants/parkinsons/moehlis2025/` is the one it was made for.
 
 Tests: `tests/test_moehlis2025_controller.py`.
+
+## Patents
+
+[US 9,352,155](https://patents.google.com/patent/US9352155) (Moehlis, Wilson & Netoff) describes computing a stimulus from neurons' phase response curve with a
+Lyapunov exponent, close to what `inputs.py` does. [US 10,071,248](https://patents.google.com/patent/US10071248) describes a related method that measures the curve with electrodes.
+
+This only says what the patents describe. We're not lawyers, and we haven't checked whether they're still in force. Our code runs on simulated
+neurons. If you want to use the method in a device or on people, check the patents first.

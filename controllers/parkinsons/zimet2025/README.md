@@ -27,3 +27,11 @@ missed; `roots` says how many were found.
 The stimulus isn't charge balanced, which the paper notes as well.
 
 Tests: `tests/test_zimet2025_controller.py`.
+
+## Patents
+
+[US 9,352,155](https://patents.google.com/patent/US9352155) (Moehlis, Wilson & Netoff) describes computing a stimulus from neurons' phase response curve with a
+Lyapunov exponent, as `optimal_stimulus` does. [US 10,071,248](https://patents.google.com/patent/US10071248) describes a related method that measures the curve with electrodes.
+
+This only says what the patents describe. We're not lawyers, and we haven't checked whether they're still in force. Our code runs on simulated
+neurons. If you want to use the method in a device or on people, check the patents first.

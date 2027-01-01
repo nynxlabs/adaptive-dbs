@@ -6,7 +6,7 @@ found no amplitude or width for it, so a controller sets only the pulse rate and
 (the profile's printed peak) and `pulse_width_ms` one time step.
 
 `sites` says where each pulse of the train goes: (coordinate, lag in ms) pairs. `((0.0, 0.0),)` is the
-one-site protocol. `two_site(ds, dt)` gives the paper's priming and test pulses.
+one-site protocol.
 
 Signals, 1 kHz: `stn_rate` and `gpe_rate`, "spikes/s", the mean over the center third of the cells, which the
 paper uses because cells near the ends of the line get other input (§2.1.3). We found no field potential in it.
@@ -45,13 +45,6 @@ LIMITS = StimLimits(frequency_hz=(0.1, 200.0), on_off=True)
 DEFAULTS = {"network": "N", "n_stn_gpe": 3, "sites": ((0.0, 0.0),), "sigma_s": SIGMA_S, "mu_scale": MU_SCALE,
             "conductances": None, "msn_ramp": "scaled", "u2_off": False, "autapses": False, "network_seed": None,
             "lead_in_ms": 0.0, "dt_ms": DT_MS}
-
-
-def two_site(ds: float, lag_ms: float) -> tuple[tuple[float, float], ...]:
-    """§2.2: a priming pulse at -ds/2, then a test pulse at ds/2 `lag_ms` later."""
-    if lag_ms < 0:
-        raise ValueError("the test pulse comes after the priming pulse")
-    return ((-ds / 2, 0.0), (ds / 2, float(lag_ms)))
 
 
 def network_rngs(network_seed: int, trial_seed: int):

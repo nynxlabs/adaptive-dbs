@@ -85,3 +85,12 @@ may change the sizes in Table 1 too.
 To run the three panels with these settings, give the entries in `adapters/grado2018_panels.py` a `config` with
 `mv_per_ma: 0.042` and the bounds above; the rest of the plant and controller settings are the defaults.
 The sweep and the 1000 trials take hours on one processor core.
+
+## Patents
+
+- **The filter in `inner.py`:** [US 11,468,144](https://patents.google.com/patent/US11468144) (University of Minnesota) describes this kind of sliding filter, used on EEG.
+- **The search over trigger phases in the outer loop:** [US 8,099,170](https://patents.google.com/patent/US8099170) (Medtronic) describes stimulating at several phases of a rhythm,
+  measuring the response, and choosing a phase from it.
+
+This only says what the patents describe. We're not lawyers, and we haven't checked whether they're still in force. Our code runs on simulated
+neurons. If you want to use the method in a device or on people, check the patents first.

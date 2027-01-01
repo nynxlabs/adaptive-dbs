@@ -58,3 +58,11 @@ How to read it:
 
 We also changed our settings one at a time to see which ones matter: [gap tests](../../../extras/fleming2020/twin/studies/README.md#gap-tests).
 None of them has been adopted.
+
+## Patents
+
+The application [US 2024/0374899](https://patents.google.com/patent/US20240374899A1) (Newronika) describes a rule that sets stimulation from a
+signal, and a second rule that tunes the first. This controller also has two such layers.
+
+This only says what the patents describe. We're not lawyers, and we haven't checked whether they're still in force. Our code runs on simulated
+neurons. If you want to use the method in a device or on people, check the patents first.

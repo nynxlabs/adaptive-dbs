@@ -33,7 +33,7 @@ Tests: `uv run pytest -q plants/parkinsons/kromer2023 tests/test_kromer2023_pane
 
 ## What it can stand in for
 
-It suits questions about cortical stimulation, evoked responses, and one site against two. It isn't a stand-in for STN DBS as it is:
+It suits questions about cortical stimulation and evoked responses. It isn't a stand-in for STN DBS as it is:
 
 - **The pulses go to the cortex.** There's no current into the STN, electrode or pulse shape, so the plant doesn't offer one. Adding it
   would be our extension.
@@ -47,7 +47,7 @@ A controller sets the pulse rate and on/off. The rate limits (0.1 to 200 Hz) are
 | --- | --- | --- |
 | `network` | `"N"` | `"N"` nearest cells, `"D"` a tenth of connections moved by 0.15, `"S"` every second cell skipped |
 | `n_stn_gpe` | 3 | STN to GPe connections per cell: 3 or 30, each with its own conductances |
-| `sites` | `((0.0, 0.0),)` | where each pulse goes: (coordinate, lag in ms). `controlled.two_site(ds, dt)` gives the priming and test pulses |
+| `sites` | `((0.0, 0.0),)` | where each pulse goes: (coordinate, lag in ms). |
 | `network_seed` | none | fixes the network, so that `seed` only changes the trial |
 | `lead_in_ms` | 0 | time simulated before time 0. The paper drops 30 to 40 s |
 | `mu_scale`, `conductances`, `sigma_s` | the paper's | Table 3's factor, its conductances, the width of the pulse's profile |
@@ -66,7 +66,7 @@ precision, with the paper's own number of trials in each run.
 | the same with one input cut | Fig. 4 | 11 of 11 |
 | spread of single-cell rates in the three networks | Fig. 6 | not run, 15 checks |
 | responses along the line in the three networks | Figs. 5, 7 | not run, 8 checks |
-| a priming pulse before the test pulse | Fig. 9 | not run, 13 checks |
+| a priming pulse before the test pulse | Fig. 9 | not run, 13 checks, and its code isn't here |
 
 ### Mean firing rates: 0 of 8
 
@@ -171,3 +171,9 @@ Where we didn't find a detail, or read a passage one way, this is what we do. Na
 
 - telling us where one of the details above is given, if we missed it
 - running the cells in your own code and comparing your firing rates with ours
+
+## Patents
+
+The paper says its authors have filed a patent application on its two-site stimulation method. We didn't find the application itself. We
+left the code for that experiment (Fig. 9) out, and the rest doesn't use it. We're not lawyers. If you want to use two-site stimulation in
+a device or on people, check first.

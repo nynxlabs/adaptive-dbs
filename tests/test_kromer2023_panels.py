@@ -7,7 +7,7 @@ import pytest
 from adapters import kromer2023_panels as K
 
 TINY = {"n_trials": 1, "n_sims": 1, "n_pulses": 2, "period_ms": 1200, "lead_ms": 50, "count_ms": 100, "workers": 2,
-        "stn_width_hz": 1.0, "gpe_width_hz": 2.0, "networks": ["N", "D"], "ds": [0.0, 0.1, 0.15, 0.2], "lags_ms": [10, 35, 190]}
+        "stn_width_hz": 1.0, "gpe_width_hz": 2.0}
 
 
 def bump(at, width, size):
@@ -47,13 +47,6 @@ def test_half_width_sees_the_middle_and_not_the_tails():
     assert np.isnan(K.half_width(np.zeros(300), s))
 
 
-def test_bump_needs_to_clear_the_noise():
-    assert K.bump_z(1.0, (1.0, 0.5), 1.0, 190) == 0
-    assert K.bump_z(1.1, (1.0, 1.0), 1.0, 190) < 1                      # noise alone moves an L by a tenth
-    assert K.bump_z(2.0, (1.0, 1.1), 1.0, 190) > 3
-    assert K.bump_z(1.0, (2.0, 0.5), 1.0, 190) < -3
-
-
 def test_flat_noise_is_no_inhibition():
     r = resp(np.random.default_rng(1).normal(0, 0.002, 400), 0.0125)
     assert abs(K.stretch_drop(r, 70, 170)) < 0.08                       # 100 bins; SD 0.02
@@ -68,16 +61,7 @@ def test_mode_count():
     assert K.modes(np.concatenate([one, r.normal(5, 2, 2000), r.normal(60, 4, 2000)]), 2.0) == 3
 
 
-def test_modulation_is_a_squared_difference_over_the_printed_windows():
-    s = np.linspace(-0.5, 0.5, 100)
-    a, b = np.zeros((100, 900)), np.zeros((100, 900))
-    b[np.abs(s - 0.05) <= 0.0225] = 0.1
-    base, re = K.modulation(b, a, s, 0.1)
-    assert (base, re) == (pytest.approx(1.9), pytest.approx(2.0))       # 0.01 x 190 ms and x 200 ms
-    assert K.modulation(b, a, s, -0.3) == (0.0, 0.0)
-
-
-@pytest.mark.parametrize("panel", ["tuning", "evoked", "blocks", "rates", "spatial", "two_site_panel"])
+@pytest.mark.parametrize("panel", ["tuning", "evoked", "blocks", "rates", "spatial"])
 def test_every_panel_runs(panel):
     out = getattr(K, panel)(TINY, 5)
     assert out["features"]["kind"] == "table" and len(out["features"]["x"]) == len(out["features"]["y"]) > 0
@@ -99,7 +83,7 @@ def test_histogram_bins_count_from_the_test_pulse():
             test = t0 + pulses[-1][0]
             return {"stn": (test + np.array([-0.05, 0.0, 5.0, 5.95]), np.full(4, 7)), "gpe": none}
 
-    h = K.psth(Fake(), K.two_site(0.1, 35.0), lead_ms=500, n_pulses=4, period_ms=1700)
+    h = K.psth(Fake(), ((-0.05, 0.0), (0.05, 35.0)), lead_ms=500, n_pulses=4, period_ms=1700)
     want = np.zeros((10, K.PRE_MS + K.POST_MS))
     want[7, K.PRE_MS - 1], want[7, K.PRE_MS], want[7, K.PRE_MS + 5] = 1, 1, 2
     np.testing.assert_allclose(h["stn"], want)
