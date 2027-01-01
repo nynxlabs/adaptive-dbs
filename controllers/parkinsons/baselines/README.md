@@ -13,7 +13,8 @@ them.
 | `ProportionalController`, `PIController` | P / PI on amplitude, frequency or pulse width, with output clamps, a rate limit and conditional-integration anti-windup | Su et al. 2019, Zhu et al. 2021; control law from textbook control theory | `core`, `paper.su2019`, `paper.zhu2021` |
 
 We cite only CC BY papers and general control theory here. A controller that follows one paper has its
-own folder next to this one, named after the paper.
+own folder next to this one, named after the paper. The two threshold rules with settings from studies in
+people are [Little et al. 2013](../little2013/README.md) and [Bronte-Stewart et al. 2020](../brontestewart2020/README.md).
 
 ## Parameters
 

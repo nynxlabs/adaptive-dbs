@@ -630,8 +630,36 @@ components:
     kind: paper
     mode: reference
     spec: bronte-stewart2020
-    credit: Bronte-Stewart et al. (2020)
-    note: "CC BY. Cited by name in controllers/parkinsons/baselines/ (continuous, single and dual threshold); no values taken yet. Spec lands with its baseline presets."
+    rights: {license: CC-BY-4.0, ai_tools: allowed}
+    credit: "Bronte-Stewart et al. (2020), Front Hum Neurosci 14:353, doi:10.3389/fnhum.2020.00353"
+    note: "Cited by name in controllers/parkinsons/baselines/ (continuous, single and dual threshold), which takes no values from it. Its rule's settings are in controller.brontestewart2020."
+
+  - id: paper.little2016
+    name: "Little et al. 2016 (the single-threshold rule on both sides)"
+    kind: paper
+    mode: reference
+    spec: little2016
+    rights: {license: CC-BY-4.0, ai_tools: allowed}
+    credit: "Little et al. (2016), J Neurol Neurosurg Psychiatry 87:717, doi:10.1136/jnnp-2015-310972"
+    note: "The two-sided rule, its shared filter and the band's width, in controllers/parkinsons/little2013/ and adapters/scenarios/clinical_rules.py."
+
+  - id: paper.tinkhauser2017
+    name: "Tinkhauser et al. 2017 (beta bursts under adaptive DBS)"
+    kind: paper
+    mode: reference
+    spec: tinkhauser2017
+    rights: {license: CC-BY-4.0, ai_tools: allowed}
+    credit: "Tinkhauser et al. (2017), Brain 140:1053, doi:10.1093/brain/awx010"
+    note: "How bursts are counted, in adapters/beta_bursts.py."
+
+  - id: paper.petrucci2021
+    name: "Petrucci et al. 2021 (ramp rates for adaptive DBS)"
+    kind: paper
+    mode: reference
+    spec: petrucci2021
+    rights: {license: publisher-copyright, ai_tools: allowed}
+    credit: "Petrucci et al. (2021), IEEE EMBS NER, doi:10.1109/NER49283.2021.9441336"
+    note: "Facts only, written in our own words: the two ramp rates in controllers/parkinsons/brontestewart2020/. Read as the author manuscript in PubMed Central (PMC9097241), never the IEEE Xplore copy."
 
   - id: paper.su2019
     name: Su et al. 2019 (closed-loop DBS on a model; cited by the P / PI baselines)
@@ -650,6 +678,27 @@ components:
     credit: Zhu et al. (2021)
     rights: {license: CC-BY-4.0, ai_tools: allowed}
     note: "CC BY. Cited by name in controllers/parkinsons/baselines/pi.py, which takes no values from it. Its own controller is controller.zhu2021."
+
+  - id: controller.little2013
+    name: Single-threshold adaptive DBS with ramps (Little et al. 2013)
+    kind: controller
+    mode: own
+    license: Apache-2.0
+    path: controllers/parkinsons/little2013/
+    spec: little2013
+    rights: {license: CC-BY-NC-ND-3.0, ai_tools: allowed}
+    credit: "Method: Little et al. (2013), Ann Neurol 74:449, doi:10.1002/ana.23951. Our implementation."
+    note: "Facts only, written in our own words: no text, figure or table of the paper is copied. Crossref lists the publisher's version as CC BY 3.0 and the PubMed Central copy we read (PMC3886292) is marked CC BY-NC-ND 3.0 (both checked jan 1 2027); we go by the stricter one."
+
+  - id: controller.brontestewart2020
+    name: Dual-threshold adaptive DBS set from an amplitude titration (Bronte-Stewart et al. 2020)
+    kind: controller
+    mode: own
+    license: Apache-2.0
+    path: controllers/parkinsons/brontestewart2020/
+    spec: bronte-stewart2020
+    rights: {license: CC-BY-4.0, ai_tools: allowed}
+    credit: "Method: Bronte-Stewart et al. (2020), CC BY 4.0. Our implementation; the ramp rates are from paper.petrucci2021."
 
   - id: controller.chen2026
     name: PI and fuzzy adaptive PI control of DBS frequency (Chen et al. 2026)

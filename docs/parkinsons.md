@@ -92,10 +92,15 @@ rewrote it for graphics cards.
 | Runs on it | What it does | State |
 | --- | --- | --- |
 | [Biswas & An 2024](../controllers/parkinsons/biswas2024/README.md) | a simple artificial neuron that fires when beta is high | being checked |
+| [Bronte-Stewart et al. 2020](../controllers/parkinsons/brontestewart2020/README.md) | raises the strength above one beta level, lowers it below another; tested in people | runs |
 | [Fleming, Orłowski, Lowery & Chaillet 2020](../controllers/parkinsons/fleming2020selftuning/README.md) | stimulates in proportion to beta, and tunes itself | being checked |
+| [Little et al. 2013](../controllers/parkinsons/little2013/README.md) | on above one beta level, off below it, with ramps; tested in people | runs |
 
 The self-tuning controller passes all 13 of our checks, which compare the order of the controllers in the paper's Table 2.
 Five of its ten errors are within half to double the printed value ([results so far](../controllers/parkinsons/fleming2020selftuning/README.md#where-it-stands)).
+
+Little's and Bronte-Stewart's rules come from studies in people, so there's no simulated result to match. In [our own study](../extras/fleming2020/twin/studies/clinical-rules.md)
+we hold them against constant stimulation of the same power. We ran a third rule there too. It isn't published yet, so that comparison isn't complete.
 
 [Studies on the GPU version](../extras/fleming2020/twin/studies/README.md) have their own table.
 

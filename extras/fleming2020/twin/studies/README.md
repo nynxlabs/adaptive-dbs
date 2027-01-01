@@ -14,6 +14,7 @@ same as on the [Parkinson's page](../../../../docs/parkinsons.md).
 | Gap tests | which settings the self-tuning paper leaves open matter | being checked | `gaptests.py`, `gaptests_queue.sh`, `variants_gpu.sh` |
 | Biswas & An 2024: gap tests | the same question for the Biswas & An controllers | being checked | `biswas2024.py` |
 | Biswas & An 2024: drive x ramp sensitivity map | how the drive and the controller's ramp speed act together | being checked | `biswas2024.py` |
+| [Clinical rules](clinical-rules.md) | do two rules tested in people remove more beta than constant stimulation of the same power? (a third rule was run and isn't published yet) | being checked | `clinical_rules.py`, `clinical_rules_queue.sh`, `clinical_rules_follow.sh`, `clinical_rules_replay.sh` |
 
 The self-tuning paper is Fleming, Orłowski, Lowery & Chaillet (2020).
 
