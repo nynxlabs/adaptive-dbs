@@ -650,6 +650,26 @@ components:
     rights: {license: CC-BY-4.0, ai_tools: allowed}
     credit: "Method: Grado, Johnson & Netoff (2018), PLoS Comput Biol 14(12):e1006606 (CC BY 4.0). Our implementation, written from the paper; adapters/grado2018.py runs it on the van Albada plant."
 
+  - id: controller.dastin2025
+    name: Bayesian optimization in blocks of trials, and its test surfaces (Dastin-van Rijn & Widge 2025)
+    kind: controller
+    mode: own
+    license: Apache-2.0
+    path: controllers/parkinsons/dastin2025/
+    spec: dastin2025
+    rights: {license: CC-BY-4.0, ai_tools: allowed}
+    credit: "Method: Dastin-van Rijn & Widge (2025), J Neural Eng 22(3):036038 (CC BY 4.0). Our implementation, written from the paper; adapters/dastin2025.py has its test surfaces."
+
+  - id: code.dastin2025
+    name: Dastin-van Rijn & Widge code (the authors' GitHub repository)
+    kind: code
+    mode: excluded
+    license: unknown
+    source: https://github.com/tne-lab/NeuroOptimizationPaper
+    credit: Dastin-van Rijn & Widge
+    until: we reach the code stage for this paper and its license has been checked
+    note: "Not opened. The address is the one the paper prints."
+
   - id: code.modeldb247310
     name: Grado et al. ModelDB code (model 247310)
     kind: code

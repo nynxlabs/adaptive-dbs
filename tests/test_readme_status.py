@@ -63,7 +63,7 @@ def test_rewriting_counts():
 def test_environments_are_in_order(page):
     """The furthest along come first, and ties go alphabetically."""
     names = re.findall(r"^### (.*)$", _section(page.replace("\n### ", "\n@@@ "), "## Environments, and what runs on each").replace("@@@", "###"), re.M)
-    states = _circuit_lines("The (?:circuit|table)", [page])     # a table stands in for a circuit, and isn't counted as one
+    states = _circuit_lines("The (?:circuit|table|test surfaces)", [page])     # a table stands in for a circuit, and isn't counted as one
     assert len(names) == len(states)
     order = [(-REPLICATION.index(state), name.lower()) for name, state in zip(names, states)]
     assert order == sorted(order)

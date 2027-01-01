@@ -274,6 +274,17 @@ No controller runs here yet. Our version of the paper's protocols times each pul
 simulation again, which a controller can't do.
 [Ways to help](../plants/parkinsons/ahmadi2026/README.md#you-could-help-by).
 
+### Dastin-van Rijn & Widge 2025, as test surfaces
+
+Not a brain circuit, and not about Parkinson's in particular. Each surface stands for a made-up patient: it takes an amplitude and a pulse
+width, and gives one noisy score. It's a quick place to try a controller that learns good settings by trying them.
+
+- [The test surfaces](../controllers/parkinsons/dastin2025/README.md#what-it-is): **runs**.
+
+| Runs on it | What it does | State |
+| --- | --- | --- |
+| [Dastin-van Rijn & Widge 2025](../controllers/parkinsons/dastin2025/README.md) | learns good settings by trying them, in sessions of 150 trials. 8 of 16 and 7 of 10 checks pass so far, and some of the misses come from [our own misreadings](../controllers/parkinsons/dastin2025/README.md#what-we-got-wrong) | being checked |
+
 ### Moehlis, Zimet & Rajabi 2025
 
 One hundred identical spiking cells that pull each other into step, with some noise. Like the Zimet circuit, it's
