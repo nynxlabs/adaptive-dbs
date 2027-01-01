@@ -111,6 +111,9 @@ In [another study of our own](../extras/fleming2020/twin/studies/burst-timing.md
 A simple on-off controller that had to [find the bursts by itself](../extras/fleming2020/twin/studies/onoff-low-power.md) wasn't 3 points better than a rhythm that never looks at beta, the margin we'd asked for.
 [A second one](../extras/fleming2020/twin/studies/onoff-own-effect.md), which allows for its own effect on beta, came out 1.7 points better, and we can't tell if that reaches 3.
 
+In [another study of our own](../extras/fleming2020/twin/studies/varying-beta.md) we changed the beta level during the run and left every setting of the LIF and self-tuning controllers alone.
+The dual LIF ran there only with a current that ramps down. One more controller ran there too and isn't shown yet.
+
 [Studies on the GPU version](../extras/fleming2020/twin/studies/README.md) have their own table.
 
 | Planned on it | What it does | State |
