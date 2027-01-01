@@ -111,6 +111,16 @@ we hold them against constant stimulation of the same power. We ran a third rule
 That paper adds motoneurons and a muscle to this circuit. We have only the last step, from spikes to muscle force, and
 [its page](../controllers/parkinsons/fleming2023/README.md) lists what's missing.
 
+### Holt & Netoff 2014
+
+The average activity of two groups of cells, the STN and GPe, each described by how it responds to a pulse in the other. The paper uses this small
+loop to ask where a 34 Hz rhythm comes from. It runs in well under a second.
+
+- [The circuit](../plants/parkinsons/holt2014/README.md): **being checked**. Going off the paper, 5 of our 10 checks pass
+  ([scores so far](../plants/parkinsons/holt2014/README.md#scores-so-far)). The paper's larger network and its results on stimulation aren't here.
+
+No controller runs here: we didn't find how stimulation would act on this loop, and it isn't connected to our shared interface.
+
 ### Kromer, Bokil & Tass 2023
 
 Single spiking cells: 100 in the STN and 300 in the GPe, on a line. The paper sends pulses to the cortex and asks what the responses say

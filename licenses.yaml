@@ -146,6 +146,17 @@ components:
     rights: {license: publisher-copyright, ai_tools: allowed}
     note: "Facts only, written in our own words. The publisher holds the paper's copyright; PubMed Central allows text mining of this copy."
 
+  - id: plant.holt2014
+    name: Small STN-GPe loop built from fitted responses (Holt & Netoff 2014)
+    kind: plant
+    mode: own
+    license: Apache-2.0
+    credit: "Model: Holt & Netoff (2014), J Comput Neurosci 37:505, read as the author manuscript PMC4225169. Our implementation, written from the paper."
+    path: plants/parkinsons/holt2014/
+    spec: holt2014
+    rights: {license: publisher-copyright, ai_tools: allowed}
+    note: "Facts only, written in our own words. The publisher holds the paper's copyright; PubMed Central allows text mining of this copy. Only the small loop is here, not the paper's network, its stimulation or its phase measurements. Two patents from the paper's lab are named on its page."
+
   - id: plant.koelman2019
     name: Phase-locking measures, and parts of the STN-GPe network, of Koelman & Lowery 2019 (not a runnable plant)
     kind: plant
