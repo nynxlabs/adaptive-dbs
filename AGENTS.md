@@ -139,6 +139,7 @@ tuning are never used for the final result. We've used these up:
 | Pavlides et al. 2015 | the refit's chains, for each model | 0–199 |
 | Ahmadipour et al. 2026 | every run of the network; 0–9 for tests of our code | 0–9, 401–404 |
 | Ortone et al. 2023 | firing rates, the helper check, and tests of our code | 0–3, 10–13, 200–203, 900–901, 1000–1031 |
+| Popovych & Tass 2019 | the unstimulated network, and choosing wave-free ones; 0–9 for exploring, 10–21 for counting waves | 0–21, 301–303, 311–325 |
 
 **6. Report what happened.** A failed gate, a null result or a rebuild that doesn't match its paper
 is a result: report it as clearly as a success, with the seeds and settings. Never loosen a

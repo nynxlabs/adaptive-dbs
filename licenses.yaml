@@ -192,6 +192,26 @@ components:
     spec: moehlis2026
     rights: {license: CC-BY-4.0, ai_tools: allowed}
 
+  - id: plant.popovych2019
+    name: STN-GPe network of 200 + 200 conductance-based cells (Popovych & Tass 2019)
+    kind: plant
+    mode: own
+    license: Apache-2.0
+    credit: "Model: Popovych & Tass (2019), Sci Rep 9:10585 (CC BY 4.0), after Terman, Rubin, Yew & Wilson (2002). Our implementation, written from the paper and its supplement."
+    path: plants/parkinsons/popovych2019/
+    spec: popovych2019
+    rights: {license: CC-BY-4.0, ai_tools: allowed}
+
+  - id: controller.popovych2019
+    name: On-off DBS and pulsatile linear delayed feedback, continuous and adaptive (Popovych & Tass 2019)
+    kind: controller
+    mode: own
+    license: Apache-2.0
+    credit: "Method: Popovych & Tass (2019), Sci Rep 9:10585 (CC BY 4.0). Our implementation, written from the paper and its supplement; adapters/popovych2019_panels.py runs its conditions."
+    path: controllers/parkinsons/popovych2019/
+    spec: popovych2019
+    rights: {license: CC-BY-4.0, ai_tools: allowed}
+
   - id: paper.so2012
     name: So, Kent & Grill 2012 (cited by the plant for synapse conventions)
     kind: paper
@@ -369,6 +389,7 @@ components:
     spec: weerasinghe2019
     rights: {license: CC-BY-4.0, ai_tools: allowed}
     credit: "Method: Weerasinghe, Duchet, Cagnan, Brown, Bick & Bogacz (2019), PLOS Comput Biol 15:e1006575 (CC BY 4.0). Our implementation, written from the paper."
+
   - id: controller.tian2024
     name: PID control of DBS frequency (Tian et al. 2024, Eq. 10)
     kind: controller
@@ -540,7 +561,7 @@ components:
     credit: NeuralEnsemble developers; python-quantities developers
 
   - id: dep.scipy
-    name: "SciPy (the core: the Kumaravelu 2016 plant, the Duchet 2021 plant and its fields and statistics, the Ortone 2023 spectra; the `signal` and `bo` extras: the beta ARV readout and .mat datasets, the Grado 2018 optimizers; 1.4.1 in extras/fleming2020)"
+    name: "SciPy (the core: the Kumaravelu 2016 plant, the Duchet 2021 plant and its fields and statistics, the Ortone 2023 spectra, the Popovych 2019 burst-length test; the `signal` and `bo` extras: the beta ARV readout and .mat datasets, the Grado 2018 optimizers; 1.4.1 in extras/fleming2020)"
     kind: library
     mode: linked
     license: BSD-3-Clause
@@ -564,7 +585,7 @@ components:
     credit: NumPy developers
 
   - id: dep.numba
-    name: "Numba (the core: the Kumaravelu 2016 plant's default integrator, the Duchet 2021 stimulation runs, and the Ortone 2023 network)"
+    name: "Numba (the core: the Kumaravelu 2016 plant's default integrator, the Duchet 2021 stimulation runs, the Ortone 2023 network, and the Popovych 2019 network)"
     kind: library
     mode: linked
     license: BSD-2-Clause

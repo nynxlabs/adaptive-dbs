@@ -144,6 +144,19 @@ cortex makes the beta rhythm and the STN and GPe follow it, and in the other the
 The paper doesn't stimulate it, so it has no controller of its own. We added a simple input, so you can
 [try yours](compare.md).
 
+### Popovych & Tass 2019
+
+Single spiking cells: 200 in the STN and 200 in the GPe, on two rings. Left alone, the STN cells burst together at about 10 Hz,
+and the paper's controllers try to pull them apart. A simulated second takes about 4 seconds on one processor core.
+
+- [The circuit](../plants/parkinsons/popovych2019/README.md): **being checked**. Without stimulation, 3 of 3 checks pass on
+  networks we picked because no wave travels round their ring. Our first run, on networks we hadn't picked, passed 2 of 3
+  ([both runs](../plants/parkinsons/popovych2019/README.md#where-it-stands)).
+
+| Runs on it | What it does | State |
+| --- | --- | --- |
+| [Popovych & Tass 2019](../controllers/parkinsons/popovych2019/README.md) | steady pulses, or pulses sized by how the signal changed over a short delay; either can switch on and off with the signal. We haven't run its comparisons yet | runs |
+
 ### Sheheitli et al. 2026
 
 Single spiking cells: 5,000 in the STN that excite each other, or a loop of 5,000 STN and 2,000 GPe cells. Made to study how cells that
