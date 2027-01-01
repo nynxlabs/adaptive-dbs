@@ -244,7 +244,8 @@ components:
     mode: reference
     spec: su2019
     credit: Su et al. (2019)
-    note: "CC BY. Cited by name in controllers/parkinsons/baselines/pi.py; no values taken yet. Spec lands with its baseline presets."
+    rights: {license: CC-BY-4.0, ai_tools: allowed}
+    note: "CC BY. Cited by name in controllers/parkinsons/baselines/pi.py, which takes no values from it. Its own controller is controller.su2019."
 
   - id: paper.zhu2021
     name: Zhu et al. 2021 (closed-loop DBS on a model; cited by the P / PI baselines)
@@ -252,7 +253,8 @@ components:
     mode: reference
     spec: zhu2021
     credit: Zhu et al. (2021)
-    note: "CC BY. Cited by name in controllers/parkinsons/baselines/pi.py; no values taken yet. Spec lands with its baseline presets."
+    rights: {license: CC-BY-4.0, ai_tools: allowed}
+    note: "CC BY. Cited by name in controllers/parkinsons/baselines/pi.py, which takes no values from it. Its own controller is controller.zhu2021."
 
   - id: controller.chen2026
     name: PI and fuzzy adaptive PI control of DBS frequency (Chen et al. 2026)
@@ -263,6 +265,26 @@ components:
     spec: chen2026
     rights: {license: CC-BY-4.0, ai_tools: allowed}
     credit: "Method: Chen, Zhao, Zhang, Shen, Liu, Lv & Chen (2026), Data Research 10(1):58, doi:10.31058/j.data.2026.10106 (CC BY 4.0). Our implementation, written from the paper; the circuit settings, targets and scores are in adapters/scenarios/chen2026.py and adapters/chen2026_panels.py runs them."
+
+  - id: controller.su2019
+    name: PI control of DBS frequency and its model-based gain tuning (Su et al. 2019)
+    kind: controller
+    mode: own
+    license: Apache-2.0
+    path: controllers/parkinsons/su2019/
+    spec: su2019
+    rights: {license: CC-BY-4.0, ai_tools: allowed}
+    credit: "Method: Su, Kumaravelu, Wang & Grill (2019), Front Neurosci 13:956, doi:10.3389/fnins.2019.00956 (CC BY 4.0). Our implementation, written from the paper; the targets and scores are in adapters/scenarios/su2019.py and adapters/su2019_panels.py runs them."
+
+  - id: controller.zhu2021
+    name: P, PI and RBF-network supervisory control of DBS frequency (Zhu et al. 2021)
+    kind: controller
+    mode: own
+    license: Apache-2.0
+    path: controllers/parkinsons/zhu2021/
+    spec: zhu2021
+    rights: {license: CC-BY-4.0, ai_tools: allowed}
+    credit: "Method: Zhu, Wang, Li, Liu & Grill (2021), Front Neurosci 15:750806, doi:10.3389/fnins.2021.750806 (CC BY 4.0). Our implementation, written from the paper; adapters/su2019_panels.py runs it."
 
   - id: controller.ravivarapu
     name: SEA-DBS controller (Ravivarapu et al.)

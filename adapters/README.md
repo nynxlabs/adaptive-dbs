@@ -39,10 +39,12 @@ your plant, or only your numbers.
 | `weerasinghe2019_panels.py` | the pawtrace panel entries for Weerasinghe et al. 2019: simulated against reduced response curves, how the amplitude and phase curves go together, pulses that reach only some oscillators, and power at negative frequencies |
 | `tian2024_panels.py` | the pawtrace panel entry for Tian et al. 2024: their frequency controller on a table of their model's outputs |
 | `chen2026_panels.py` | the pawtrace panel entries for Chen et al. 2026: constant and stepped beta targets. They refuse to run on the real circuit until its open settings are settled |
+| `su2019_panels.py` | the pawtrace panel entries for Su et al. 2019 and Zhu et al. 2021: constant and moving beta targets, the linear model behind Su's gains, and the error of Zhu's controllers. They refuse to run until a config names the circuit |
 | `mixed_model.py` | F-tests for a linear model with one random intercept (Satterthwaite's degrees of freedom) |
 | `datasets/pesd.py` | the PESD dataset (CC0, linked, cloned by you): loader and the check of our readout against its own ARV |
 | `scenarios/biswas2024.py` | the 30 s controller comparison of Biswas & An 2024 (off, open loop 2.5 mA, on-off and dual LIF) on any amplitude plant, through `run_scenario`; MSE, power and suppression efficiency in every reading the paper leaves open |
 | `scenarios/chen2026.py` | the circuit settings (disease variable `pd`, 13-35 Hz GPi beta power), targets and scores of Chen et al. 2026, on the Kumaravelu 2016 plant |
+| `scenarios/su2019.py` | the step and sine targets, model-fitting input and scores of Su et al. 2019, and the last-4-s error of Zhu et al. 2021 |
 | `scenarios/fleming2020_selftuning.py` | the three 130 s scenarios of Fleming et al. 2020 (target, beta and impedance changes) as data, `run_scenario` (per-step log written to disk as it runs, finished runs reused), Eq. (10) MSE and Eq. (11) power under both readings, and the Table 2 panel series |
 
 ## What each side declares
