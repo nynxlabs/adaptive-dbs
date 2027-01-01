@@ -61,6 +61,7 @@ your plant, or only your numbers.
 | `scenarios/biswas2024.py` | the 30 s controller comparison of Biswas & An 2024 (off, open loop 2.5 mA, on-off and dual LIF) on any amplitude plant, through `run_scenario`; MSE, power and suppression efficiency in every reading the paper leaves open |
 | `scenarios/chen2026.py` | the circuit settings (disease variable `pd`, 13-35 Hz GPi beta power), targets and scores of Chen et al. 2026, on the Kumaravelu 2016 plant |
 | `scenarios/su2019.py` | the step and sine targets, model-fitting input and scores of Su et al. 2019, and the last-4-s error of Zhu et al. 2021 |
+| `scenarios/fleming2023.py` | the two scores of Fleming, Senneff & Lowery 2023: mean error above the target relative to DBS off (Eq. 13), and mean power relative to constant DBS at 2.5 mA, 60 µs and 130 Hz (Eq. 14) |
 | `scenarios/fleming2020_selftuning.py` | the three 130 s scenarios of Fleming et al. 2020 (target, beta and impedance changes) as data, `run_scenario` (per-step log written to disk as it runs, finished runs reused), Eq. (10) MSE and Eq. (11) power under both readings, and the Table 2 panel series |
 
 ## What each side declares

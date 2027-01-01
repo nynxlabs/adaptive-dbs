@@ -689,6 +689,35 @@ components:
     rights: {license: CC-BY-4.0, ai_tools: allowed}
     credit: "Method: Fleming, Orłowski, Lowery & Chaillet (2020), CC BY. Our implementation, written from the paper only; the scenarios and measures are in adapters/scenarios/fleming2020_selftuning.py."
 
+  - id: paper.fleming2023
+    name: "Fleming, Senneff & Lowery 2023 (J. Neural Eng. 20:056029), multivariable closed-loop DBS, and its Supplementary Material"
+    kind: paper
+    mode: reference
+    spec: fleming2023
+    rights: {license: CC-BY-4.0, ai_tools: allowed}
+    credit: "Fleming, Senneff & Lowery (2023), Journal of Neural Engineering 20:056029, doi:10.1088/1741-2552/acfbfa"
+    note: "Read from the publisher's open copy. Spec written from the paper only; the authors' code is not a source for it."
+
+  - id: controller.fleming2023
+    name: Two PI controllers of DBS amplitude that take turns, a third on pulse width, and the paper's scores (Fleming, Senneff & Lowery 2023)
+    kind: controller
+    mode: own
+    license: Apache-2.0
+    path: controllers/parkinsons/fleming2023/
+    spec: fleming2023
+    rights: {license: CC-BY-4.0, ai_tools: allowed}
+    credit: "Method: Fleming, Senneff & Lowery (2023), CC BY 4.0. Our implementation, written from the paper only; the scores are in adapters/scenarios/fleming2023.py."
+
+  - id: plant.fleming2023
+    name: Muscle force stage of the Fleming, Senneff & Lowery 2023 motor network (one part, not a whole circuit)
+    kind: plant
+    mode: own
+    license: Apache-2.0
+    path: plants/parkinsons/fleming2023/
+    spec: fleming2023
+    rights: {license: CC-BY-4.0, ai_tools: allowed}
+    credit: "Model: Fleming, Senneff & Lowery (2023), CC BY 4.0. Our implementation of its Eq. 11-12, written from the paper only."
+
   - id: plant.holgado2010
     name: Delayed STN-GPe firing-rate plant (Nevado-Holgado et al. 2010, as Join et al. 2025 print it)
     kind: plant

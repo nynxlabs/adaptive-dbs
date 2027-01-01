@@ -99,6 +99,13 @@ Five of its ten errors are within half to double the printed value ([results so 
 
 [Studies on the GPU version](../extras/fleming2020/twin/studies/README.md) have their own table.
 
+| Planned on it | What it does | State |
+| --- | --- | --- |
+| [Fleming, Senneff & Lowery 2023](../controllers/parkinsons/fleming2023/README.md) | treats tremor at rest and beta during movement, and makes the pulses longer when they'd get too strong; tested on made-up signals so far | runs |
+
+That paper adds motoneurons and a muscle to this circuit. We have only the last step, from spikes to muscle force, and
+[its page](../controllers/parkinsons/fleming2023/README.md) lists what's missing.
+
 ### Kromer, Bokil & Tass 2023
 
 Single spiking cells: 100 in the STN and 300 in the GPe, on a line. The paper sends pulses to the cortex and asks what the responses say
