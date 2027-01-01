@@ -36,6 +36,8 @@ people are [Little et al. 2013](../little2013/README.md) and [Bronte-Stewart et 
   numbers.
 - **`SingleThreshold`:** the application [US 2025/0194986](https://patents.google.com/patent/US20250194986A1) (Newronika) describes acting when
   beta reaches a threshold measured off medication. Ours takes any number.
+- **Any of them that sets more than two strengths:** the application [US 2023/0191130](https://patents.google.com/patent/US20230191130A1) (Purdue University) describes, in broad terms, watching for
+  abnormal activity and answering with stimulation of more than two levels.
 
 This only says what the patents describe. We're not lawyers, and we haven't checked whether they're still in force. Our code runs on simulated
 neurons. If you want to use the method in a device or on people, check the patents first.
