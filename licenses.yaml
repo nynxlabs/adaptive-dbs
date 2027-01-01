@@ -575,6 +575,36 @@ components:
     spec: so2012
     rights: {license: publisher-copyright, ai_tools: allowed}
 
+  - id: plant.shi2021
+    name: STN-GPe-GPi network with cortical and striatal inputs, and its synchrony measures (Shi, Du & Wang 2021)
+    kind: plant
+    mode: own
+    license: Apache-2.0
+    credit: "Model and measures: Shi, Du & Wang (2021), Neural Plasticity 2021:6640105 (CC BY 4.0). Its cells are those of So, Kent & Grill (2012), reused from plants/parkinsons/so2012/. Our implementation, written from the papers; adapters/synchrony.py has the measures, and adapters/shi2021_panels.py runs the experiments."
+    path: plants/parkinsons/shi2021/
+    spec: shi2021
+    rights: {license: CC-BY-4.0, ai_tools: allowed}
+
+  - id: paper.ji2026
+    name: "Ji & Lao 2026 (the same kind of synapse; similar work for the Shi circuit)"
+    kind: paper
+    mode: reference
+    spec: ji2026
+    source: https://doi.org/10.3934/era.2026110
+    credit: "Ji & Lao (2026)"
+    rights: {license: CC-BY-4.0, ai_tools: allowed}
+    note: "Facts only: how long a spike drives the synapse (Eq. 2.5)."
+
+  - id: paper.shizhang2021
+    name: "Shi & Zhang 2021 (the same first author's DBS study on a similar network; similar work for the Shi circuit)"
+    kind: paper
+    mode: reference
+    spec: shizhang2021
+    source: https://doi.org/10.3934/era.2021048
+    credit: "Shi & Zhang (2021)"
+    rights: {license: CC-BY-4.0, ai_tools: allowed}
+    note: "Facts only: 50 runs per point, and firing rates over 1,000 ms."
+
   - id: paper.bronte-stewart2020
     name: Bronte-Stewart et al. 2020 (single- and dual-threshold adaptive DBS; cited by the baselines)
     kind: paper

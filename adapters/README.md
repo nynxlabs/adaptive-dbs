@@ -21,6 +21,7 @@ your plant, or only your numbers.
 | `results.py` | result files with units, seeds, settings and code version, and the command that compares two of them ([docs/compare.md](../docs/compare.md)) |
 | `beta_arv.py` | the beta ARV readout from an LFP stream (Chebyshev band-pass centred on the spectral peak, rectified, averaged over an epoch), every detail a keyword; needs the `signal` extra (scipy) |
 | `beta_p2p.py` | the beta peak-to-peak readout of Join et al. 2025, streaming: causal windowed-sinc FIR band-pass (13-30 Hz), gain compensation, max - min over a sliding 1/13 s window; numpy only |
+| `synchrony.py` | the measures of Shi, Du & Wang 2021: voltage and spike synchrony, the share of power at 2-10 Hz, and the peak there; for plants that record single cells |
 | `phase_locking.py` | how closely each cell's spikes, and a whole population's, follow a rhythm, with spectra, band power and bursts (Koelman & Lowery 2019); for any circuit that records single cells ([example](../plants/parkinsons/koelman2019/README.md#the-phase-locking-measure)); needs the `signal` extra (scipy) |
 | `join2026_panels.py` | the pawtrace panel entries for Join et al. 2025: the three scenarios (open and closed loop, iP controller, Holgado plant) and the iP / sampled-PI checks |
 | `grado2018_jax.py`, `grado2018_parity.py` | the phase-triggered loop of Grado et al. 2018 on the van Albada plant's optional JAX backend, and the runs that check both against our NumPy versions |
@@ -59,6 +60,7 @@ your plant, or only your numbers.
 | `leblois2006_panels.py` | the pawtrace panel entries for Leblois et al. 2006: the reduced model's four regimes, and the full network at rest; the sweep over dopamine and the movement input haven't been run yet |
 | `lindahl2016_panels.py` | the pawtrace panel entries for Lindahl & Hellgren Kotaleski 2016: single cells, the network with and without dopamine, striatal rates by source of inhibition, and choosing between two actions. Undoing, scaling or silencing one part hasn't been run yet |
 | `so2012_panels.py` | the pawtrace panel entries for So, Kent & Grill 2012: single cells, and the network healthy, parkinsonian and with 130 Hz stimulation. Other frequencies, the monkeys' and contacts' shares, and local cells against passing fibers haven't been run yet |
+| `shi2021_panels.py` | the pawtrace panel entries for Shi, Du & Wang 2021: whether the GPe falls silent under strong striatal input. Synchrony and slow rhythms against the striatal and the cortical input haven't been run yet |
 | `mixed_model.py` | F-tests for a linear model with one random intercept (Satterthwaite's degrees of freedom) |
 | `datasets/pesd.py` | the PESD dataset (CC0, linked, cloned by you): loader and the check of our readout against its own ARV |
 | `scenarios/biswas2024.py` | the 30 s controller comparison of Biswas & An 2024 (off, open loop 2.5 mA, on-off and dual LIF) on any amplitude plant, through `run_scenario`; MSE, power and suppression efficiency in every reading the paper leaves open |

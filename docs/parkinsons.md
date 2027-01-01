@@ -301,6 +301,17 @@ fire in bursts together can produce beta and much faster activity at once.
 
 No controller runs here yet, so you can [try yours](compare.md). The paper has no stimulation, so the pulses are our own addition.
 
+### Shi, Du & Wang 2021
+
+Single spiking cells: 30 of them, in the STN, GPe and GPi. The paper asks how inputs from the cortex and the striatum make the cells fire together,
+and how they strengthen slow rhythms of 2 to 10 Hz, the range of tremor. Its cells are those of the So circuit below. Small: a simulated second takes
+about 0.35 seconds on one processor core.
+
+- [The circuit](../plants/parkinsons/shi2021/README.md): **being checked**. Its first check passes, 1 of 1. We've paused the main experiments,
+  because our GPe cells fall silent at one end of the first one ([scores so far](../plants/parkinsons/shi2021/README.md#scores-so-far)).
+
+No controller can run here yet: we found no stimulation in the paper, and we haven't added any.
+
 ### So, Kent & Grill 2012
 
 Single spiking cells: 400 of them, in the STN, GPe, GPi and thalamus. It scores how well the thalamus passes on pulses from the cortex, and
@@ -446,6 +457,7 @@ Pieces of published circuits that don't run as a whole yet. We don't count them 
 | [Beta amplitude](../adapters/README.md) | how strong beta is; reproduces the values stored in the public PESD dataset to about 1e-4 | results published |
 | [Koelman & Lowery 2019](../plants/parkinsons/koelman2019/README.md) | how closely cells fire in step with a rhythm, such as beta, on any circuit that records single cells. Some parts of the paper's STN and GPe network are there too, but not the cells, so it isn't a circuit you can run yet | runs |
 | [Opri et al. 2025](../extras/fleming2020/README.md#dlep-panel-opri-et-al-2025) | the brain's response to each pulse, on the Fleming network | being checked |
+| [Shi, Du & Wang 2021](../adapters/README.md) | how closely cells fire together, and how strong the slow rhythms of 2 to 10 Hz are, on any circuit that records single cells | runs |
 
 ## Open questions
 

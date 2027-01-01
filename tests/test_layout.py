@@ -57,6 +57,8 @@ def test_packages_import():
     import controllers.parkinsons.bahadori2023  # noqa: F401
     import plants.parkinsons.zimet2025  # noqa: F401
     import plants.parkinsons.sheheitli2026  # noqa: F401
+    import adapters.synchrony  # noqa: F401
+    import plants.parkinsons.shi2021  # noqa: F401
     import plants.parkinsons.so2012  # noqa: F401
     import plants.parkinsons.tse2026  # noqa: F401
     import plants.parkinsons.nair2024  # noqa: F401
