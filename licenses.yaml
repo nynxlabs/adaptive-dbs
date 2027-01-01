@@ -73,6 +73,28 @@ components:
     spec: dovzhenok2012
     rights: {license: CC-BY-4.0, ai_tools: allowed}
 
+  - id: plant.olumuyiwa2025
+    name: E-I network with learning synapses (Olumuyiwa & Kumar 2025)
+    kind: plant
+    mode: own
+    license: Apache-2.0
+    credit: "Model: Olumuyiwa & Kumar (2025), ACC 2025, pp. 4627-4634, doi:10.23919/acc63710.2025.11107763. Our implementation; adapters/olumuyiwa2025_panels.py runs its conditions."
+    path: plants/parkinsons/olumuyiwa2025/
+    spec: olumuyiwa2025
+    rights: {license: publisher-copyright, ai_tools: allowed}
+    note: "Facts only, written in our own words, from the NIH author manuscript (PMC13179481), which PubMed Central makes available for text mining. The publisher's copy wasn't opened."
+
+  - id: controller.olumuyiwa2025
+    name: PI control of a signed stimulation amplitude (Olumuyiwa & Kumar 2025)
+    kind: controller
+    mode: own
+    license: Apache-2.0
+    credit: "Method: Olumuyiwa & Kumar (2025), ACC 2025, pp. 4627-4634, doi:10.23919/acc63710.2025.11107763. Our implementation."
+    path: controllers/parkinsons/olumuyiwa2025/
+    spec: olumuyiwa2025
+    rights: {license: publisher-copyright, ai_tools: allowed}
+    note: "Facts only, written in our own words, from the NIH author manuscript (PMC13179481), which PubMed Central makes available for text mining. The publisher's copy wasn't opened."
+
   - id: plant.girard2021
     name: Parts of a primate basal ganglia network, not a runnable circuit yet (Girard et al. 2021)
     kind: plant

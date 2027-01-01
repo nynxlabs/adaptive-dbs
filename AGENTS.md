@@ -153,6 +153,7 @@ tuning are never used for the final result. We've used these up:
 | Lindahl & Hellgren Kotaleski 2016 | the whole network, striatal inhibition, action trials; 9000 and up for short trials and the second simulator | 501–503, 9000, 9101–9103, 9400–9402 |
 | West et al. 2022 | the search for missing values; the phase estimate; the rest for tests of our code | 0; 10–14; 1–3, 5, 99, 1000 |
 | Leblois et al. 2006 | the full network at rest; 900 for timing, the rest for tests of our code | 0–3, 10–13; 900; 1, 3–5 |
+| Olumuyiwa & Kumar 2025 | the unstimulated network, with learning off (0–9) and on (0–4) | 0–9 |
 | Fleming, Orłowski, Lowery & Chaillet 2020 | Table 2 and its gap tests | 0–31, 48–63 |
 
 **6. Report what happened.** A failed gate, a null result or a rebuild that doesn't match its paper

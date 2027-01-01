@@ -203,6 +203,20 @@ The average activity of two areas, the STN and GPe. Small.
 | --- | --- | --- |
 | [Join et al. 2025](../controllers/parkinsons/join2026/README.md) | corrects its error without a model of the brain | being checked |
 
+### Olumuyiwa & Kumar 2025
+
+Single spiking cells: 400 that excite and 100 that inhibit, wired at random. Some of their synapses learn from the order in which cells
+fire, so the network can settle in step or out of step. A general network, not a basal ganglia circuit: Parkinson's is one of the conditions
+the paper is about. Small: a simulated second takes about 0.1 seconds on one processor core.
+
+- [The circuit](../plants/parkinsons/olumuyiwa2025/README.md): **being checked**. Without stimulation, and going off the paper, 7 of our 8 checks
+  pass for one figure and 3 of 9 for another. Our cells fire more slowly than the paper's so far
+  ([scores so far](../plants/parkinsons/olumuyiwa2025/README.md#scores-so-far)).
+
+| Runs on it | What it does | State |
+| --- | --- | --- |
+| [Olumuyiwa & Kumar 2025](../controllers/parkinsons/olumuyiwa2025/README.md) | reads how fast the inhibitory cells fire, and sets the strength of pulses that push the cells out of step or back into it. Its comparisons wait for a setting we haven't found | runs |
+
 ### Ortone et al. 2023
 
 Single spiking cells: 13,872 of them, in the striatum, GPe and STN. The paper has two loops of cells that each make a

@@ -23,6 +23,7 @@ def test_packages_import():
     import controllers.parkinsons.moehlis2026  # noqa: F401
     import controllers.parkinsons.mohammed2020  # noqa: F401
     import controllers.parkinsons.nguyen2025  # noqa: F401
+    import controllers.parkinsons.olumuyiwa2025  # noqa: F401
     import controllers.parkinsons.popovych2017  # noqa: F401
     import controllers.parkinsons.popovych2017pulsatile  # noqa: F401
     import controllers.parkinsons.popovych2018  # noqa: F401
@@ -57,6 +58,7 @@ def test_packages_import():
     import plants.parkinsons.sheheitli2026  # noqa: F401
     import plants.parkinsons.tse2026  # noqa: F401
     import plants.parkinsons.nair2024  # noqa: F401
+    import plants.parkinsons.olumuyiwa2025  # noqa: F401
     import plants.parkinsons.ortone2023  # noqa: F401
     import plants.parkinsons.pavlides2015  # noqa: F401
     import plants.parkinsons.popovych2017  # noqa: F401
