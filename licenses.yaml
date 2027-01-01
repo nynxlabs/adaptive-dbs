@@ -95,6 +95,26 @@ components:
     rights: {license: publisher-copyright, ai_tools: allowed}
     note: "Facts only, written in our own words, from the NIH author manuscript (PMC13179481), which PubMed Central makes available for text mining. The publisher's copy wasn't opened."
 
+  - id: plant.dovzhenok2013
+    name: Parts of an STN-GPe network with intermittent synchrony, not a runnable circuit yet (Dovzhenok, Park, Worth & Rubchinsky 2013)
+    kind: plant
+    mode: own
+    license: Apache-2.0
+    credit: "Model: Dovzhenok, Park, Worth & Rubchinsky (2013), PLoS ONE 8:e58264 (CC BY 4.0). Our implementation, written from the paper; park2011.py holds twelve values from Park, Worth & Rubchinsky (2011), and adapters/dovzhenok2013_panels.py has the comparisons."
+    path: plants/parkinsons/dovzhenok2013/
+    spec: dovzhenok2013
+    rights: {license: CC-BY-4.0, ai_tools: allowed}
+
+  - id: paper.park2011
+    name: Park, Worth & Rubchinsky 2011 (where Dovzhenok et al. 2013 take their parameters from)
+    kind: paper
+    mode: reference
+    spec: park2011
+    rights: {license: publisher-copyright, ai_tools: allowed}
+    source: https://pmc.ncbi.nlm.nih.gov/articles/PMC3100589/
+    credit: "Park, Worth & Rubchinsky (2011), Phys Rev E 83:042901, doi:10.1103/PhysRevE.83.042901"
+    note: "Facts only, written in our own words: twelve values. Read only as the author manuscript on PubMed Central, which its record says is available for text mining. None of its text, tables or figures are here."
+
   - id: plant.girard2021
     name: Parts of a primate basal ganglia network, not a runnable circuit yet (Girard et al. 2021)
     kind: plant
@@ -933,6 +953,16 @@ components:
     spec: biswas2024
     rights: {license: CC-BY-NC-SA-4.0, ai_tools: allowed}
     credit: "Method: Biswas & An (2024). Our implementation from the paper's equations and tables; the comparison and its measures are in adapters/scenarios/biswas2024.py, the beta ARV readout in adapters/beta_arv.py."
+
+  - id: controller.dovzhenok2013
+    name: Delayed-feedback stimulation with a bounded current (Dovzhenok, Park, Worth & Rubchinsky 2013)
+    kind: controller
+    mode: own
+    license: Apache-2.0
+    credit: "Method: Dovzhenok, Park, Worth & Rubchinsky (2013), PLoS ONE 8:e58264 (CC BY 4.0). Our implementation, written from the paper."
+    path: controllers/parkinsons/dovzhenok2013/
+    spec: dovzhenok2013
+    rights: {license: CC-BY-4.0, ai_tools: allowed}
 
   - id: controller.mohammed2020
     name: Parts of a fuzzy controller that reads a parkinsonian state estimate (Mohammed, Bayford & Demosthenous 2020), not a working controller
