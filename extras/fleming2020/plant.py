@@ -123,6 +123,16 @@ def check_drive_schedule(schedule) -> tuple:
     return items
 
 
+def check_bias_schedule(schedule) -> tuple:
+    """``((t_ms, nA), ...)`` from t = 0, rising by at least 0.04 ms, each bias in 0..1 nA."""
+    items = tuple((float(t), float(v)) for t, v in schedule)
+    ts = [t for t, _ in items]
+    if not items or ts[0] != 0.0 or not all(math.isfinite(x) for p in items for x in p) \
+            or any(b - a < 0.04 for a, b in zip(ts, ts[1:])) or not all(0.0 <= v <= 1.0 for _, v in items):
+        raise ValueError("bias_schedule must be (t_ms, nA) pairs from t = 0, rising by 0.04 ms or more, each in 0..1 nA")
+    return items
+
+
 def drive_at(schedule: tuple, t_s: float) -> str:
     level = schedule[0][1]
     for t, lv in schedule:
@@ -259,6 +269,9 @@ class FlemingPlant:
     - ``drive_schedule``: ``((t_start_s, "high"|"low"), ...)`` from t = 0 (DBS onset). "high" is
       the script's own cortical bias (26 Hz LFP beta peak); "low" is our calibrated bias for about
       14 spikes/s (README § Drive levels). Switches must lie on the 20 ms controller grid.
+    - ``bias_schedule``: ``((t_ms, nA), ...)`` from t = 0 in the model's own time (the steady state ends at 6000 ms,
+      DBS onset is 8020): the cortical bias over time, at any step, in place of ``drive_schedule``'s levels. Each
+      ``history`` record then has ``bias_switches`` (stepper.py § Bias schedule).
     - ``max_duration_s``: how long after DBS onset the run may go (sets the script's runtime).
     - ``steady_state``: a steady-state file to use as is (no key check); default: per seed in
       ``ss_root`` (``runs/fleming2020/steady-states/ss<seed>``).
@@ -275,9 +288,12 @@ class FlemingPlant:
                  steady_state: str | Path | None = None, ss_root: str | Path | None = None,
                  out: str | Path | None = None, bounded: bool = True, startup_timeout_s: float = 900.0,
                  timeout_s_per_sim_ms: float = 3.0, timeout_slack_s: float = 120.0,
-                 hang_timeout_s: float = 7200.0, ss_timeout_s: float = 4 * 3600.0):
+                 hang_timeout_s: float = 7200.0, ss_timeout_s: float = 4 * 3600.0, bias_schedule=None):
         self.seed = int(seed)
         self.drive_schedule = check_drive_schedule(drive_schedule)
+        self.bias_schedule = None if bias_schedule is None else check_bias_schedule(bias_schedule)
+        if self.bias_schedule and self.drive_schedule != ((0.0, "high"),):
+            raise ValueError("a bias_schedule replaces the drive levels: leave drive_schedule at its default")
         self.max_duration_s = float(max_duration_s)
         if whole_steps(self.max_duration_s, PERIOD_S) is None:
             raise ValueError(f"max_duration_s must be a whole number of {PERIOD_S} s periods")
@@ -317,7 +333,10 @@ class FlemingPlant:
         h = hashlib.sha256()
         for f in sorted((HERE / "patches").glob("*.patch")) + [HERE / name for name in IDENTITY_FILES]:
             h.update(f.name.encode() + b"\0" + f.read_bytes() + b"\0")
-        return {"model_sha256": h.hexdigest(), "bounded": self.bounded}
+        ident = {"model_sha256": h.hexdigest(), "bounded": self.bounded}
+        if self.bias_schedule:
+            ident["bias_schedule_sha256"] = hashlib.sha256(json.dumps(self.bias_schedule).encode()).hexdigest()
+        return ident
 
     def accepts_identity(self, old: dict | None) -> bool:
         """Whether a saved run made at plant identity ``old`` can be reused as if made now: this
@@ -541,6 +560,8 @@ class FlemingPlant:
         runtime_ms = DBS_ONSET_AFTER_SS_MS + self.max_duration_s * 1000.0 + 2 * PERIOD_S * 1000.0
         cmd = [str(VENV_PY), "-I", str(RUNNER), "step", "--out", str(out), "--steady-state", str(steady),
                "--seed", str(self.seed), "--runtime-ms", repr(runtime_ms), "--drive0", json.dumps(self._drive)]
+        if self.bias_schedule:
+            cmd += ["--bias-schedule", json.dumps(self.bias_schedule)]
         return cmd if self.bounded else cmd + ["--unbounded"]
 
     def model_memory(self) -> dict:
@@ -604,4 +625,5 @@ class FlemingPlant:
         return {"k": obs["k"], "t_s": obs["t_s"], "beta_arv": obs["beta_arv"],
                 "cortical_rate_pps": obs["cortical_rate_pps"], "drive": drive, "bias_nA": obs["bias_nA"],
                 "commanded_mA": commanded, "delivered_mA": d.get("amplitude_mA"),
-                "pulses": len(d.get("onsets_s", [])), "gpe_entrained": d.get("gpe_entrained")}
+                "pulses": len(d.get("onsets_s", [])), "gpe_entrained": d.get("gpe_entrained"),
+                **({"bias_switches": obs["bias_switches"]} if "bias_switches" in obs else {})}

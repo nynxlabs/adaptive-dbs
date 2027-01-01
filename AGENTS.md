@@ -158,6 +158,7 @@ tuning are never used for the final result. We've used these up:
 | Krylov et al. 2019 | both populations without stimulation; 561–576 are set aside for the trainings, which haven't been run; the rest for tests and timing | 551–558; 561–576; 0–15, 501, 511–512 |
 | Biswas & An 2024 | the comparison on the original circuit; on the GPU version, the changed settings (0–15) and the check against the original (100–131) | 0–15, 100–131 |
 | Fleming, Orłowski, Lowery & Chaillet 2020 | Table 2 and its gap tests | 0–31, 48–63 |
+| Siddique et al. 2026 | the comparison of controllers on the twin, and seeds 0 and 1 again in NEURON | 0–15 |
 | Shi, Du & Wang 2021 | the GPe at three levels of striatal input; 1 is set aside for the two main experiments; 2 for a later try that isn't here yet; 3–8 and 103 for tests of our code | 0–8, 103 |
 | So, Kent & Grill 2012 | the network; 1 and 2 for a later try that isn't here yet; 3–7 for tests of our code | 0–7 |
 | [Clinical rules on the Fleming twin](extras/fleming2020/twin/studies/clinical-rules.md), our own study | setting the rules; steady beta; the same for bursts; the slow change; 900 and up for tests of our code | 400–407; 420–435; 470–479, 480–499; 640–659; 900–939 |

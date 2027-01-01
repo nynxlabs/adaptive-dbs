@@ -73,6 +73,7 @@ your plant, or only your numbers.
 | `mixed_model.py` | F-tests for a linear model with one random intercept (Satterthwaite's degrees of freedom) |
 | `datasets/pesd.py` | the PESD dataset (CC0, linked, cloned by you): loader and the check of our readout against its own ARV |
 | `scenarios/biswas2024.py` | the 30 s controller comparison of Biswas & An 2024 (off, open loop 2.5 mA, on-off and dual LIF) on any amplitude plant, through `run_scenario`; MSE, power and suppression efficiency in every reading the paper leaves open |
+| `scenarios/siddique2026.py` | the 30 s controller comparison of Siddique et al. 2026 (off, open loop 2.5 mA, Fleming et al.'s on-off and dual-threshold, SiLIF and nine variants of it): power, efficiency, beta, and the neuron's firing rate alone |
 | `scenarios/chen2026.py` | the circuit settings (disease variable `pd`, 13-35 Hz GPi beta power), targets and scores of Chen et al. 2026, on the Kumaravelu 2016 plant |
 | `scenarios/su2019.py` | the step and sine targets, model-fitting input and scores of Su et al. 2019, and the last-4-s error of Zhu et al. 2021 |
 | `scenarios/fleming2023.py` | the two scores of Fleming, Senneff & Lowery 2023: mean error above the target relative to DBS off (Eq. 13), and mean power relative to constant DBS at 2.5 mA, 60 µs and 130 Hz (Eq. 14) |

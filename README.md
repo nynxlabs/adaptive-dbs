@@ -96,7 +96,7 @@ Here's where their circuits and controllers stand:
 | | Planned | Runs | Results published |
 | --- | --- | --- | --- |
 | **Circuits** | ~100 | 35 | 0 |
-| **Controllers** | ~120 | 31 | 0 |
+| **Controllers** | ~120 | 32 | 0 |
 
 - **Planned:** we want it here, and it's not in this repository yet. These are rough counts from everything we've found, and they'll move as we read more. We've already started building many of them.
 - **Runs:** it's here, you can run it, and its tests pass. That doesn't mean it matches its paper. We're still checking that for all of them, except the conventional controllers, which don't come from one paper, SEA-DBS and Krylov et al.'s, which aren't trained yet, Little et al.'s and Bronte-Stewart et al.'s, which were tested in people, and Weerasinghe et al.'s, Fleming, Senneff & Lowery's and Olumuyiwa & Kumar's, which wait for settings we haven't found. Some pages may show numbers and plots while we work. They're marked as in progress, and a difference there may well be ours, not the paper's.

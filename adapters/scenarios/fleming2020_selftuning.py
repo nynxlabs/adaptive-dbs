@@ -391,6 +391,7 @@ def run_scenario(
     progress: Callable[[int, int, dict], None] | None = None,
     load_only: bool = False,
     checkpoints: Any = None,
+    restart_stale: bool = False,
 ) -> ScenarioResult | None:
     """Run `controller` through `scenario` on a plant from `plant_factory(scenario.drive)`.
 
@@ -421,6 +422,8 @@ def run_scenario(
       re-simulates the period that ended at the checkpoint, which must match the saved one
       exactly. The finished run lists where it resumed in `meta["checkpoints"]`; its checkpoints
       are deleted.
+    - `restart_stale`: a progress file left by a crash before the first checkpoint is moved aside and the
+      run starts over, instead of raising. Only when no other process can be writing that run.
     """
     if load_only and out_dir is None:
         raise ValueError("load_only needs out_dir")
@@ -489,7 +492,7 @@ def run_scenario(
             lane.close()
             raise RuntimeError(f"{e}\n(run_scenario: restart=True starts {rid} over)") from None
     if prog is not None and prog.exists() and not (done.exists() and not reuse) and ck is None:
-        if not restart:
+        if not (restart or restart_stale):
             raise RuntimeError(f"{prog} exists without a finished run (crashed, killed or still "
                                f"running) and no checkpoint to resume from; pass restart=True to move "
                                f"it aside and start over")

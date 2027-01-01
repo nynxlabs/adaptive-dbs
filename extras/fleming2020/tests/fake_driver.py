@@ -24,6 +24,7 @@ ap.add_argument("--misbehave", default="none")
 ap.add_argument("--at", type=int, default=2)
 ap.add_argument("--pidfile", default=None)
 ap.add_argument("--resume", default=None)
+ap.add_argument("--bias-schedule", type=json.loads, default=None)   # [[t_ms, nA], ...], as stepper.py plays it
 a = ap.parse_args()
 fd_in, fd_out = (int(x) for x in a.fds.split(","))
 rd, wr = os.fdopen(fd_in, "r"), os.fdopen(fd_out, "w", buffering=1)
@@ -50,6 +51,7 @@ if RESUME is None:
 else:
     k, amp, bias, delivered = RESUME["k"] + 1, RESUME["amp"], RESUME["bias"], RESUME["delivered"]
 first_resumed_obs = RESUME is not None
+seen_ms = 6000.0 if RESUME is None else 8019.99 + 20 * (k - 1)
 while True:
     if a.misbehave == "crash" and k == a.at:
         sys.exit(7)
@@ -64,14 +66,19 @@ while True:
         send({"type": "error", "message": "fake failure"})
         sys.exit(2)
     lfp = [0.0] * 4039 if k == 0 else [float(k) + i / 100.0 for i in range(40)]
-    beta = 2e-4 / (1.0 + amp)
+    extra = {}
+    if a.bias_schedule:
+        now = 8019.99 + 20 * k
+        extra["bias_switches"] = [[t, v, t] for t, v in a.bias_schedule if seen_ms < t <= now]
+        bias, seen_ms = [v for t, v in a.bias_schedule if t <= now][-1], now
+    beta = (2e-4 if bias > 0.24 else 1e-4) / (1.0 + amp)
     if a.misbehave == "diverge" and first_resumed_obs:
         beta += 1e-12
     first_resumed_obs = False
     send({"type": "obs", "k": k if not (a.misbehave == "bad-k" and k == a.at) else k + 5,
           "t_s": round(0.02 * k, 9), "sim_t_ms": 8019.99 + 20 * k, "beta_arv": beta,
           "lfp_mV": lfp, "cortical_rate_pps": 26.0 if bias > 0.24 else 14.0, "drive": None, "bias_nA": bias,
-          "delivered": delivered})
+          "delivered": delivered, **extra})
     line = rd.readline()
     if not line:
         sys.exit(3)

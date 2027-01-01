@@ -34,6 +34,7 @@ def test_packages_import():
     import controllers.parkinsons.popovych2019  # noqa: F401
     import controllers.parkinsons.ravivarapu2025  # noqa: F401
     import controllers.parkinsons.rosenblum2020  # noqa: F401
+    import controllers.parkinsons.siddique2026  # noqa: F401
     import plants.essential_tremor.duchet2021  # noqa: F401
     import plants.essential_tremor.weerasinghe2019  # noqa: F401
     import plants.essential_tremor.tian2024_table  # noqa: F401

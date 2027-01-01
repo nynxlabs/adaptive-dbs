@@ -67,6 +67,7 @@ class DualThreshold:
     - `mode="amplitude"`: stimulation stays on; above `upper` the amplitude ramps up at
       `ramp_up_per_s`, below `lower` it ramps down at `ramp_down_per_s`, inside the band it
       holds; always within [`amp_min`, `amp_max`]. Starts at `amp_start` (default `amp_min`).
+      `send_on=False` leaves the always-on switch out, for plants that take only an amplitude.
     - `mode="on_off"`: on above `upper`, off below `lower`, unchanged inside the band.
 
     Source: dual-threshold adaptive DBS as described in Bronte-Stewart et al. 2020 (CC BY),
@@ -81,8 +82,10 @@ class DualThreshold:
                  amp_min: float | None = None, amp_max: float | None = None,
                  ramp_up_per_s: float | None = None, ramp_down_per_s: float | None = None,
                  amp_start: float | None = None,
-                 on_settings: StimCommand = StimCommand(),
+                 on_settings: StimCommand = StimCommand(), send_on: bool = True,
                  control_period_s: float = DEFAULT_CONTROL_PERIOD_S):
+        if not send_on and mode != "amplitude":
+            raise ValueError("send_on=False is for mode='amplitude': the amplitude is then the whole command")
         if lower > upper:
             raise ValueError("lower must be <= upper")
         if on_settings.on is not None or on_settings.amplitude is not None and mode == "amplitude":
@@ -90,7 +93,8 @@ class DualThreshold:
         self.biomarker, self.lower, self.upper, self.mode = biomarker, lower, upper, mode
         self.on_settings = on_settings
         self.period = control_period_s
-        params = frozenset({StimParam.ON}) | on_settings.params()
+        self.send_on = send_on
+        params = (frozenset({StimParam.ON}) if send_on else frozenset()) | on_settings.params()
         ranges = _ranges(on_settings)
         if mode == "amplitude":
             for n, v in dict(amp_min=amp_min, amp_max=amp_max, ramp_up_per_s=ramp_up_per_s,
@@ -138,4 +142,20 @@ class DualThreshold:
             self.amp = min(self.amp + self.ramp_up * self.period, self.amp_max)
         elif b is not None and b < self.lower:
             self.amp = max(self.amp - self.ramp_down * self.period, self.amp_min)
-        return replace(self.on_settings, on=True, amplitude=self.amp)
+        return replace(self.on_settings, on=True if self.send_on else None, amplitude=self.amp)
+
+    # -- checkpoints (pawtrace.checkpoint.Checkpointable)
+    def _settings(self) -> dict:
+        ramp = {} if self.mode == "on_off" else {k: getattr(self, k) for k in ("amp_min", "amp_max", "ramp_up", "ramp_down", "amp_start")}
+        return {"mode": self.mode, "send_on": self.send_on, "lower": self.lower, "upper": self.upper, "period": self.period, **ramp}
+
+    def save_checkpoint(self, path) -> dict:
+        """Everything `act` changes; nothing goes to `path`."""
+        return {"on": self.on, "amp": getattr(self, "amp", None), "settings": self._settings()}
+
+    def load_checkpoint(self, path, state: dict) -> None:
+        if state.get("settings") != self._settings():
+            raise ValueError(f"checkpoint of a controller with other settings: {state.get('settings')}")
+        self.on = bool(state["on"])
+        if state["amp"] is not None:
+            self.amp = float(state["amp"])

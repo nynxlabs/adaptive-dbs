@@ -26,6 +26,13 @@ previous call, the mean cortical firing rate over the same stretch, and what was
 the previous period (pulse onsets, widths, amplitude, GPe neurons entrained). ``cmd`` k sets the
 amplitude (and drive) for the period from call k to call k+1.
 
+**Bias schedule** (``FLEMING_BIAS_SCHEDULE``: JSON ``[[t_ms, nA], ...]`` from t = 0 in the model's own time, so
+the steady state ends at 6000): the cortical bias takes each value from its time on, between controller calls
+too, in place of the drive levels. ``run_in_pieces`` stops NEURON at each switch, sets the bias on every
+cortical neuron, and runs on, so the integration step that starts at the switch time is the first with the new
+value (the GPU twin's ``set_bias_schedule`` does the same). ``obs`` then carries ``bias_switches``: the switches
+since the previous call, each with NEURON's own time when it was made.
+
 **Bounded memory** (``FLEMING_BOUNDED_MEMORY=1``): the script builds DBS vectors at dt resolution
 for the whole run (one for the cortical collaterals and one per GPe neuron, plus their time
 vectors: about 21 GB at 130 s). With this flag they span a ``WINDOW_MS`` window that slides
@@ -270,6 +277,44 @@ def clear_recordings(populations) -> None:
         pop.recorder.clear()
 
 
+# -- bias schedule --------------------------------------------------------------------------------
+def scheduled(schedule, t_ms: float, dt: float) -> float:
+    """The schedule's value for the step that starts at t_ms."""
+    value = schedule[0][1]
+    for t, v in schedule:
+        if t > t_ms + 0.5 * dt:
+            break
+        value = v
+    return value
+
+
+def run_in_pieces(state, schedule, dt: float, switch) -> None:
+    """Make PyNN's ``state.run_until`` stop at each time of ``schedule`` and call ``switch(t)`` there. The rest of
+    it is unchanged (the authors' overlay: update the current sources once, then integrate to ``tstop``)."""
+    original = state.run_until
+
+    def run_until(tstop, run_from_steady_state=False):
+        if run_from_steady_state:      # loads the steady state (or a checkpoint) and does at most one step
+            original(tstop, run_from_steady_state)
+            switch(None)
+            return
+        state._update_current_sources(tstop)
+        state._pre_run()
+        state.parallel_context.set_maxstep(state.default_maxstep)
+        state.tstop = tstop
+        t0 = state.t
+        for t, _ in schedule:
+            if t0 - 0.5 * dt < t < tstop - 0.5 * dt:   # (one due right at tstop is made when the next piece starts)
+                if t > t0 + 0.5 * dt:
+                    # a quarter step past: NEURON takes floor((target - t) / dt) steps, and its t drifts off the grid
+                    state.parallel_context.psolve(t + 0.25 * dt)
+                switch(t)
+        if tstop > state.t:
+            state.parallel_context.psolve(tstop)
+
+    state.run_until = run_until
+
+
 # -- stepping -----------------------------------------------------------------------------------
 class Stepper:
     """The parent link: one per run. ``connect`` builds it from the environment."""
@@ -294,6 +339,8 @@ class Stepper:
         self._ckpt_dir = None    # where to save a checkpoint at the end of this call (a cmd asked)
         self._resume = None      # the checkpoint this run continues from (runner.py step --resume)
         self.resumed_k = None
+        self.schedule = None     # [(t_ms, nA)]: the bias over time, in place of the drive levels
+        self.switches = []       # the schedule's switches since the previous call: [t_ms, nA, NEURON's t]
         self._resume_loaded = False  # resume_loop has run (then every later call runs as usual)
         resume_dir = os.environ.get("FLEMING_RESUME_DIR")
         if resume_dir:
@@ -341,11 +388,34 @@ class Stepper:
             bias = _drive_bias(drive, self.script_bias)
         except ValueError as e:
             self.fail(str(e))
+        if self.schedule is not None:   # the schedule owns the bias
+            if drive != self.drive:
+                self.fail("a run with a bias schedule takes no drive changes, got %r" % (drive,))
+            return self.follow_schedule()
+        self.set_bias(bias)
+        self.drive = drive
+
+    def set_bias(self, bias: float) -> None:
         if bias != self.bias:
             for cell in self.cortical:
                 cell._cell.stim.amp = bias
             self.bias = bias
-        self.drive = drive
+
+    def follow_schedule(self, t=None) -> None:
+        """Set the bias the schedule gives now; at a switch (``t``) also log it, and refuse to be off the step."""
+        now = float(_h().t)
+        if t is not None and abs(now - t) > 0.5 * self.dt:
+            self.fail("bias switch due at %r ms, NEURON is at %r" % (t, now))
+        self.set_bias(scheduled(self.schedule, now if t is None else t, self.dt))
+        if t is not None:
+            self.switches.append([t, self.bias, now])
+
+    def use_schedule(self, schedule, state) -> None:
+        self.schedule = [(float(t), float(v)) for t, v in schedule]
+        ts = [t for t, _ in self.schedule]
+        if ts[0] != 0.0 or any(b - a < 4 * self.dt for a, b in zip(ts, ts[1:])) or self.drive != "high":
+            self.fail("a bias schedule starts at 0, rises by at least 4 steps, and goes with the 'high' drive")
+        run_in_pieces(state, self.schedule, self.dt, self.follow_schedule)
 
     # the script's hooks
     def lfp_chunk(self, chunk) -> None:
@@ -401,6 +471,8 @@ class Stepper:
                "lfp_mV": [] if self._lfp is None else self._lfp.tolist(),
                "cortical_rate_pps": self.cortical_rate(), "drive": self.drive, "bias_nA": self.bias,
                "delivered": self._delivered}
+        if self.schedule is not None:
+            msg["bias_switches"], self.switches = self.switches, []
         self._lfp, self._delivered = None, None
         self.send(msg)
         cmd = self.receive()
@@ -603,6 +675,10 @@ def connect(cortical_pop, controller_call_times, dt: float, rec_interval_ms: flo
                       rec_interval_ms, bounded)
     stepper.controller = ExternalController(stepper)
     play_current_sources_once()
+    schedule = os.environ.get("FLEMING_BIAS_SCHEDULE")
+    if schedule:
+        from pyNN.neuron import simulator
+        stepper.use_schedule(json.loads(schedule), simulator.state)
     if stepper._resume is not None:
         stepper.resume_current_sources()
     # NEURON's ParallelContext watchdog (default 20 s) aborts the process when simulated time

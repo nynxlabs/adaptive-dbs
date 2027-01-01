@@ -95,12 +95,14 @@ rewrote it for graphics cards.
 | [Bronte-Stewart et al. 2020](../controllers/parkinsons/brontestewart2020/README.md) | raises the strength above one beta level, lowers it below another; tested in people | runs |
 | [Fleming, Orłowski, Lowery & Chaillet 2020](../controllers/parkinsons/fleming2020selftuning/README.md) | stimulates in proportion to beta, and tunes itself | being checked |
 | [Little et al. 2013](../controllers/parkinsons/little2013/README.md) | on above one beta level, off below it, with ramps; tested in people | runs |
+| [Siddique et al. 2026](../controllers/parkinsons/siddique2026/README.md) | an artificial neuron, made to be built as a small chip, turns beta into spikes, and its spike rate sets the strength | being checked |
 
 Biswas & An's controllers pass 16 of our 18 checks on the mean of 10 seeds. Most of those ask about order, and the sizes mostly don't
 match yet ([results so far](../controllers/parkinsons/biswas2024/README.md#where-it-stands)).
 
 The self-tuning controller passes all 13 of our checks, which compare the order of the controllers in the paper's Table 2.
 Five of its ten errors are within half to double the printed value ([results so far](../controllers/parkinsons/fleming2020selftuning/README.md#where-it-stands)).
+Siddique et al.'s controller passes 8 of 10 checks in the loop, and 0 of 2 on its neuron alone ([results so far](../controllers/parkinsons/siddique2026/README.md#where-it-stands)).
 
 Little's and Bronte-Stewart's rules come from studies in people, so there's no simulated result to match. In [our own study](../extras/fleming2020/twin/studies/clinical-rules.md)
 we hold them against constant stimulation of the same power. We ran a third rule there too. It isn't published yet, so that comparison isn't complete. When beta changes slowly, the answer depends on which beta is counted.

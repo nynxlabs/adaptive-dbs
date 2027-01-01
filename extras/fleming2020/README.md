@@ -496,6 +496,9 @@ the default.) At 0.225 nA the LFP peaks at 20 Hz and our count gives 17-19 spike
 a discrete `Vector.play`, which PyNN re-plays at every `run_until` after the steady state is
 restored, the mechanism we suspect behind the unseeded-noise quirk (§ Cost).
 
+To play the shipped bursts on the stepping plant, give `FlemingPlant` a `bias_schedule`: it changes the same bias at the signal's
+own times, between controller calls too (`stepper.py` § Bias schedule).
+
 **Calibration.** Seed 0, per-seed steady state, DBS off, the bias set from the steady state on;
 each run gives the LFP of the 2.02 s before DBS onset (Welch, 1 s Hann segments, 50% overlap) and
 the cortical rate (`cortical_rate`: upward crossings of -20 mV in the soma voltage at 2 kHz,
@@ -700,6 +703,7 @@ unit the axis has is an open question, so the peak height isn't part of the scor
 | `stepper.py` | runs inside the model: the external controller, drive levels, sliding DBS windows (patch 0003) |
 | `plant.py` | `FlemingPlant`, the circuit as a core `Plant` (core env; numpy and `adapters.interface`) |
 | `selftuning_panel.py` | pawtrace entry for the self-tuning paper's Table 2 (core env; calls the core scenario runner) |
+| `siddique2026_neuron.py` | Siddique et al. 2026's comparison on the original circuit, as a check of the twin (core env; SciPy) |
 | `plant_smoke.py` | drive the plant through a fixed plan (wiring checks, calibration) |
 | `patches/` | our four patches to the authors' scripts (GPL-3.0), with their [credit and dates](patches/README.md) |
 | `tests/` | fast checks: imports, pin, patches, core isolation, the plant against a fake model (`fake_driver.py`); upstream-dependent ones skip without a fetch |
@@ -715,8 +719,8 @@ circuit for 30 s and compares them with DBS off and open-loop DBS at 2.5 mA.
   module hands the core runner the self-tuning entry's `FlemingPlant` factory with a 30 s run
   length and its own model folders (`runs/fleming2020/biswas2024/model/`). Runs are saved in
   `runs/biswas2024/` and reused by both panels.
-- **Drive:** the constant beta level ("high", 0.245 nA), our choice. The model's burst modulation isn't
-  available on the stepping plant (see § Drive levels). The [GPU version](twin/studies/README.md#beta-in-bursts) can play it.
+- **Drive:** the constant beta level ("high", 0.245 nA), our choice. These runs don't use the model's burst
+  modulation (§ Drive levels says how the plant can play it). The [GPU version](twin/studies/README.md#beta-in-bursts) can play it.
 - **Biomarker:** the script's own beta ARV, read as uV with `to_uV = 1000`. The core's readout
   (`adapters/beta_arv.py`) computes the same biomarker from an LFP stream and reproduces the
   PESD dataset, which the paper's lab generated from this model, to about 1e-4.

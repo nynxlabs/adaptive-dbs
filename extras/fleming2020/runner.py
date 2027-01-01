@@ -343,7 +343,7 @@ def _parent_death_kills_me() -> None:
 
 
 def step(out: Path, steady: Path, fds: tuple, seed: int = 0, runtime_ms: float = 32000.0, drive0="high",
-         bounded: bool = True, resume: Path | None = None) -> None:
+         bounded: bool = True, resume: Path | None = None, bias_schedule: list | None = None) -> None:
     """Replace this process with the DBS script, stepped by the caller over ``fds`` (never returns).
 
     ``fds`` = (fd the model reads commands from, fd it writes observations to), both inherited from
@@ -351,6 +351,7 @@ def step(out: Path, steady: Path, fds: tuple, seed: int = 0, runtime_ms: float =
     ``bounded`` sets FLEMING_BOUNDED_MEMORY (stepper.py): memory stays flat however long the run.
     ``resume``: a checkpoint folder (stepper.py § Checkpoints) to continue from; its NEURON state
     is loaded where the script loads the steady state (``steady`` is then unused).
+    ``bias_schedule``: ``[[t_ms, nA], ...]``, the cortical bias over the model's time (stepper.py § Bias schedule).
     The model's own output goes to this process's stdout.
     """
     check_drive(drive0)
@@ -371,6 +372,8 @@ def step(out: Path, steady: Path, fds: tuple, seed: int = 0, runtime_ms: float =
         env["FLEMING_BOUNDED_MEMORY"] = "1"
     if resume is not None:
         env["FLEMING_RESUME_DIR"] = str(resume)
+    if bias_schedule is not None:
+        env["FLEMING_BIAS_SCHEDULE"] = json.dumps(bias_schedule)
     _write_constant_drive(out, env)
     (out / "output" / "Controller_Simulations" / "Amp" / STEP_LABEL / "STN_Pop").mkdir(parents=True, exist_ok=True)
     for fd in (fd_in, fd_out):
@@ -682,6 +685,7 @@ def main(argv: list[str]) -> int:
     t.add_argument("--drive0", type=json.loads, default='"high"', help='JSON: "high", "low" or a bias in nA')
     t.add_argument("--unbounded", action="store_true", help="the script's full-length DBS vectors and recordings")
     t.add_argument("--resume", type=Path, default=None, help="continue from this checkpoint folder (stepper.py)")
+    t.add_argument("--bias-schedule", type=json.loads, default=None, help="JSON [[t_ms, nA], ...] from t = 0 (stepper.py)")
     n = sub.add_parser("reanalyse", help="recompute run.json / result.json from saved raw.npz (no simulation)")
     n.add_argument("--out", type=Path, required=True, help="a pair folder")
     n.add_argument("--psd", type=json.loads, default={})
@@ -716,7 +720,7 @@ def main(argv: list[str]) -> int:
         print(f"DBS {a.dbs_mA} mA: beta peak {info['beta_peak_hz']:.0f} Hz, 22-30 Hz mean {info['mean_22_30']:.3g} V^2/Hz")
     elif a.cmd == "step":
         step(a.out, a.steady_state, tuple(a.fds.split(",")), a.seed, a.runtime_ms, a.drive0, bounded=not a.unbounded,
-             resume=a.resume)
+             resume=a.resume, bias_schedule=a.bias_schedule)
     elif a.cmd == "reanalyse":
         result = reanalyse(a.out, a.psd)
         off = result["conditions"]["dbs_off"]
