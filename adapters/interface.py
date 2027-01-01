@@ -31,6 +31,7 @@ class StimParam(str, enum.Enum):
     AMPLITUDE = "amplitude"
     PULSE_WIDTH = "pulse_width_ms"
     ON = "on"
+    PHASE = "phase_rad"
 
 
 # ---------------------------------------------------------------- stimulation
@@ -47,6 +48,7 @@ class StimCommand:
     amplitude: float | None = None
     pulse_width_ms: float | None = None
     on: bool | None = None
+    phase_rad: float | None = None  # sinusoidal stimulation only: its phase when the command applies
 
     def params(self) -> frozenset[StimParam]:
         """The parameters this command sets (the fields that aren't None)."""
@@ -74,6 +76,21 @@ class StimState:
 
 
 @dataclass(frozen=True)
+class SinusoidState(StimState):
+    """The state of a plant stimulated with amplitude * sin(phase_rad + 2 pi frequency_hz t).
+
+    `phase_rad` is the phase at the start of the step (t = 0); `pulse_width_ms` has no meaning.
+    """
+
+    phase_rad: float = 0.0
+
+    @property
+    def delivering(self) -> bool:
+        """On with a frequency and amplitude above zero."""
+        return self.on and self.frequency_hz > 0 and self.amplitude > 0
+
+
+@dataclass(frozen=True)
 class StimLimits:
     """Which stimulation parameters a plant accepts, and their ranges (inclusive).
 
@@ -86,9 +103,10 @@ class StimLimits:
     amplitude_units: str = ""
     pulse_width_ms: tuple[float, float] | None = None
     on_off: bool = False
+    phase_rad: tuple[float, float] | None = None
 
     def accepts(self) -> frozenset[StimParam]:
-        out = {p for p in (StimParam.FREQUENCY, StimParam.AMPLITUDE, StimParam.PULSE_WIDTH)
+        out = {p for p in (StimParam.FREQUENCY, StimParam.AMPLITUDE, StimParam.PULSE_WIDTH, StimParam.PHASE)
                if getattr(self, p.value) is not None}
         if self.on_off:
             out.add(StimParam.ON)

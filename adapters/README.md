@@ -14,7 +14,7 @@ your plant, or only your numbers.
 
 | Module | Holds |
 | --- | --- |
-| `interface.py` | `StimCommand` (frequency_hz, amplitude, pulse_width_ms, on; `None` = keep), `StimState`, `StimLimits`, `Pulses`, `SignalSpec`, `Observation`, `StepResult`, `PlantCapabilities`, `ControllerNeeds`, `SignalNeed`, and the `Plant`, `Controller` and `ActionMap` protocols |
+| `interface.py` | `StimCommand` (frequency_hz, amplitude, pulse_width_ms, on, and phase_rad for sinusoidal stimulation; `None` = keep), `StimState` (`SinusoidState` for sinusoidal stimulation), `StimLimits`, `Pulses`, `SignalSpec`, `Observation`, `StepResult`, `PlantCapabilities`, `ControllerNeeds`, `SignalNeed`, and the `Plant`, `Controller` and `ActionMap` protocols |
 | `pairing.py` | `check_pair` (lists every mismatch), `Adapter` (refuses mismatched pairs, then runs them), `Trace` |
 | `pulses.py` | `PulseClock`: pulse times from a stimulation state, phase kept across steps |
 | `metrics.py` | the shared metrics: biomarker mean and suppression against no stimulation, time-on fraction, mean frequency / amplitude while on, pulse rate, energy (Σ I²·PW per second over delivered pulses) |
@@ -65,7 +65,7 @@ A **plant** (`PlantClass(config, seed)`, `reset(seed=None)`, `step(duration_s, c
 declares `PlantCapabilities`:
 
 - `stim`: the stimulation parameters it accepts, with ranges (frequency, amplitude and its
-  units, pulse width, on/off);
+  units, pulse width, on/off, and the phase of sinusoidal stimulation);
 - `signals`: what it records, each with a name, units and sampling rate;
 - `min_step_s`: its shortest step (every step is a whole number of them);
 - `initial_stim`: the stimulation after a reset.

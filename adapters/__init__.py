@@ -9,6 +9,7 @@ from .interface import (
     Pulses,
     SignalNeed,
     SignalSpec,
+    SinusoidState,
     StepResult,
     StimCommand,
     StimCommandError,
@@ -23,6 +24,6 @@ from .pulses import PulseClock
 __all__ = [
     "ActionMap", "Adapter", "Controller", "ControllerNeeds", "IncompatiblePairError", "Mismatch",
     "Observation", "Plant", "PlantCapabilities", "PulseClock", "Pulses", "SignalNeed",
-    "SignalSpec", "StepRecord", "StepResult", "StimCommand", "StimCommandError", "StimLimits",
+    "SignalSpec", "SinusoidState", "StepRecord", "StepResult", "StimCommand", "StimCommandError", "StimLimits",
     "StimParam", "StimState", "Trace", "check_pair", "whole_steps",
 ]

@@ -12,6 +12,7 @@ from adapters import (
     PulseClock,
     SignalNeed,
     SignalSpec,
+    SinusoidState,
     StimCommand,
     StimCommandError,
     StimLimits,
@@ -59,6 +60,20 @@ def test_limits_report_unsupported_and_out_of_range():
     assert any("pulse_width_ms" in p and "not accepted" in p for p in probs)
     assert any("frequency_hz=300" in p and "outside" in p for p in probs)
     assert len(probs) == 2
+
+
+def test_phase_is_only_for_plants_that_accept_it():
+    probs = CAPS.stim.problems(StimCommand(phase_rad=1.0))
+    assert len(probs) == 1 and "phase_rad" in probs[0]
+    wave = StimLimits(amplitude=(0, 1), on_off=True, phase_rad=(0.0, 6.3))
+    assert StimParam.PHASE in wave.accepts() and wave.problems(StimCommand(phase_rad=1.0)) == []
+
+
+def test_sinusoid_state_delivers_without_a_pulse_width():
+    off = SinusoidState(18.0, 0.25, 0.0, on=False)
+    on = off.apply(StimCommand(on=True, phase_rad=1.0))
+    assert on.delivering and not off.delivering and on.phase_rad == 1.0
+    assert not StimState(18.0, 0.25, 0.0, on=True).delivering     # a pulse needs a width
 
 
 def test_whole_steps():
