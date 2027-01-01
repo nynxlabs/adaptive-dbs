@@ -385,6 +385,14 @@ signals with different delays pull the cells apart, or split them into groups.
 | --- | --- | --- |
 | [Popovych & Tass 2018](../controllers/parkinsons/popovych2018/README.md) | sends each of the four sites the same signal with its own delay, reversed at two of them | runs |
 
+## Parts of controllers
+
+Pieces of published controllers that we can't run the way their papers do yet. We don't count them as controllers.
+
+| Paper | What's here | What's missing |
+| --- | --- | --- |
+| [Cole et al. 2024](../controllers/parkinsons/cole2024/README.md) | a search for a good stimulation amplitude that tries to avoid unsafe ones, and its scores. Made in healthy rats, and not about Parkinson's in particular | the rats' scores its simulated subjects are fitted to, and the search's settings |
+
 ## Measures
 
 | Measure | What it does | State |

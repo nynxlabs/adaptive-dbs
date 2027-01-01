@@ -10,6 +10,7 @@ def test_packages_import():
     import controllers.parkinsons.baselines  # noqa: F401
     import controllers.parkinsons.biswas2024  # noqa: F401
     import controllers.parkinsons.chen2026  # noqa: F401
+    import controllers.parkinsons.cole2024  # noqa: F401
     import controllers.parkinsons.dastin2025  # noqa: F401
     import controllers.parkinsons.detorakis2015  # noqa: F401
     import controllers.parkinsons.fleming2020selftuning  # noqa: F401

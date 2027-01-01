@@ -809,6 +809,26 @@ components:
     until: we reach the code stage for this paper and its license has been checked
     note: "Not opened. The address is the one the paper prints."
 
+  - id: controller.cole2024
+    name: SAFE-OPT, Bayesian optimization with a learned safety limit (Cole et al. 2024), parts only
+    kind: controller
+    mode: own
+    license: Apache-2.0
+    path: controllers/parkinsons/cole2024/
+    spec: cole2024
+    rights: {license: CC-BY-4.0, ai_tools: allowed}
+    credit: "Method: Cole, Connolly, Ghetiya, Sendi, Kashlan, Eggers & Gross (2024), J Neural Eng 21:046054, doi:10.1088/1741-2552/ad6cf3 (CC BY 4.0). Our implementation, written from the paper and its supplement; adapters/cole2024.py has its subject model and scores."
+
+  - id: code.cole2024
+    name: Cole et al. SAFE-OPT code and data (the authors' GitHub repository)
+    kind: code
+    mode: excluded
+    license: unknown
+    source: https://github.com/ericrcole/SafeOpt
+    credit: Cole et al.
+    until: we reach the code stage for this paper and its license has been checked
+    note: "Not opened. The address is the one the paper prints."
+
   - id: code.modeldb247310
     name: Grado et al. ModelDB code (model 247310)
     kind: code
