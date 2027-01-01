@@ -364,6 +364,54 @@ components:
     spec: mirkhani2025
     rights: {license: CC-BY-4.0, ai_tools: allowed}
 
+  - id: plant.west2022
+    name: Nine-population cortico-basal ganglia-thalamic neural mass model (West et al. 2022)
+    kind: plant
+    mode: own
+    license: Apache-2.0
+    credit: "Model: West, Magill, Sharott, Litvak, Farmer & Cagnan (2022), PLOS Comput Biol 18:e1009887 (CC BY 4.0). Our implementation, written from the paper and its supplement."
+    path: plants/parkinsons/west2022/
+    spec: west2022
+    rights: {license: CC-BY-4.0, ai_tools: allowed}
+
+  - id: controller.west2022
+    name: Phase-locked sinusoidal stimulation during beta bursts (West et al. 2022)
+    kind: controller
+    mode: own
+    license: Apache-2.0
+    credit: "Method: West, Magill, Sharott, Litvak, Farmer & Cagnan (2022), PLOS Comput Biol 18:e1009887 (CC BY 4.0). Our implementation, written from the paper; adapters/west2022_panels.py runs its protocols."
+    path: controllers/parkinsons/west2022/
+    spec: west2022
+    rights: {license: CC-BY-4.0, ai_tools: allowed}
+
+  - id: code.west2022
+    name: West et al. 2022 model code (Zenodo record 5971846)
+    kind: code
+    mode: excluded
+    license: unknown
+    source: https://doi.org/10.5281/zenodo.5971846
+    credit: West and co-authors
+    until: we reach the code stage for this paper and its license has been checked
+    note: "Not opened."
+
+  - id: paper.west2021
+    name: "West et al. 2021 (NeuroImage 236:118020; the same group's fitting method and an earlier version of the model)"
+    kind: paper
+    mode: reference
+    license: CC-BY-4.0
+    source: https://pmc.ncbi.nlm.nih.gov/articles/PMC8270890/
+    credit: "West and co-authors (2021)"
+    note: "CC BY 4.0 (checked from metadata before opening). Read for facts only: where the fit of the sigmoid slopes starts. No value from it is in the code."
+
+  - id: paper.vanwijk2018
+    name: "van Wijk et al. 2018 (NeuroImage 181:818; a related model of the same circuit)"
+    kind: paper
+    mode: reference
+    license: CC-BY-4.0
+    source: https://pmc.ncbi.nlm.nih.gov/articles/PMC7343527/
+    credit: "van Wijk and co-authors (2018)"
+    note: "CC BY 4.0 (checked from metadata before opening). Read for facts only: its sigmoid is centred on zero. No value from it is in the code."
+
   - id: paper.so2012
     name: So, Kent & Grill 2012 (cited by the plant for synapse conventions)
     kind: paper

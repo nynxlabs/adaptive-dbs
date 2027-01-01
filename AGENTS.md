@@ -150,6 +150,7 @@ tuning are never used for the final result. We've used these up:
 | Wilson & Moehlis 2015 | shares per cluster; 0–9 for building | 0–12 |
 | Dastin-van Rijn & Widge 2025 | the search and the variance test; 26122 for exploring, the rest for tests and timing | 0–9, 12, 101, 26122 |
 | Lindahl & Hellgren Kotaleski 2016 | the whole network, striatal inhibition, action trials; 9000 and up for short trials and the second simulator | 501–503, 9000, 9101–9103, 9400–9402 |
+| West et al. 2022 | the search for missing values; the phase estimate; the rest for tests of our code | 0; 10–14; 1–3, 5, 99, 1000 |
 
 **6. Report what happened.** A failed gate, a null result or a rebuild that doesn't match its paper
 is a result: report it as clearly as a success, with the seeds and settings. Never loosen a

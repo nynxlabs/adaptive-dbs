@@ -276,6 +276,19 @@ The average activity of nine groups of cells. A good first one:
 | --- | --- | --- |
 | [Grado et al. 2018](../controllers/parkinsons/grado2018/README.md) | learns good settings by trying them; our first scores are on its page | being checked |
 
+### West et al. 2022
+
+The average activity of nine groups of cells: four in the motor cortex, and one each in the striatum, GPe, STN, GPi and thalamus,
+fitted by the paper to recordings from rats. Small enough for a laptop. We're still looking for two of its values, so you have to
+choose them yourself.
+
+- [The circuit](../plants/parkinsons/west2022/README.md): **being checked**. It passes 2 of our 24 checks, and 19 of them wait for
+  those two values ([scores so far](../plants/parkinsons/west2022/README.md#scores-so-far)).
+
+| Runs on it | What it does | State |
+| --- | --- | --- |
+| [West et al. 2022](../controllers/parkinsons/west2022/README.md) | reads the STN's beta, and when it gets strong, stimulates the cortex with a sine wave at a chosen point in the rhythm's cycle | being checked |
+
 ### Wilson & Moehlis 2015
 
 One thousand identical spiking cells of one of two kinds (one from the thalamus), with some noise, under regular DBS pulses. The

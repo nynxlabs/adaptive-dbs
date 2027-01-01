@@ -27,6 +27,7 @@ your plant, or only your numbers.
 | `zimet2025_panels.py` | the pawtrace panel entries for Zimet et al. 2025: neuron pairs, large beta, and the population under event-based stimulation |
 | `moehlis2026_panels.py` | the pawtrace panel entries for Moehlis et al. 2026: neuron pairs with and without charge balance, and even and uneven populations under event-triggered stimulation |
 | `wilson2015_panels.py` | the pawtrace panel entries for Wilson & Moehlis 2015: the two neurons' rates, the number of clusters, the sign of the Lyapunov exponent, and the share of noisy neurons in each cluster |
+| `west2022_panels.py` | the pawtrace panel entries for West et al. 2022: the search for the two values we didn't find, the on-line phase estimate, and three sets that haven't been run yet (network states, stimulation at 12 phases, recovery of other states) |
 | `mirkhani2025_panels.py` | the pawtrace panel entries for Mirkhani et al. 2025: phase-locked blocks on each rat's fit and over a sweep of the coupling, and the fitted networks without pulses |
 | `tse2026_panels.py` | the pawtrace panel entries for Tse, Ermentrout & Rubin 2026: the rate model with and without the STN over drive, strength and delay, and single cells locked to periodic inhibition. The paper's spiking network isn't included |
 | `ortone2023_panels.py` | the pawtrace panel entries for Ortone et al. 2023: firing rates of the full network, the helper populations of its two-loop version, and the beta protocols, which haven't been run yet |
