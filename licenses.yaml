@@ -463,6 +463,17 @@ components:
     spec: west2022
     rights: {license: CC-BY-4.0, ai_tools: allowed}
 
+  - id: plant.corbit2016
+    name: Parts of a GPe-striatum network, not a whole circuit (Corbit et al. 2016)
+    kind: plant
+    mode: own
+    license: Apache-2.0
+    credit: "Model and measures: Corbit, Whalen, Zitelli, Crilly, Rubin & Gittis (2016), J Neurosci 36:5556, doi:10.1523/JNEUROSCI.0339-16.2016 (CC BY-NC-SA 4.0). Our implementation of parts of it."
+    note: "Facts only, written in our own words: none of the paper's text or figures is here."
+    path: plants/parkinsons/corbit2016/
+    spec: corbit2016
+    rights: {license: CC-BY-NC-SA-4.0, ai_tools: allowed}
+
   - id: plant.wang2026
     name: Parts of a cortex-basal ganglia-thalamus-PPN network, not a whole circuit (Wang et al. 2026)
     kind: plant
