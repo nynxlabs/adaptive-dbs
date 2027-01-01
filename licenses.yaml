@@ -1125,6 +1125,16 @@ components:
     rights: {license: CC-BY-4.0, ai_tools: allowed}
     credit: "Method: Mohammed, Bayford & Demosthenous (2020), Front Neurosci 14:499, doi:10.3389/fnins.2020.00499 (CC BY 4.0). Our implementation of parts of it, written from the paper; the two rule tables are its Tables 1 and 2, retyped."
 
+  - id: controller.siddique2023
+    name: Parts of a detector that tells healthy from parkinsonian spike times (Siddique, Zhang & An 2023), not a working detector
+    kind: controller
+    mode: own
+    license: Apache-2.0
+    path: controllers/parkinsons/siddique2023/
+    spec: siddique2023
+    rights: {license: CC-BY-4.0, ai_tools: allowed}
+    credit: "Method: Siddique, Zhang & An (2023), Front Comput Neurosci 17:1274575, doi:10.3389/fncom.2023.1274575 (CC BY 4.0). Our implementation of parts of it, written from the paper."
+
   - id: data.pesd
     name: PESD, Parkinson's Electrophysiological Signal Dataset (Brain-Inspired AI Lab, Michigan Tech)
     kind: data
