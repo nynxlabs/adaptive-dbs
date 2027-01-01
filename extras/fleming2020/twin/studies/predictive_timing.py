@@ -265,11 +265,14 @@ def write(path, obj):
     os.replace(path + ".tmp", path)
 
 
-def advance(loop, plan, rec, k0, stop, save):
-    """Play ``plan`` from call k0 on into ``rec``. ``stop(k)``: save and leave after call k. True once all is played."""
+def advance(loop, plan, rec, k0, stop, save, policy=None):
+    """Play ``plan`` from call k0 on into ``rec``. ``stop(k)``: save and leave after call k. True once all is played.
+    ``policy`` fills in the plan's NaN rows from what it has observed, and records its own series."""
     n = plan.shape[1]
     for k in range(k0, n):
-        obs = loop.step(plan[:, k])
+        obs = loop.step(plan[:, k] if policy is None else policy.act(k, plan[:, k], rec))
+        if policy is not None:
+            policy.observe(obs["lfp"])
         rec["amp"][:, k], rec["beta_end"][:, k] = obs["amplitude"], obs["beta"]
         why = stop(k) if k < n - 1 else None
         if why:
@@ -279,8 +282,14 @@ def advance(loop, plan, rec, k0, stop, save):
     return True
 
 
-def run(a, copies=None, name="predictive_timing", runner=__file__):
-    """Play ``copies`` (as from ``copies_of``) and save them. ``name``, ``runner``: the study and its script."""
+def shipped_drive(seed, end):
+    """(times_ms, values_nA) of the seed's shipped burst signal."""
+    return sig.burst_schedule(sig.burst_signal(seed), bw.HIGH_NA, end)
+
+
+def run(a, copies=None, name="predictive_timing", runner=__file__, drive=shipped_drive, policy=None):
+    """Play ``copies`` (as from ``copies_of``) and save them. ``name``, ``runner``: the study and its script.
+    ``drive(seed, end_ms)``: the cortical drive. ``policy``: a controller for the plan's NaN rows (``onoff_low_power.Policy``)."""
     import jax
     import jax.numpy as jnp
     jax.config.update("jax_enable_x64", True)
@@ -294,16 +303,18 @@ def run(a, copies=None, name="predictive_timing", runner=__file__):
         return
     if bw.low_disk(a):
         raise SystemExit("refusing to start: under %g GB free" % a.min_free_gb)
-    schedules = [sig.burst_schedule(sig.burst_signal(s), bw.HIGH_NA, end_ms(n)) for _, s in labels]
+    schedules = [drive(s, end_ms(n)) for _, s in labels]
     a.root = ROOT
     key = bw.run_key(a, [], [], jax)
     key["plan_sha256"] = hashlib.sha256(plan.tobytes()).hexdigest()
     code = b"".join(open(p, "rb").read() for p in sorted({os.path.abspath(__file__), os.path.abspath(sig.__file__), os.path.abspath(runner)}))
     key["runner_sha256"] = hashlib.sha256(code).hexdigest()
+    key["drive_sha256"] = hashlib.sha256(b"".join(np.asarray(x, float).tobytes() for s in schedules for x in s)).hexdigest()
+    key["policy"] = None if policy is None else policy.describe()
     store = pck.for_run(default_root=os.path.join(a.out, "checkpoints"), every_s=a.checkpoint_every_s, keep=2)
     lane = store.lane(name, key=key)
     ck, code0 = lane.latest(), bw.code_state(ROOT)
-    rec = {m: np.zeros((B, n)) for m in REC}
+    rec = {m: np.zeros((B, n)) for m in REC + (() if policy is None else policy.RECORDS)}
     t0, k0, wall0, resumed, steps = time.time(), 0, 0.0, [], []
     if ck is None:
         ss = batch.Twin(batch.seed_keys([1000 + s for s in seeds]), prec)
@@ -315,7 +326,9 @@ def run(a, copies=None, name="predictive_timing", runner=__file__):
         tw.bias = jnp.asarray(np.full(B, bw.HIGH_NA), prec["input"])
         tw.set_bias_schedule(schedules)
         loop = batch.ClosedLoop(tw, bw.SS_MS)
-        loop.start()
+        first = loop.start()
+        if policy is not None:
+            policy.observe(first["lfp"])
         print("first call after %.0f s" % (time.time() - t0), flush=True)
     else:
         s_ = ck.read_json("runner.json")
@@ -323,8 +336,10 @@ def run(a, copies=None, name="predictive_timing", runner=__file__):
         tw.set_bias_schedule(schedules)
         loop = ckpt.load_loop(tw, ck.path, s_["loop"])
         with np.load(ck.file("runner.npz")) as z:
-            for m in REC:
+            for m in rec:
                 rec[m][:, :ck.step + 1] = z[m]
+            if policy is not None:
+                policy.restore({m[7:]: z[m] for m in z.files if m.startswith("policy_")})
         k0, wall0, resumed = ck.step + 1, s_["wall_s"], s_["resumed"] + [ck.step]
         steps = s_["steps_s"]
         lane.resumed(ck)
@@ -343,17 +358,19 @@ def run(a, copies=None, name="predictive_timing", runner=__file__):
         with lane.save(k) as folder:
             s_ = dict(k=k, steps_s=steps + np.diff(clock).tolist(), wall_s=time.time() - t0 + wall0, resumed=resumed, twin=ckpt.save_twin(tw, folder),
                       loop=ckpt.save_loop(loop, folder))
-            np.savez(os.path.join(folder, "runner.npz"), **{m: v[:, :k + 1] for m, v in rec.items()})
+            np.savez(os.path.join(folder, "runner.npz"), **{m: v[:, :k + 1] for m, v in rec.items()},
+                     **({} if policy is None else {"policy_" + m: v for m, v in policy.state().items()}))
             with open(os.path.join(folder, "runner.json"), "w") as fh:
                 json.dump(s_, fh)
 
-    if not advance(loop, plan, rec, k0, stop, save):
+    if not advance(loop, plan, rec, k0, stop, save, policy):
         lane.close()
         print("stopped; the same command goes on", flush=True)
         sys.exit(ckpt.EXIT_CHECKPOINTED)
     os.makedirs(a.out, exist_ok=True)
     tmp = os.path.join(a.out, "table.tmp.npz")
-    np.savez_compressed(tmp, labels=np.array(["%s/%d" % c for c in labels]), planned=plan, **rec)
+    np.savez_compressed(tmp, labels=np.array(["%s/%d" % c for c in labels]), planned=plan, **rec,
+                        **({} if policy is None else policy.extras()))
     os.replace(tmp, os.path.join(a.out, "table.npz"))
     write(os.path.join(a.out, "table.json"), dict(
         kind=name.replace("_", "-"), seeds=seeds, duration_s=a.duration_s, dtype=a.dtype, **code0,

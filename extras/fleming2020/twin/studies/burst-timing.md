@@ -72,7 +72,7 @@ those two first, and the intervals are over the ten signals.
 | blind − constant | +14.4 [11.7, 17.2] | +16.5 | +6.6 |
 
 **That's a win by the rule.** Two things go with it. The blind rhythm alone gets 14.4 of the 24.7 points, so most of the lead over the constant comes from pulsing, not from timing. And 0.6 s was the shortest period we tried, so a
-faster rhythm might do better. (We later tried 0.2 to 0.4 s in another study, and they did no better.)
+faster rhythm might do better. (We later tried 0.2 to 0.4 s in [another study](onoff-low-power.md), and they did no better.)
 
 ## In the original model
 
@@ -110,7 +110,7 @@ written before the rerun. Every stored reading came back exactly.
 
 ## Limits
 
-- The pulses are told when bursts start and stop. Nothing here shows that a controller would get these leads.
+- The pulses are told when bursts start and stop. Nothing here shows that a controller would get these leads. [The one we tried](onoff-low-power.md) didn't beat the blind rhythm.
 - One network, ten burst signals, gaps always 0.3 s. The intervals cover other starting states, not other circuits or people.
 - Two peaks, one ramp speed. The answer changed with the peak, so it may change with other settings.
 - The circuit has no side effects, and its striatal input stops 22 s into each run. On time against late, the constant and the blind rhythm comes out on the same side before and after.

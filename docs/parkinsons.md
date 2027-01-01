@@ -108,6 +108,7 @@ Little's and Bronte-Stewart's rules come from studies in people, so there's no s
 we hold them against constant stimulation of the same power. We ran a third rule there too. It isn't published yet, so that comparison isn't complete. When beta changes slowly, the answer depends on which beta is counted.
 
 In [another study of our own](../extras/fleming2020/twin/studies/burst-timing.md) we asked whether it matters when the pulses come, if beta comes in bursts. It can, but the answer depends on how strong the pulses are and on which beta is counted.
+A simple on-off controller that had to [find the bursts by itself](../extras/fleming2020/twin/studies/onoff-low-power.md) wasn't 3 points better than a rhythm that never looks at beta, the margin we'd asked for.
 
 [Studies on the GPU version](../extras/fleming2020/twin/studies/README.md) have their own table.
 
