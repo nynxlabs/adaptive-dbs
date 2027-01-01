@@ -1,0 +1,7 @@
+[
+ {"name": "first-pass", "controllers": {"s1": ["p7"]}, "scenarios": ["s1"],
+  "why": "the run check: these copies must repeat the 16-seed sweep's control bit for bit; the other control cells come from that sweep"},
+ {"name": "p_on_error", "set": {"law": "error"}, "scenarios": ["s1", "s2"],
+  "controllers": {"s1": ["p7", "p26"], "s2": ["p10", "p40"]},
+  "why": "mu = theta x normalized error, the proportional law of Fleming, Dunn & Lowery 2020, at the printed gains"}
+]

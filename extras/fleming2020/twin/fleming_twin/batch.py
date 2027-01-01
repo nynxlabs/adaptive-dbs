@@ -325,11 +325,13 @@ class ClosedLoop:
     By default only the LFP the next call's beta window needs is kept on the host (and the spike bins
     from then on), so long runs don't grow; ``keep_extra`` keeps that many more samples, and
     ``keep_all=True`` keeps the whole run (``twin.lfp`` / ``twin.spk``, for analysis).
-    Amplitudes are clipped to the script's 0..3 mA.
+    Amplitudes are clipped to the script's 0..3 mA (``amp_max_mA``: a number or one per copy, for
+    sensitivity runs above it; the twin was checked against NEURON inside 0..3 mA only).
     """
 
-    def __init__(self, twin: Twin, ss_ms=6000.0, keep_extra=0, keep_all=False):
+    def __init__(self, twin: Twin, ss_ms=6000.0, keep_extra=0, keep_all=False, amp_max_mA=AMP_MAX_MA):
         self.twin = twin
+        self.amp_max_mA = amp_max_mA
         self.train = dbs.PulseTrain(ss_ms, DT)
         self.ss_steps = int(round(ss_ms / DT))
         self.j_ss = self.ss_steps // LFP_EVERY
@@ -369,7 +371,7 @@ class ClosedLoop:
 
     def step(self, amplitudes_mA):
         tw, k = self.twin, self.k
-        amp = np.clip(np.asarray(amplitudes_mA, float), 0.0, AMP_MAX_MA)
+        amp = np.clip(np.asarray(amplitudes_mA, float), 0.0, self.amp_max_mA)
         assert amp.shape == (tw.B,)
         n0, n1 = self.train.call_step(k), self.train.call_step(k + 1)
         assert tw.n == n0

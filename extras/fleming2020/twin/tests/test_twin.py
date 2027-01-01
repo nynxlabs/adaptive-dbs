@@ -306,6 +306,26 @@ def test_closed_loop_bounded_memory_gives_the_same_run():
 
 
 @needs_upstream
+@pytest.mark.skipif(not GPU, reason="2 s of network time: GPU only")
+def test_amplitude_bound_per_copy_leaves_default_copies_alone():
+    """``amp_max_mA`` (sensitivity runs above the script's 3 mA) is per copy: a copy left at 3 mA runs bit
+    for bit as in a default loop, the raised copy gets its full amplitude and another trajectory."""
+    keys = batch.seed_keys([3, 3])
+    obs = []
+    for top in (None, np.array([3.0, 10.0])):
+        loop = batch.ClosedLoop(batch.Twin(keys, jnp.float32), ss_ms=0.0, **({} if top is None else {"amp_max_mA": top}))
+        o = [loop.start()]
+        for amp in (0.0, 5.0, 5.0, 1.0):
+            o.append(loop.step(np.full(2, amp)))
+        obs.append(o)
+    a, b = obs
+    assert a[2]["amplitude"].tolist() == [3.0, 3.0] and b[2]["amplitude"].tolist() == [3.0, 5.0]
+    for x, y in zip(a, b):
+        assert np.array_equal(x["beta"][0], y["beta"][0]) and np.array_equal(x["lfp"][0], y["lfp"][0])
+    assert np.isfinite(b[-1]["lfp"]).all() and not np.array_equal(b[-1]["lfp"][0], b[-1]["lfp"][1])
+
+
+@needs_upstream
 @pytest.mark.skipif(not GPU, reason="300 ms of network time: GPU only")
 def test_copies_from_a_steady_state_get_no_membrane_noise():
     """As in the authors' code as run (ledger port.no_membrane_noise_after_restore): copies of one

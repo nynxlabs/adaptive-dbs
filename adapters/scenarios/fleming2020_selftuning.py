@@ -695,7 +695,7 @@ TABLE2_DEFAULTS: dict[str, Any] = {
     "error": "relative", "rectify": "half-wave",
     "impedance_mode": "voltage", "z0_kohm": Z0_KOHM,
     "mse_variant": "relative_signed", "power_reading": "pulse",
-    "signal": "beta_arv", "signal_units": "uV", "amplitude_units": "mA", "read": "latest",
+    "signal": "beta_arv", "signal_units": "mV", "amplitude_units": "mA", "read": "latest",
     "to_uV": None, "signal_map": {},
     "time_scale": 1.0, "run_dir": "runs/fleming2020selftuning", "run_missing": True,
     # checkpoints (pawtrace.checkpoint): where a stopped run resumes from. Under `pawtrace run`
@@ -717,6 +717,8 @@ def make_controller(label: str, scenario: Scenario, config: Mapping[str, Any]) -
               amplitude_range_mA=tuple(cfg["amplitude_range_mA"]),
               amplitude_units=cfg["amplitude_units"], error=cfg["error"], rectify=cfg["rectify"],
               integrator=cfg["integrator"])
+    if cfg.get("law", "gain") != "gain":   # the controller's sensitivity switch, off unless a config names it
+        kw["law"] = cfg["law"]
     if label == "self_tuning":
         return SelfTuningController.self_tuning(scenario.target_uV, theta0=cfg["theta0"], label=label, **kw)
     if label == "off":

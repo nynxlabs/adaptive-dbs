@@ -121,3 +121,25 @@ def test_describe_is_plain_data():
 
     d = SelfTuningController.self_tuning(((0.0, 10.0), (10.0, 0.2))).describe()
     assert json.loads(json.dumps(d))["target_uV"] == [[0.0, 10.0], [10.0, 0.2]]
+
+
+# -- the sensitivity switch (off by default)
+
+
+def test_default_controller_is_unchanged_by_the_switch():
+    xs = np.abs(np.random.default_rng(0).normal(0.15, 0.08, 500))
+    for make in (SelfTuningController.self_tuning, lambda t, **k: SelfTuningController.proportional(10.0, t, **k)):
+        c = make(0.1)
+        theta = c.theta0
+        for x, (mu, st) in zip(xs, run(c, xs)):
+            assert mu == min(max(theta * x, 0.0), 3.0) and st.mu_raw_mA == theta * x   # exact, not approx
+            if c.mode == "self_tuning":
+                theta = c.advance(theta, max((x - 0.1) / 0.1, 0.0), 0.02)
+        assert "law" not in c.describe()
+
+
+def test_error_law_is_gain_times_the_normalized_error():
+    c = SelfTuningController.proportional(5.0, 0.1, law="error")
+    assert [mu for mu, _ in run(c, [0.05, 0.12, 0.2, 9.0])] == pytest.approx([0.0, 1.0, 3.0, 3.0])
+    with pytest.raises(ValueError):
+        SelfTuningController.self_tuning(0.1, law="error")

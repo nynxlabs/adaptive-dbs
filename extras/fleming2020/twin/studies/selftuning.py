@@ -58,13 +58,14 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 SS_MS = 6000.0
 HIGH_NA = 0.245
 PERIOD_S = 0.02
+AMP_MAX_MA = 3.0  # the delivered current's bound (the script's); --set amp_max_mA moves it for a variant
 FREQ_HZ, PW_MS = 130.0, 0.06
 OFF_FROM = {"s3": "s1"}
 FIRST_PASS = "first-pass"
 # --set keys: the controller's (passed to make_controller over {"to_uV": 1000}) and the runner's own.
 CONTROLLER_KEYS = {"tau_theta_s", "sigma", "theta0", "control_period_s", "integrator", "amplitude_range_mA",
-                   "error", "rectify", "read", "to_uV", "signal_units", "amplitude_units"}
-RUNNER_KEYS = {"impedance_mode", "z0_kohm", "high_nA", "control_period_s", "read", "settle_s"}
+                   "error", "rectify", "read", "to_uV", "signal_units", "amplitude_units", "law"}
+RUNNER_KEYS = {"impedance_mode", "z0_kohm", "high_nA", "control_period_s", "read", "settle_s", "amp_max_mA"}
 
 
 DTYPES = ("f32", "f64", "f64+cableds")
@@ -182,6 +183,9 @@ def check_set(name, sets):
     settle = sets.get("settle_s", 0.0)
     if not isinstance(settle, (int, float)) or settle < 0 or abs(settle / PERIOD_S - round(settle / PERIOD_S)) > 1e-9:
         raise SystemExit("variant %s: settle_s is extra DBS-off time at the first drive level, >= 0, whole 20 ms" % name)
+    top = sets.get("amp_max_mA", AMP_MAX_MA)
+    if not isinstance(top, (int, float)) or top <= 0:
+        raise SystemExit("variant %s: amp_max_mA is the delivered current's upper bound, > 0" % name)
     m = sets.get("control_period_s", PERIOD_S) / PERIOD_S
     if abs(m - round(m)) > 1e-9 or round(m) < 1:
         raise SystemExit("variant %s: control_period_s must be a whole number of 20 ms calls" % name)
@@ -344,6 +348,8 @@ def run(a):
     every = np.array([int(round(sets.get("control_period_s", PERIOD_S) / PERIOD_S)) for _, sets in vsets])
     mean_read = [sets.get("read", "latest") == "mean" for _, sets in vsets]
 
+    amp_max = np.array([float(sets.get("amp_max_mA", AMP_MAX_MA)) for _, sets in vsets])
+
     def drive_bias(t):
         return np.array([hi if level_at(sc, t) == "high" else low for sc, (_, low, _, _), hi in zip(scs, labels, high)])
 
@@ -377,6 +383,7 @@ def run(a):
         k0, wall0, resumed = ck.step + 1, st["wall_s"], st["resumed"] + [ck.step]
         lane.resumed(ck)
         print("resumed after call %d of %d from checkpoint %s (%.0f s wall before)" % (ck.step, n, ck.id, wall0), flush=True)
+    loop.amp_max_mA = amp_max
     if lane is not None:  # from here on a stop request waits for the next call's checkpoint
         stop = ckpt.StopRequest().install()
     for k in range(k0, n):
@@ -393,7 +400,7 @@ def run(a):
             mus[i] = float(c.act(o).amplitude)
             rec["theta"][i, k] = c.last.theta
         z = np.array([sc.impedance_at(t) for sc in scs])
-        amp = np.clip(np.where(current, mus, mus * z0 / z), 0.0, 3.0)
+        amp = np.clip(np.where(current, mus, mus * z0 / z), 0.0, amp_max)
         b = drive_bias(t)
         tw.bias = jnp.asarray(b, dtype)
         obs = loop.step(amp)

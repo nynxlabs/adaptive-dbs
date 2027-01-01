@@ -94,6 +94,9 @@ rewrote it for graphics cards.
 | [Biswas & An 2024](../controllers/parkinsons/biswas2024/README.md) | a simple artificial neuron that fires when beta is high | being checked |
 | [Fleming, Orłowski, Lowery & Chaillet 2020](../controllers/parkinsons/fleming2020selftuning/README.md) | stimulates in proportion to beta, and tunes itself | being checked |
 
+The self-tuning controller passes all 13 of our checks, which compare the order of the controllers in the paper's Table 2.
+Five of its ten errors are within half to double the printed value ([results so far](../controllers/parkinsons/fleming2020selftuning/README.md#where-it-stands)).
+
 [Studies on the GPU version](../extras/fleming2020/twin/studies/README.md) have their own table.
 
 ### Kromer, Bokil & Tass 2023

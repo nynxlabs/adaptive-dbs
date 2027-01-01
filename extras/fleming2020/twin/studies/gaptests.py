@@ -9,8 +9,8 @@
         --out twin/runs/table2-f64-gaptests/reruns [--json DIR/reruns.json] > DIR/reruns.txt
 
 ``rescore`` (G1-G3) re-scores the stored first-pass copies under other readings of the measures;
-``reruns`` (G4-G10) scores the variant chunks ``selftuning.py run --variants`` wrote, each copy
-paired with the in-batch first-pass control copy of the same scenario, controller and seed
+``reruns`` (G4-G11, the P law and the limit) scores the variant chunks ``selftuning.py run --variants``
+wrote, each copy paired with the in-batch first-pass control copy of the same scenario, controller and seed
 (amendment of dec 15 2026). Both apply the
 pre-registered rule: a reading *matters* for a Table 2 number when the mean over seeds of
 (variant - first pass) exceeds that number's first-pass seed sd (16 seeds, ``FIRST_SD``); it is
@@ -43,7 +43,6 @@ PAPER = {"mse": rs.PAPER_MSE,
          "power": {("s1", "self_tuning"): 11.0, ("s1", "p7"): 6.9, ("s1", "p10"): 9.3, ("s1", "p26"): 28.2,
                    ("s2", "self_tuning"): 17.9, ("s2", "p10"): 6.6, ("s2", "p40"): 34.8,
                    ("s3", "self_tuning"): 11.2, ("s3", "p10"): 6.2, ("s3", "p40"): 27.7}}
-PAPER_S1_ST_TEXT = 17.9   # §3.2.2.1's 82.1 % reduction (ledger audit.s1_selftuning_mse)
 # The pre-registered "matters" thresholds: first-pass seed sd, 16 seeds (scores/table2.json).
 FIRST_SD = {"mse": {("s1", "self_tuning"): 0.89, ("s1", "p7"): 2.02, ("s1", "p10"): 2.04, ("s1", "p26"): 2.04,
                     ("s2", "self_tuning"): 1.19, ("s2", "p10"): 2.30, ("s2", "p40"): 1.03,
@@ -103,11 +102,11 @@ def breakpoints(fs, sid, n):
 # ---------------------------------------------------------------- the rule
 
 
-def judge(kind, cell, fp_seed, var_seed, paper=None):
+def judge(kind, cell, fp_seed, var_seed):
     """Pre-registered comparison of one reading against the first pass on one Table 2 number."""
     fp, var = np.asarray(fp_seed, float), np.asarray(var_seed, float)
     d = var - fp
-    paper = PAPER[kind][cell] if paper is None else paper
+    paper = PAPER[kind][cell]
     fm, vm = float(fp.mean()), float(var.mean())
     lf = abs(math.log(fm / paper)) if fm > 0 else math.inf
     lv = abs(math.log(vm / paper)) if vm > 0 else math.inf
@@ -241,7 +240,6 @@ def rescore(a):
 
     # G2 error form
     res = defaultdict(list)
-    st_text = []
     for c in CELLS:
         sid, ctrl = c
         var = defaultdict(list)
@@ -253,16 +251,8 @@ def rescore(a):
             var["start_of_step"].append(100 * rel_mse(r["x1_in"], tgt_start[sid]) / rel_mse(o["x1_in"], tgt_start[sid]))
         for name, vals in var.items():
             res[name].append(judge("mse", c, fp_mse[c], vals))
-            if c == ("s1", "self_tuning"):
-                j = judge("mse", c, fp_mse[c], vals, paper=PAPER_S1_ST_TEXT)
-                st_text.append("  s1 ST against the text's 17.9: %-18s %6.2f (closer than first pass %.2f: %s)" % (
-                    name, j["variant"], j["first"], "yes" if j["closer"] else "no"))
-    j = judge("mse", ("s1", "self_tuning"), fp_mse[("s1", "self_tuning")], fp_mse[("s1", "self_tuning")],
-              paper=PAPER_S1_ST_TEXT)
-    st_text.insert(0, "  s1 ST first pass %.2f: |log| to 7.9 = %.2f, to 17.9 = %.2f" % (
-        j["first"], abs(math.log(j["first"] / 7.9)), j["log_first"]))
     out["G2"] = print_question("G2 error form in the MSE (first pass: relative signed, end-of-step ARV)",
-                               dict(res), extra=st_text)
+                               dict(res))
 
     # G3 DBS-off reference (signed relative error throughout)
     res = defaultdict(list)
@@ -332,7 +322,8 @@ def load_variant_copies(out):
 
 QUESTION_OF = {"st_fullwave": "G4", "st_theta0_10": "G5", "st_theta0_40": "G5", "st_euler": "G6",
                "st_abs_error": "G7", "period_100ms": "G8", "period_100ms_mean": "G8",
-               "s3_current_mode": "G9", "high_26pps": "G10", "s2_settle6": "G11"}
+               "s3_current_mode": "G9", "high_26pps": "G10", "s2_settle6": "G11",
+               "p_on_error": "p_law", "no_limit": "limit"}
 TITLES = {"G4": "G4 rectification in (9b) (first pass: half-wave)",
           "G5": "G5 theta(0) (first pass: 0)",
           "G6": "G6 theta integrator (first pass: exact)",
@@ -340,7 +331,9 @@ TITLES = {"G4": "G4 rectification in (9b) (first pass: half-wave)",
           "G8": "G8 controller timing (first pass: a call every 20 ms, newest ARV)",
           "G9": "G9 scenario 3 impedance (first pass: voltage control)",
           "G10": "G10 high drive (first pass: the authors' default bias, 0.245 nA)",
-          "G11": "G11 scenario 2's settling at low drive before t = 0 (first pass: 2.02 s after a 6 s high-drive steady state)"}
+          "G11": "G11 scenario 2's settling at low drive before t = 0 (first pass: 2.02 s after a 6 s high-drive steady state)",
+          "p_law": "the fixed-gain law (first pass: theta x1; the reading: theta e, the cited paper's P law)",
+          "limit": "the 3 mA limit on mu and on the delivered current (first pass: both; the reading: neither)"}
 
 
 DRIVE_KEYS = {"high_nA", "settle_s"}   # settings that change the drive or its timing, so the DBS-off run too
@@ -376,6 +369,43 @@ def chunk_variants(out, variants_files):
     return want, dtype
 
 
+def control_from(a, var, dtype):
+    """Fill ``var`` with the first-pass control copies of an earlier variants run (``--control``) for the
+    cells this one didn't rerun: same twin model, same precision, and a copy doesn't depend on its batch
+    (``parity/batch_identity.py``). The copies both runs hold are compared bit for bit and the result
+    printed: the check that the two runs are one code."""
+    old = load_variant_copies(a.control)
+    dtypes = set()
+    for path in glob.glob(os.path.join(a.control, "**", "table.json"), recursive=True):
+        with open(path) as fh:
+            dtypes.add(json.load(fh).get("dtype"))
+    if dtypes != {dtype}:
+        raise SystemExit("--control %s ran in %s, these chunks in %s" % (a.control, sorted(map(str, dtypes)), dtype))
+    both = [k for k in var if k[0] == st.FIRST_PASS and k in old]
+    n = min(c["beta"].size for c in var.values())
+    same = sum(np.array_equal(var[k]["beta"][:n], old[k]["beta"][:n])
+               and np.array_equal(var[k]["amp"][:n], old[k]["amp"][:n]) for k in both)
+    added = 0
+    for k, c in old.items():
+        if k[0] == st.FIRST_PASS and k not in var:
+            var[k] = c
+            added += 1
+    check = dict(control=os.path.abspath(a.control), added=added, compared=len(both), identical=same)
+    print("control: %d first-pass copies from %s; run check on the %d copies in both: %d identical bit for bit%s" % (
+        added, a.control, len(both), same, "" if both and same == len(both) else "  <-- NOT THE SAME CODE: report it"))
+    return check
+
+
+def diverged_cells(var):
+    """{(variant, scenario, controller): [seeds]} of the copies holding a non-finite value. A NaN would pass
+    through ``judge`` as "doesn't matter", so such a cell is reported as diverged and never scored."""
+    bad = defaultdict(list)
+    for (v, sid, _, ctrl, s), c in sorted(var.items(), key=str):
+        if not all(np.isfinite(c[k]).all() for k in ("beta", "amp", "x1_in", "mu_stored")):
+            bad[(v, sid, ctrl)].append(s)
+    return dict(bad)
+
+
 def reruns(a):
     """Each variant copy is paired with the in-batch first-pass control copy of the same scenario,
     controller and seed (same code, same batch; amendment of dec 15 2026, README § Gap tests). The
@@ -388,6 +418,13 @@ def reruns(a):
     if not var:
         raise SystemExit("no variant chunks under %s" % a.out)
     sets, dtype = chunk_variants(a.out, a.variants)
+    this_run = set(var)
+    run_check = control_from(a, var, dtype) if a.control else None
+    bad = diverged_cells(var)
+    for (v, sid, ctrl), ss in bad.items():
+        print("DIVERGED (non-finite), not scored: %s %s %s, seeds %s" % (v, sid, ctrl, ss))
+    if any(v == st.FIRST_PASS or ctrl == "off" for v, _, ctrl in bad):
+        raise SystemExit("a control or DBS-off copy is non-finite: nothing can be scored")
     lows = {k[2] for k in var if k[2] is not None}
     if len(lows) > 1:
         raise SystemExit("variant chunks hold several low drive levels %s; reruns scores one" % sorted(lows))
@@ -438,6 +475,8 @@ def reruns(a):
         drive = bool(DRIVE_KEYS & set(sets.get(v, {})))
         for c in CELLS:
             sid, ctrl = c
+            if (v, sid, ctrl) in bad:
+                continue
             have = [s for s in seeds if any(k[0] == v and k[1] == sid and k[3] == ctrl and k[4] == s for k in var)]
             if not have:
                 continue
@@ -464,14 +503,15 @@ def reruns(a):
             groups[q][v].append(judge("power", c, fpp, vp))
     out = {}
     for q in sorted(groups, key=lambda q: (len(q), q)):
-        out[q] = print_question(TITLES.get(q, q) + " [paired by seed with the in-batch first-pass control]",
+        out[q] = print_question(TITLES.get(q, q) + " [paired by seed with the %s first-pass control]" % (
+            "in-batch" if not a.control else "earlier run's"),
                                 dict(groups[q]))
     # every copy's own numbers (the control included), for record imports: MSE % of its own DBS-off run
     # (the variant's own where it has one, else the in-batch control's), pulse power
     copies = []
     for (v, sid, low, ctrl, s), c in sorted(var.items(), key=lambda kv: (kv[0][0], kv[0][1], kv[0][3], kv[0][4])):
-        if ctrl == "off":
-            continue
+        if ctrl == "off" or (v, sid, low, ctrl, s) not in this_run or (v, sid, ctrl) in bad:
+            continue  # (--control's copies are the other run's records, not this one's)
         src = st.OFF_FROM.get(sid, sid)
         own = next((k for k in var if k[0] == v and k[1] == src and k[3] == "off" and k[4] == s), None)
         if own is None and (v != st.FIRST_PASS and DRIVE_KEYS & set(sets.get(v, {}))):
@@ -481,7 +521,9 @@ def reruns(a):
                            relative_signed=mse(c, off, sid), power_uW=power(c), chunk=c["chunk"]))
     if a.json:
         with open(a.json, "w") as fh:
-            json.dump(dict(out=a.out, first=a.first, dtype=dtype, seeds=sorted({k[4] for k in var}), periods=m, baseline="in-batch first-pass control",
+            json.dump(dict(out=a.out, first=a.first, dtype=dtype, seeds=sorted({k[4] for k in var}), periods=m,
+                           baseline="in-batch first-pass control" if not a.control else "first-pass control of --control",
+                           run_check=run_check, diverged=["%s %s %s seeds %s" % (*k, ss) for k, ss in bad.items()],
                            null_flip=null, questions=out, copies=copies), fh, indent=1)
 
 
@@ -496,6 +538,8 @@ def main():
         p.add_argument("--json")
         if name == "reruns":
             p.add_argument("--out", required=True, help="variant chunks (selftuning.py run --variants)")
+            p.add_argument("--control", help="an earlier variants run (same twin, same precision) whose first-pass "
+                                             "copies pair the cells this run's own control doesn't cover")
             p.add_argument("--variants", nargs="+", default=[os.path.join(HERE, "gaptests_variants.json"),
                                                              os.path.join(HERE, "gaptests_settle.json")],
                            help="the variants files; every chunk must have been run with one of them")

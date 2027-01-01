@@ -709,7 +709,7 @@ components:
     source: https://github.com/silvanx/self-tuning-control
     credit: Orłowski, Chaillet and co-authors
     until: "the rights holders grant use in writing; even then not for the clean-room rebuild of this paper"
-    note: "Named in the paper's Data Availability statement. No license as far as we know; we haven't opened it, since this paper is a clean-room rebuild."
+    note: "Named in the paper's Data Availability statement. It has no license file, so we copy, link and run none of it. One agent read it for facts after our version from the paper was frozen; nothing in the controller, scenarios or scores published here comes from it."
 
   - id: paper.biswas2024
     name: "Biswas & An 2024 (arXiv 2407.17756), neuromorphic LIF DBS controllers"

@@ -16,6 +16,10 @@ gives theta_k + dt / tau_theta (r_k - sigma theta_k) instead. The output at call
 (the paper's proportional controllers: Eq. 9a with theta constant). `last` holds what happened at
 the latest call (`SelfTuningStep`), so a runner can log theta, mu and the error each step.
 
+One sensitivity switch, off by default (the scored runs never use it): `law="error"`, for a fixed gain
+only, is mu = theta * e_k, the proportional law of Fleming, Dunn & Lowery 2020 (Eq. 5 and 9, without the
+integral) on the normalized error.
+
 Source: the paper (CC BY, doi 10.3389/fnins.2020.00639), from its text only; our implementation.
 tau_theta = 0.1 s and sigma = 0.00875 are the paper's. The other defaults are gap fills in our
 pawtrace ledger (fleming2020selftuning): 20 ms period and the 0-3 mA clip (cited work: Fleming,
@@ -108,6 +112,7 @@ class SelfTuningController:
                  error: Literal["relative", "absolute"] = "relative",
                  rectify: Literal["half-wave", "full-wave"] = "half-wave",
                  integrator: Literal["exact", "euler"] = "exact",
+                 law: Literal["gain", "error"] = "gain",
                  label: str | None = None):
         if mode not in ("self_tuning", "fixed"):
             raise ValueError("mode is 'self_tuning' or 'fixed'")
@@ -119,6 +124,10 @@ class SelfTuningController:
             raise ValueError("integrator is 'exact' or 'euler'")
         if read not in ("latest", "mean"):
             raise ValueError("read is 'latest' or 'mean'")
+        if law not in ("gain", "error"):
+            raise ValueError("law is 'gain' or 'error'")
+        if law == "error" and mode != "fixed":
+            raise ValueError("law='error' is a fixed-gain law")
         if tau_theta_s <= 0 or sigma < 0 or control_period_s <= 0 or to_uV <= 0:
             raise ValueError("need tau_theta_s > 0, sigma >= 0, control_period_s > 0, to_uV > 0")
         lo, hi = amplitude_range_mA
@@ -135,6 +144,7 @@ class SelfTuningController:
         self.dt = float(control_period_s)
         self.amplitude_range_mA = (float(lo), float(hi))
         self.error_mode, self.rectify, self.integrator = error, rectify, integrator
+        self.law = law
         self.label = label or (mode if mode == "self_tuning" else f"p{theta0:g}")
         self.needs = ControllerNeeds(
             signals=(SignalNeed(signal, units, min_rate_hz),),
@@ -163,7 +173,7 @@ class SelfTuningController:
 
     def describe(self) -> dict:
         """Settings as plain data (for run records)."""
-        return {
+        d = {
             "class": type(self).__name__, "label": self.label, "mode": self.mode,
             "theta0": self.theta0, "tau_theta_s": self.tau_theta_s, "sigma": self.sigma,
             "signal": self.signal, "units": self.needs.signals[0].units, "to_uV": self.to_uV,
@@ -172,6 +182,10 @@ class SelfTuningController:
             "error": self.error_mode, "rectify": self.rectify, "integrator": self.integrator,
             "target_uV": [list(s) for s in self.target_schedule],
         }
+        # the sensitivity switch appears only when on, so a default controller's record is unchanged
+        if self.law != "gain":
+            d["law"] = self.law
+        return d
 
     # -- Controller protocol
 
@@ -197,7 +211,7 @@ class SelfTuningController:
             x1_uV = x1 * self.to_uV
             err = self.error(x1_uV, target)
             drive = max(err, 0.0) if self.rectify == "half-wave" else abs(err)
-            raw = theta * x1_uV
+            raw = theta * (err if self.law == "error" else x1_uV)
         lo, hi = self.amplitude_range_mA
         mu = min(max(raw, lo), hi)
         if self.mode == "self_tuning" and x1 is not None:

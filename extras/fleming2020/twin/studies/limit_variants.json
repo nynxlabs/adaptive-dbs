@@ -1,0 +1,7 @@
+[
+ {"name": "first-pass", "controllers": {"s1": ["self_tuning"]}, "scenarios": ["s1"],
+  "why": "the run check: these copies must repeat the 16-seed sweep's control bit for bit; the other control cells come from that sweep"},
+ {"name": "no_limit", "set": {"amplitude_range_mA": [0.0, 1000.0], "amp_max_mA": 1000.0},
+  "controllers": {"s1": ["self_tuning", "p26"], "s2": ["self_tuning", "p40"], "s3": ["self_tuning", "p40"]},
+  "why": "no 3 mA limit on mu or on the delivered current (1000 mA never binds)"}
+]

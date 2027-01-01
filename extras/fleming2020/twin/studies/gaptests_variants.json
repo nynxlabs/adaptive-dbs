@@ -3,7 +3,7 @@
   "controllers": {"s1": ["off", "self_tuning", "p7", "p10", "p26"], "s2": ["off", "self_tuning", "p10", "p40"], "s3": ["self_tuning", "p10", "p40"]},
   "why": "the in-batch control every variant is paired with (same code, same batch, same seed); against the stored first pass it is the null flip"},
  {"name": "st_fullwave", "set": {"rectify": "full-wave"}, "controllers": ["self_tuning"],
-  "why": "G4, ledger gap.rectification: (9b) prints |e|"},
+  "why": "G4: the error's absolute value in (9b), instead of its half-wave part"},
  {"name": "st_theta0_10", "set": {"theta0": 10.0}, "controllers": ["self_tuning"],
   "why": "G5, ledger gap.theta0: theta(0) not given; 10 = the low fixed gain"},
  {"name": "st_theta0_40", "set": {"theta0": 40.0}, "controllers": ["self_tuning"],

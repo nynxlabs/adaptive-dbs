@@ -518,9 +518,11 @@ same filter over the 2.4 s, |·| averaged away from the edges) gives 5.4e-5, 8.7
 values average 2.58e-4, so the emulation reads about 20% high).
 
 We picked **0.218 nA**: the bias where our rate count crosses 14 spikes/s (linear between 0.215 and
-0.220 gives 0.2188), checked by its own run (13.0-13.4 spikes/s). One caveat for whoever records
-this as a gap fill:
+0.220 gives 0.2188), checked by its own run (13.0-13.4 spikes/s). Two caveats:
 
+- **Our rate count at the high level is 33 spikes/s, and the paper's is 26.** The LFP peak is 26 Hz in both. We didn't
+  find how the paper counts, and some of our neurons fire twice in a beta cycle. A high level of about 26 spikes/s by our
+  count moves Table 2 further off ([gap tests](twin/studies/README.md#gap-tests), G10).
 - **One seed, 2.4 s per level.** The levels come from seed 0's steady state only.
 
 So the low level's DBS-off beta ARV is about **1.0e-4 mV** (0.10 µV read as µV) against
