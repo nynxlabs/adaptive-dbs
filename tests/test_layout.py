@@ -29,6 +29,7 @@ def test_packages_import():
     import plants.essential_tremor.weerasinghe2019  # noqa: F401
     import plants.essential_tremor.tian2024_table  # noqa: F401
     import plants.parkinsons.holgado2010  # noqa: F401
+    import plants.parkinsons.huang2026  # noqa: F401
     import plants.parkinsons.detorakis2015  # noqa: F401
     import plants.parkinsons.dovzhenok2012  # noqa: F401
     import plants.parkinsons.ahmadi2026  # noqa: F401

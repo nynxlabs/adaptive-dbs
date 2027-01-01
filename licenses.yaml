@@ -53,6 +53,16 @@ components:
     spec: detorakis2015
     rights: {license: CC-BY-4.0, ai_tools: allowed}
 
+  - id: plant.huang2026
+    name: Parts of the Huang et al. 2026 cortex-basal ganglia-thalamus network (single cells, synaptic gates, stimulation pulses; no circuit)
+    kind: plant
+    mode: own
+    license: Apache-2.0
+    path: plants/parkinsons/huang2026/
+    spec: huang2026
+    rights: {license: CC-BY-4.0, ai_tools: allowed}
+    credit: "Model: Huang, Chen, Lai, Cho, Sung, Chang & Lin (2026), Front Comput Neurosci 20:1950516 (CC BY 4.0). Our implementation, written from the paper and its supplement."
+
   - id: plant.dovzhenok2012
     name: STN-GPe-feedback loop model of parkinsonian tremor (Dovzhenok & Rubchinsky 2012)
     kind: plant
