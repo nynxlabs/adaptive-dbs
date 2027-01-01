@@ -222,6 +222,46 @@ components:
     spec: popovych2019
     rights: {license: CC-BY-4.0, ai_tools: allowed}
 
+  - id: plant.popovych2017
+    name: Two couplings of the Popovych STN-GPe network (Popovych, Lysyansky & Tass 2017)
+    kind: plant
+    mode: own
+    license: Apache-2.0
+    credit: "Model: Popovych, Lysyansky & Tass (2017), Sci Rep 7:1033 (CC BY 4.0), after Terman, Rubin, Yew & Wilson (2002). Two parameter sets of ours for plants/parkinsons/popovych2019, taken from the paper and its supplement."
+    path: plants/parkinsons/popovych2017/
+    spec: popovych2017gap
+    rights: {license: CC-BY-4.0, ai_tools: allowed}
+
+  - id: controller.popovych2017
+    name: Pulsatile linear and nonlinear delayed feedback with a scheduled gain (Popovych, Lysyansky & Tass 2017)
+    kind: controller
+    mode: own
+    license: Apache-2.0
+    credit: "Method: Popovych, Lysyansky & Tass (2017), Sci Rep 7:1033 (CC BY 4.0). Our implementation, written from the paper and its supplement; adapters/popovych2017_panels.py runs its conditions."
+    path: controllers/parkinsons/popovych2017/
+    spec: popovych2017gap
+    rights: {license: CC-BY-4.0, ai_tools: allowed}
+
+  - id: plant.popovych2018
+    name: STN-GPe network with four-site smooth stimulation (Popovych & Tass 2018)
+    kind: plant
+    mode: own
+    license: Apache-2.0
+    credit: "Model: Popovych & Tass (2018), Front Physiol 9:46 (CC BY 4.0), after Terman, Rubin, Yew & Wilson (2002). Our implementation, written from the paper and its supplement, on the equations of plants/parkinsons/popovych2019."
+    path: plants/parkinsons/popovych2018/
+    spec: popovych2018multisite
+    rights: {license: CC-BY-4.0, ai_tools: allowed}
+
+  - id: controller.popovych2018
+    name: Multisite linear delayed feedback, direct and differential (Popovych & Tass 2018)
+    kind: controller
+    mode: own
+    license: Apache-2.0
+    credit: "Method: Popovych & Tass (2018), Front Physiol 9:46 (CC BY 4.0). Our implementation, written from the paper; adapters/popovych2018_panels.py runs its conditions."
+    path: controllers/parkinsons/popovych2018/
+    spec: popovych2018multisite
+    rights: {license: CC-BY-4.0, ai_tools: allowed}
+
   - id: plant.wilson2015
     name: Noisy, pulsed neuron populations and their phase reduction (Wilson & Moehlis 2015)
     kind: plant

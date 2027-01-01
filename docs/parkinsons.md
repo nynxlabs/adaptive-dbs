@@ -204,6 +204,19 @@ and the paper's controllers try to pull them apart. A simulated second takes abo
 | --- | --- | --- |
 | [Popovych & Tass 2019](../controllers/parkinsons/popovych2019/README.md) | steady pulses, or pulses sized by how the signal changed over a short delay; either can switch on and off with the signal. We haven't run its comparisons yet | runs |
 
+### Popovych, Lysyansky & Tass 2017
+
+The cells of the 2019 circuit above, with another connection strength: one where they burst together, and one where they do so only
+weakly. The paper asks whether a pause inside each feedback pulse helps pull them apart.
+
+- [The circuit](../plants/parkinsons/popovych2017/README.md): **being checked**. Without stimulation, 5 of 5 checks pass, with the
+  synchronized networks picked because no wave travels round their ring
+  ([scores so far](../plants/parkinsons/popovych2017/README.md#where-it-stands)).
+
+| Runs on it | What it does | State |
+| --- | --- | --- |
+| [Popovych, Lysyansky & Tass 2017](../controllers/parkinsons/popovych2017/README.md) | pulses sized by the signal now and a short delay ago, in two ways, with a strength that goes up slowly. We haven't run its comparisons yet | runs |
+
 ### Sermon et al. 2024
 
 Fifty simple oscillators that pull on each other. Each stands for a cell, and the pull weakens as its synapses run out of the packets of
@@ -309,6 +322,18 @@ a general model of cells that fire in rhythm, not a basal ganglia circuit. Small
 | Runs on it | What it does | State |
 | --- | --- | --- |
 | [Moehlis et al. 2025](../controllers/parkinsons/moehlis2025/README.md) | plays a short waveform that drives the cells out of step, each time their average voltage crosses a level; a simple formula stands in for the cheapest one | runs |
+
+### Popovych & Tass 2018
+
+The cells of the 2019 circuit, at three connection strengths and with four stimulation sites along the STN. The paper asks whether four
+signals with different delays pull the cells apart, or split them into groups.
+
+- [The circuit](../plants/parkinsons/popovych2018/README.md): **runs**. It's built, with the smooth stimulation only, and nothing has
+  been compared with the paper yet.
+
+| Runs on it | What it does | State |
+| --- | --- | --- |
+| [Popovych & Tass 2018](../controllers/parkinsons/popovych2018/README.md) | sends each of the four sites the same signal with its own delay, reversed at two of them | runs |
 
 ## Measures
 

@@ -33,6 +33,10 @@ your plant, or only your numbers.
 | `pavlides2015_panels.py`, `pavlides2015_fit.py` | the pawtrace panel entries for Pavlides et al. 2015: each model intact and with its connections blocked, the linear models' stability, frequency against delay, and the paper's fit run again |
 | `ahmadipour2026_panels.py` | the pawtrace panel entries for Ahmadipour et al. 2026: healthy and parkinsonian networks, sweeps over the share of stimulated axons, and single plastic synapses; the frequency map and the variants haven't been run yet |
 | `popovych2019_panels.py` | the pawtrace panel entries for Popovych & Tass 2019: conditions over several networks and ramp times in a resumable process pool, sweeps over K, LFP burst lengths, and the choice of wave-free networks. Only the unstimulated network has been run |
+| `popovych2017_panels.py` | the pawtrace panel entries for Popovych, Lysyansky & Tass 2017: runs whose K ramps or steps up, read over one window per K, and power-law fits. Only the unstimulated networks have been run |
+| `popovych2018_panels.py` | the pawtrace panel entries for Popovych & Tass 2018: the unstimulated network at three couplings, and smooth stimulation at four sites. Not run yet |
+| `wave_free.py` | starting networks without a travelling wave for the other papers on the Popovych 2019 circuit: that paper's rule and search at another coupling |
+| `run_pool.py` | long simulation runs in a process pool, each saved as it finishes under its settings and code, so an interrupted panel resumes |
 | `kromer2023_panels.py` | the pawtrace panel entries for Kromer, Bokil & Tass 2023: firing rates, responses to cortical pulses with and without one input cut, and three sets that haven't been run yet (spread of rates, responses along the line, two pulses) |
 | `fourier_prc.py` | `FourierPRC`: a phase response curve as a Fourier series with its derivatives, which the Moehlis et al. 2025 plant computes and its controller reads |
 | `moehlis2025_panels.py` | the pawtrace panel entries for Moehlis et al. 2025: phase pairs, and the population under event-triggered stimulation |

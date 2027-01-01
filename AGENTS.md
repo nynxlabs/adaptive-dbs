@@ -144,6 +144,7 @@ tuning are never used for the final result. We've used these up:
 | Bahadori-Jahromi et al. 2023 | the search for missing values; the unstimulated network | 9000; 0–2 |
 | Ortone et al. 2023 | firing rates, the helper check, and tests of our code | 0–3, 10–13, 200–203, 900–901, 1000–1031 |
 | Popovych & Tass 2019 | the unstimulated network, and choosing wave-free ones; 0–9 for exploring, 10–21 for counting waves | 0–21, 301–303, 311–325 |
+| Popovych, Lysyansky & Tass 2017 | the unstimulated networks, and choosing wave-free ones; 701–708 for a closer look at the weak one; 0 for exploring | 0, 401–408, 701–708 |
 | Kromer et al. 2023 | firing rates, responses to a pulse, cut inputs; the rest for tests and timing | 0, 1–7, 900–901 |
 | Wilson & Moehlis 2015 | shares per cluster; 0–9 for building | 0–12 |
 | Dastin-van Rijn & Widge 2025 | the search and the variance test; 26122 for exploring, the rest for tests and timing | 0–9, 12, 101, 26122 |

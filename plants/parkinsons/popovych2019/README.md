@@ -88,7 +88,8 @@ It kept **314, 319 and 322** and left out nine: 311 to 313, 315 to 318, 320 and 
 number of turns of every candidate at every second. Seeds 323 to 325 were already running when the third was found; they're
 listed but not counted. All three had waves.
 
-The choice holds for the paper's coupling and our settings only: another coupling needs its own list. This made ours, in about 5
+The choice holds for the paper's coupling and our settings only: another coupling needs its own list, and
+`wave-free-synchronized.json` is the one for [the 2017 paper](../popovych2017/README.md). This made ours, in about 5
 hours of CPU time. For other settings, add them as JSON, such as `--network '{"g_gs": 1.34}'`. It won't overwrite a file, and the
 conditions find a list by its name once it's in this folder.
 
