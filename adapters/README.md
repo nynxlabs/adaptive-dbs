@@ -58,6 +58,7 @@ your plant, or only your numbers.
 | `cole2024.py` | the subject model of Cole et al. 2024 (a memory score against amplitude, fitted to data you give it) and its scores for a search: final error, overshoot, samples to converge. We don't have the paper's data, so nothing has been run |
 | `leblois2006_panels.py` | the pawtrace panel entries for Leblois et al. 2006: the reduced model's four regimes, and the full network at rest; the sweep over dopamine and the movement input haven't been run yet |
 | `lindahl2016_panels.py` | the pawtrace panel entries for Lindahl & Hellgren Kotaleski 2016: single cells, the network with and without dopamine, striatal rates by source of inhibition, and choosing between two actions. Undoing, scaling or silencing one part hasn't been run yet |
+| `so2012_panels.py` | the pawtrace panel entries for So, Kent & Grill 2012: single cells, and the network healthy, parkinsonian and with 130 Hz stimulation. Other frequencies, the monkeys' and contacts' shares, and local cells against passing fibers haven't been run yet |
 | `mixed_model.py` | F-tests for a linear model with one random intercept (Satterthwaite's degrees of freedom) |
 | `datasets/pesd.py` | the PESD dataset (CC0, linked, cloned by you): loader and the check of our readout against its own ARV |
 | `scenarios/biswas2024.py` | the 30 s controller comparison of Biswas & An 2024 (off, open loop 2.5 mA, on-off and dual LIF) on any amplitude plant, through `run_scenario`; MSE, power and suppression efficiency in every reading the paper leaves open |

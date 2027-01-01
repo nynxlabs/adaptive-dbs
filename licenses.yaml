@@ -556,11 +556,23 @@ components:
     note: "CC BY 4.0 (checked from metadata before opening). Read for facts only: its sigmoid is centred on zero. No value from it is in the code."
 
   - id: paper.so2012
-    name: So, Kent & Grill 2012 (cited by the plant for synapse conventions)
+    name: So, Kent & Grill 2012 (the so2012 circuit; also cited by the Kumaravelu plant for synapse conventions)
     kind: paper
     mode: reference
     spec: so2012
+    source: https://pmc.ncbi.nlm.nih.gov/articles/PMC3288232/
     credit: So, Kent & Grill (2012)
+    rights: {license: publisher-copyright, ai_tools: allowed}
+    note: "Facts only, written in our own words. Read as the author manuscript on PubMed Central, whose record allows text mining and otherwise fair use; the article itself is the publisher's. Nothing of its text, tables or figures is here."
+
+  - id: plant.so2012
+    name: STN-GPe-GPi-thalamus network scored by thalamic errors (So, Kent & Grill 2012)
+    kind: plant
+    mode: own
+    license: Apache-2.0
+    credit: "Model: So, Kent & Grill (2012), J Comput Neurosci 32:499. Facts only, written in our own words: our implementation, written from the paper; adapters/so2012_panels.py runs its experiments."
+    path: plants/parkinsons/so2012/
+    spec: so2012
     rights: {license: publisher-copyright, ai_tools: allowed}
 
   - id: paper.bronte-stewart2020

@@ -301,6 +301,16 @@ fire in bursts together can produce beta and much faster activity at once.
 
 No controller runs here yet, so you can [try yours](compare.md). The paper has no stimulation, so the pulses are our own addition.
 
+### So, Kent & Grill 2012
+
+Single spiking cells: 400 of them, in the STN, GPe, GPi and thalamus. It scores how well the thalamus passes on pulses from the cortex, and
+stimulation or a lesion can reach any share of the cells. A simulated second takes about 2 seconds on one processor core.
+
+- [The circuit](../plants/parkinsons/so2012/README.md): **being checked**. Going off the paper, 4 of 12 checks on the network pass so far. Our GPe
+  and GPi cells fire much too fast, and we're still looking for why ([scores so far](../plants/parkinsons/so2012/README.md#scores-so-far)).
+
+The paper's stimulation is always on, so it has no controller of its own. You can [try yours](compare.md).
+
 ### Tse, Ermentrout & Rubin 2026
 
 The average activity of four groups of cells: the STN, one type of GPe cell and two types in the

@@ -155,6 +155,7 @@ tuning are never used for the final result. We've used these up:
 | Leblois et al. 2006 | the full network at rest; 900 for timing, the rest for tests of our code | 0–3, 10–13; 900; 1, 3–5 |
 | Olumuyiwa & Kumar 2025 | the unstimulated network, with learning off (0–9) and on (0–4) | 0–9 |
 | Fleming, Orłowski, Lowery & Chaillet 2020 | Table 2 and its gap tests | 0–31, 48–63 |
+| So, Kent & Grill 2012 | the network; 1 and 2 for a later try that isn't here yet; 3–7 for tests of our code | 0–7 |
 
 **6. Report what happened.** A failed gate, a null result or a rebuild that doesn't match its paper
 is a result: report it as clearly as a success, with the seeds and settings. Never loosen a
