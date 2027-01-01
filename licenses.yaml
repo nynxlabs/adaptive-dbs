@@ -270,6 +270,16 @@ components:
     spec: moehlis2026
     rights: {license: CC-BY-4.0, ai_tools: allowed}
 
+  - id: plant.nair2024
+    name: Parts of a cortex and basal ganglia model that moves an arm (Nair & Chakravarthy 2024), not a circuit you can run yet
+    kind: plant
+    mode: own
+    license: Apache-2.0
+    credit: "Model: Nair & Chakravarthy (2024), Brain Sci 14:620 (CC BY 4.0). Our implementation of some of its equations, written from the paper and its supplement."
+    path: plants/parkinsons/nair2024/
+    spec: nair2024
+    rights: {license: CC-BY-4.0, ai_tools: allowed}
+
   - id: plant.popovych2019
     name: STN-GPe network of 200 + 200 conductance-based cells (Popovych & Tass 2019)
     kind: plant
