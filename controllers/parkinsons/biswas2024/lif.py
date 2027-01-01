@@ -13,24 +13,24 @@ is above the target and holds while it is below; dual, the current rises above t
 falls below the lower target and holds in between. The LIF neuron fires when its membrane
 potential crosses V_th and then resets to V_leak.
 
-What it leaves open, and our readings (pawtrace ledger biswas2024, each a constructor argument):
+What we didn't find there, and our choices (each a constructor argument):
 
-- `law="rate"` (default, gap.lif_law): Eq. (2) gives the rate at which the current moves while
+- `law="rate"` (default): Eq. (2) gives the rate at which the current moves while
   the neuron fires. Each control period Ts, above threshold I_DBS += Ts (dv/dt)/R with (1)
-  evaluated on the period's ARV; that reproduces "increments" and "keep constant". With the
+  evaluated on the period's ARV, so the current rises above the target and holds below it. With the
   printed numbers (ARV in uV, R in Ohm, I in mA, tau_m in s) the feedback term is tiny and the
   rate is about I/tau_m = 1 mA/s.
-  `law="level"`: Eq. (2) read literally, I_DBS = (dv/dt)/R at each call while firing (about
-  1 mA, nearly constant), held otherwise. Kept to show what the literal reading does.
-- `tau_m_s` (gap.lif_tau_unit): the printed 5, read as seconds.
-- `decrease="ramp"` (dual, default, gap.lif_decrease): below the lower target the current falls
+  `law="level"`: Eq. (2) gives the current itself, I_DBS = (dv/dt)/R at each call while firing
+  (about 1 mA, nearly constant), held otherwise.
+- `tau_m_s`: the printed 5, read as seconds.
+- `decrease="ramp"` (dual, default): below the lower target the current falls
   at the same rate magnitude, with (1) evaluated against the lower target. `decrease="reset"`:
-  the current resets to the minimum (V_leak read as 0 mA), from the paper's reset to V_leak.
-- `amp_start_mA=0` (gap.lif_initial): DBS starts off.
-- `control_period_s=0.02` (gap.control_period, cited work: Fleming, Dunn & Lowery 2020).
+  the current resets to the minimum (V_leak read as 0 mA), from the paper's reset to V_leak. That's the
+  fall a maintainer traced in Fig. 7.
+- `amp_start_mA=0`: DBS starts off.
+- `control_period_s=0.02` (from Fleming, Dunn & Lowery 2020).
 - Above the upper target the current never falls: (1) turns negative once the ARV exceeds the
-  target by more than R*I (2.5 uV here, ~10x the plant's untreated ARV), and the paper only says
-  "increments", so the rate is floored at 0 there.
+  target by more than R*I (2.5 uV here, ~10x the plant's untreated ARV), so we floor the rate at 0 there.
 - Threshold tests are strict (">" increments, "<" decreases); an ARV exactly at a target holds.
 
 The plant's ARV units -> uV scale is `to_uV` (the plant states it). Our implementation, from the
@@ -46,7 +46,7 @@ from typing import Literal
 
 from adapters.interface import ControllerNeeds, Observation, SignalNeed, StimCommand, StimParam
 
-# The paper (spec ctrl.params_onoff, ctrl.params_dual, ctrl.bounds)
+# The paper (Tables 1-2, §IV)
 TAU_M = 5.0
 R_OHM = 0.5
 I_MA = 5.0
@@ -54,7 +54,7 @@ B_TARGET_UV = 0.104
 T_UP_UV = 0.104
 T_LOW_UV = 0.05207
 AMPLITUDE_RANGE_MA = (0.0, 3.0)
-# Ledger gap fills (biswas2024)
+# Ours
 CONTROL_PERIOD_S = 0.02
 AMP_START_MA = 0.0
 
@@ -163,7 +163,7 @@ class LifController:
         if x1_uV is not None:
             if x1_uV > self.upper_uV:
                 fired, dvdt = 1, self.dv_dt(x1_uV, self.upper_uV)
-                rate = max(dvdt / self.r_ohm, 0.0)  # "increments": never down while above
+                rate = max(dvdt / self.r_ohm, 0.0)  # never down while above
                 raw = self.amp + rate * self.dt if self.law == "rate" else rate
             elif self.kind == "dual" and x1_uV < self.lower_uV:
                 fired, dvdt = -1, self.dv_dt(x1_uV, self.lower_uV)

@@ -669,7 +669,7 @@ entries:
             script_default: "the DBS script also injects a StepCurrentSource of 0.02 * burst_level_1.txt at burst_times_1.txt (bursts from 6100 ms)",
             parity_runs: "the NEURON step (c) runs hold the drive constant (runner's 'constant' beta drive: an all-zero modulation file), as the twin does"}
     source: reference-code
-    reason: "The default drive is a per-copy constant. Twin.set_bias_schedule steps it at given times on the step grid, and studies/clinical_bursts.py plays the shipped burst files through it (levels x 0.02 nA); that path has no NEURON parity run. The drive-level changes that stepper.py can make at a controller call aren't ported. The NEURON runs we compare against use the runner's constant drive, so parity isn't affected, but the stepping drive hasn't been compared with NEURON."
+    reason: "The default drive is a per-copy constant. Twin.set_bias_schedule steps it at given times on the step grid, and studies/clinical_bursts.py and studies/biswas2024.py play the shipped burst files through it (levels x 0.02 nA); that path has no NEURON parity run. The drive-level changes that stepper.py can make at a controller call aren't ported. The NEURON runs we compare against use the runner's constant drive, so parity isn't affected, but the stepping drive hasn't been compared with NEURON."
     status: proposed
     evidence:
       - "replaces: extras/fleming2020/.upstream/run_CBG_Model_Amplitude_Modulation_Controller.py:182-188 (burst files, StepCurrentSource on the cortex)"

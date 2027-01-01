@@ -92,6 +92,33 @@ def test_grid_files_and_hit_rule():
     assert (r["hit"], r["near"]) == (False, False)  # 44 is 2.5 sd from 34
 
 
+def test_ramp_cells_share_the_reference_copies():
+    import argparse
+    f = os.path.join(os.path.dirname(HERE), "studies", "biswas2024_ramps.json")
+    plan = bw.variants_of(argparse.Namespace(variants=f, controllers=list(bw.LABELS)))
+    assert sum(len(cs) for _, _, cs in plan) * 16 == 96
+    assert plan[0] == (bw.FIRST_PASS, {}, ["off", "open_loop"])
+    assert {sets["tau_m_s"] for _, sets, _ in plan[1:]} == {7.5, 10.0}
+    assert not any("high_nA" in sets for _, sets, _ in plan)  # the script's drive
+
+
+def test_a_constant_variant_never_borrows_burst_driven_references():
+    res = {("bursts", 0, "off"): "B", ("const", 0, "onoff_lif"): "C"}
+    drive = {("bursts", 0): (0.245, True), ("const", 0): (0.245, False)}
+    with pytest.raises(SystemExit):
+        bw.reference(res, drive, "const", 0, "off")
+    assert bw.reference(res, {**drive, ("const", 0): (0.245, True)}, "const", 0, "off") == "B"
+
+
+def test_burst_variant_needs_its_own_references(tmp_path):
+    import argparse
+    import json
+    f = tmp_path / "v.json"
+    f.write_text(json.dumps([{"name": "first-pass"}, {"name": "x", "set": {"bursts": True}, "controllers": ["onoff_lif"]}]))
+    with pytest.raises(SystemExit):
+        bw.variants_of(argparse.Namespace(variants=str(f), controllers=list(bw.LABELS)))
+
+
 def test_low_disk_guard(tmp_path):
     import argparse
     out = str(tmp_path / "not" / "yet")

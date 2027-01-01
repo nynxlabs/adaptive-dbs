@@ -96,6 +96,9 @@ rewrote it for graphics cards.
 | [Fleming, Orłowski, Lowery & Chaillet 2020](../controllers/parkinsons/fleming2020selftuning/README.md) | stimulates in proportion to beta, and tunes itself | being checked |
 | [Little et al. 2013](../controllers/parkinsons/little2013/README.md) | on above one beta level, off below it, with ramps; tested in people | runs |
 
+Biswas & An's controllers pass 16 of our 18 checks on the mean of 10 seeds. Most of those ask about order, and the sizes mostly don't
+match yet ([results so far](../controllers/parkinsons/biswas2024/README.md#where-it-stands)).
+
 The self-tuning controller passes all 13 of our checks, which compare the order of the controllers in the paper's Table 2.
 Five of its ten errors are within half to double the printed value ([results so far](../controllers/parkinsons/fleming2020selftuning/README.md#where-it-stands)).
 

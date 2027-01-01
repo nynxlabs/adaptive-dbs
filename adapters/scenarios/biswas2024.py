@@ -5,17 +5,18 @@ records a beta ARV and accepts an amplitude, scored by the paper's Eq. (3)-(6).
 - **Runs** go through the Fleming 2020 self-tuning runner (`run_scenario`: stepping, per-step
   logs, saving and reuse), with one scenario: target 0.104 uV, cortical drive "high" (the plant's
   default beta level), impedance 0.5 kOhm, 30 s.
-- **Measures** (`measures`), each in the readings the paper leaves open (ledger biswas2024):
+- **Measures** (`measures`), each in more than one reading:
   - MSE, Eq. (3)-(4): e = (b - b_target) / b_target, mean e^2 over the run, as % of the DBS-off
-    run; `signed` (as printed) and `rectified` (half-wave, as Fleming 2020 scores its error).
+    run; `signed` (Eq. 3) and `rectified` (half-wave, as Fleming 2020 scores its error;
+    our change, and what we report first).
   - Power, Eq. (5): Z_E mean(I^2), Z_E = 0.5 kOhm, in uW (`envelope`: I = the amplitude;
     `pulse`: times the 130 Hz x 60 us duty cycle) and as % of the open-loop run.
-  - Suppression efficiency, Eq. (6): 100 x (1 - mean((b_off - b_c) / b_off)) / P as printed
-    (the numerator is the remaining beta), or 100 x mean((b_off - b_c) / b_off) / P (the text's
-    "percentage of beta suppression"), each over P in uW (pulse, envelope), in % of open loop,
+  - Suppression efficiency, Eq. (6): 100 x (1 - mean((b_off - b_c) / b_off)) / P (`printed`:
+    the beta that's left), or 100 x mean((b_off - b_c) / b_off) / P (`suppression`: the beta
+    removed), each over P in uW (pulse, envelope), in % of open loop,
     or as a fraction of open loop. b_off and b_c are paired by control step (same seed and plant).
-- **`run_comparison`** runs or loads each controller of a config and returns the panel series of
-  `.pawtrace/papers/biswas2024/panels/{onoff-lif,dual-lif}.yaml`.
+- **`run_comparison`** runs or loads each controller of a config and returns the series our
+  two sets of checks read.
 
 Written from the paper's text and tables only; the authors released no code. licenses.yaml:
 `controller.biswas2024`.
@@ -39,7 +40,7 @@ from adapters.scenarios.fleming2020_selftuning import (
 from adapters.scenarios.fleming2020_selftuning import score as _score
 from controllers.parkinsons.biswas2024.lif import LifController
 
-# The paper (spec meas.*, ctrl.*)
+# The paper (§IV, Tables 1-2)
 DURATION_S = 30.0
 TARGET_UV = 0.104
 OPEN_LOOP_MA = 2.5
@@ -52,7 +53,7 @@ SE_DENOMINATORS = ("uW_pulse", "uW_envelope", "pct_of_open_loop", "fraction_of_o
 
 
 def scenario(duration_s: float = DURATION_S, drive: str = "high") -> Scenario:
-    """The paper's run: one target, one beta level, nominal impedance (ledger gap.beta_drive)."""
+    """The paper's run: one target, one beta level, nominal impedance."""
     return Scenario(id=f"biswas{duration_s:g}s-{drive}", title=f"Biswas & An 2024: {duration_s:g} s, drive {drive}",
                     target_uV=((0.0, TARGET_UV),), drive=((0.0, drive),),
                     impedance_kohm=((0.0, Z_E_KOHM),), duration_s=float(duration_s))
@@ -93,22 +94,22 @@ class ConstantAmplitude:
 
 DEFAULTS: dict[str, Any] = {
     "controllers": list(LABELS),
-    "duration_s": DURATION_S,          # meas.tsim
-    "drive": "high",                   # gap.beta_drive
-    "open_loop_mA": OPEN_LOOP_MA,      # meas.power_normalization
-    "target_uV": TARGET_UV,            # ctrl.params_onoff
-    "upper_uV": 0.104, "lower_uV": 0.05207,   # ctrl.params_dual
-    "tau_m_s": 5.0, "r_ohm": 0.5, "i_mA": 5.0,  # ctrl.params_*; gap.lif_tau_unit
-    "law": "rate",                     # gap.lif_law
-    "decrease": "ramp",                # gap.lif_decrease
-    "amp_start_mA": 0.0,               # gap.lif_initial
-    "amplitude_range_mA": [0.0, 3.0],  # ctrl.bounds
-    "control_period_s": 0.02,          # gap.control_period
+    "duration_s": DURATION_S,          # the paper
+    "drive": "high",                   # ours: constant, the plant's default
+    "open_loop_mA": OPEN_LOOP_MA,      # the paper
+    "target_uV": TARGET_UV,            # Table 1
+    "upper_uV": 0.104, "lower_uV": 0.05207,   # Table 2
+    "tau_m_s": 5.0, "r_ohm": 0.5, "i_mA": 5.0,  # Tables 1-2; seconds is ours
+    "law": "rate",                     # ours (lif.py)
+    "decrease": "ramp",                # ours; "reset" drops to zero (lif.py)
+    "amp_start_mA": 0.0,               # ours
+    "amplitude_range_mA": [0.0, 3.0],  # the paper
+    "control_period_s": 0.02,          # Fleming, Dunn & Lowery 2020
     "signal": "beta_arv", "signal_units": "mV", "to_uV": None, "signal_map": {},
-    "mse_variant": "rectified",        # gap.mse_error
-    "power_reading": "pulse",          # gap.power_reading
-    "se_numerator": "printed",         # gap.se_reading
-    "se_denominator": "uW_pulse",      # gap.se_reading
+    "mse_variant": "rectified",        # ours; "signed" is Eq. (3)
+    "power_reading": "pulse",          # ours
+    "se_numerator": "printed",         # or "suppression"
+    "se_denominator": "uW_pulse",      # ours
     "variants": {},                    # extra controllers: label -> overrides of the LIF settings
     "run_dir": "runs/biswas2024", "run_missing": False,
     # checkpoints (pawtrace.checkpoint): where a stopped run resumes from. Under `pawtrace run`
@@ -124,7 +125,7 @@ def make_controller(label: str, config: Mapping[str, Any]):
     ({"base": "onoff_lif" | "dual_lif", <LIF settings>})."""
     cfg = {**DEFAULTS, **config}
     if cfg["to_uV"] is None:
-        raise ValueError("set to_uV: the plant's beta ARV units -> uV (ledger gap.uV_scale)")
+        raise ValueError("set to_uV: the plant's beta ARV units -> uV")
     common = dict(signal=cfg["signal"], units=cfg["signal_units"], to_uV=float(cfg["to_uV"]),
                   control_period_s=float(cfg["control_period_s"]))
     if label == "off":

@@ -12,8 +12,9 @@ same as on the [Parkinson's page](../../../../docs/parkinsons.md).
 | Scenario 2 against the original | does the closed loop behave the same in one scenario of the self-tuning paper? | being checked | `selftuning.py`, `compare_table2.py` |
 | Table 2 rerun | the self-tuning paper's Table 2, over 16 seeds | being checked | `selftuning.py`, `table2_queue.sh`, `half_wave.py` |
 | Gap tests | which settings the self-tuning paper leaves open matter | being checked | `gaptests.py`, `gaptests_queue.sh`, `variants_gpu.sh` |
-| Biswas & An 2024: gap tests | the same question for the Biswas & An controllers | being checked | `biswas2024.py` |
-| Biswas & An 2024: drive x ramp sensitivity map | how the drive and the controller's ramp speed act together | being checked | `biswas2024.py` |
+| [Biswas & An 2024: gap tests](#one-setting-at-a-time) | the same question for the Biswas & An controllers | being checked | `biswas2024.py` |
+| [Biswas & An 2024: drive and climb](#beta-drive-and-speed-of-the-climb) | how the beta drive and the speed of the controller's climb act together | being checked | `biswas2024.py` |
+| [Biswas & An 2024: bursts](#beta-in-bursts) | what changes when beta comes in bursts | being checked | `biswas2024.py`, `biswas2024_bursts.py` |
 | [Clinical rules](clinical-rules.md) | do two rules tested in people remove more beta than constant stimulation of the same power? (a third rule was run and isn't published yet) | being checked | `clinical_rules.py`, `clinical_rules_queue.sh`, `clinical_rules_follow.sh`, `clinical_rules_replay.sh` |
 | [Clinical rules with bursts](clinical-rules.md#beta-in-bursts) | the same, while beta comes in bursts, and against each rule's own amplitudes played blind | being checked | `clinical_bursts.py`, `clinical_bursts_queue.sh`, `clinical_band.py` |
 | [Clinical rules with a slow change](clinical-rules.md#beta-that-changes-slowly) | the same, while the drive switches every 30 s; the answer depends on which beta is counted | being checked | `clinical_slow.py`, `clinical_slow_queue.sh`, `clinical_band.py` |
@@ -159,3 +160,97 @@ We looked these up in the stored runs after scoring them, so they're observation
   no stimulation at all in the first stretch, on every seed. In the second it fades out, averaging 0.88 mA. With
   the absolute error (G4) it averages 1.96 and 2.48 mA.
 - **How often P40 is at the limit.** In scenario 2 our P40 is at 3 mA 31% of the time, and uses 19.4 µW.
+
+## Biswas & An 2024
+
+The controllers and their scores on the original circuit are on [their own page](../../../../controllers/parkinsons/biswas2024/README.md#where-it-stands).
+Here we change our settings on the GPU version to see which ones matter. All of it uses seeds 0–15, 30 s each, at `f64+cableds`.
+**Nothing here was adopted.** With our usual settings the GPU version passes its check against the original on all 19 numbers, but we haven't
+checked it with the changed ones.
+
+Unless we say so, the dual controller's current ramps down and the climbs have a steady speed. In the paper's figures the dual's
+current drops to zero and the climbs get faster, so these tests don't show what our circuit would give with either of those.
+
+The rule is the same as in the self-tuning [gap tests](#gap-tests): a change *matters* if it moves the mean by more than the sd over the seeds, and it's
+*closer* if the new mean is nearer the printed value, as a ratio. We chose these tests after seeing our scores
+on the original circuit, and wrote each set down before it ran.
+
+### One setting at a time
+
+| What we changed | Power, on-off (paper 81) | Power, dual (44) | Error, on-off (11) | Error, dual (30) | Efficiency, constant (1.8) | Efficiency, on-off (6.5) | Efficiency, dual (8.57) |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| nothing | 98.2 | 49.1 | 5.2 | 7.7 | 1.08 | 1.03 | 3.5 |
+| the dual's current drops to zero | | 13.9 | | 65.3 | | | 26.4 |
+| tau_m in milliseconds (the current jumps to its limit) | 144.0 | 74.1 | 0.4 | 23.8 | | 0.05 | 2.8 |
+| tau_m in control periods (1 mA a step) | 143.8 | 68.7 | 0.5 | 28.9 | | 0.05 | 3.1 |
+| Eq. (2) gives the current itself | 14.8 | 14.4 | 60.3 | 62.3 | | 25.0 | 26.1 |
+| the current starts at 2.5 mA | 114.9 | 55.7 | 0.4 | 2.8 | | 0.51 | 2.7 |
+| a weaker beta drive, 0.240 nA | 97.3 | 45.4 | 4.3 | 7.2 | 1.12 | 1.07 | 4.0 |
+| weaker still, 0.235 nA | 95.1 | 40.8 | 5.1 | 10.7 | 1.34 | 1.31 | 5.4 |
+| weaker still, 0.230 nA | 83.3 | 34.0 | 7.1 | 23.8 | 1.82 | 2.30 | 9.2 |
+
+Power is in % of constant stimulation, the error in % of no stimulation, and the efficiency in %/µW. An empty cell doesn't change. The beta drive and
+the speed of the climb both bring the on-off power down toward 81%, so we crossed them next.
+
+### Beta drive and speed of the climb
+
+Five weaker drives with four climbs each (`biswas2024_grid.json`), then our usual drive with slower climbs (`biswas2024_ramps.json`; the last row is from
+the gap tests). Means, with the sd over the seeds in brackets. A star marks a number within one sd of the printed one. At 0.245 nA, 1 mA/s is our usual setting.
+
+| Drive, nA | Beta without stimulation, µV | Climb, mA/s | Power, on-off (81) | Power, dual (44) | Error, on-off (11) | Error, dual (30) | Efficiency, constant (1.8) |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 0.225 | 0.08 | 1 | 64.7 (6.6) | 2.5 (4.0) | 38.0 (16.7) | 125.9 (43.9) | 3.50 |
+| 0.225 | 0.08 | 0.67 | 46.8 (6.6) | 0.4 (0.3) | 54.7 (18.5) | 105.2 (36.9) | 3.50 |
+| 0.225 | 0.08 | 0.5 | 37.1 (5.0) | 0.2 (0.2) | 84.3 (31.8) | 114.1 (39.4) | 3.50 |
+| 0.225 | 0.08 | 0.33 | 23.2 (3.1) | 0.1 (0.1) | 85.7 (17.1) | 103.6 (37.9) | 3.50 |
+| 0.2275 | 0.08 | 1 | 73.2 (7.4) | 8.9 (9.8) | 32.8 (15.6) | 113.2 (47.6) | 3.33 |
+| 0.2275 | 0.08 | 0.67 | 58.0 (5.3) | 5.0 (8.2) | 41.6 (12.4) | 108.8 (40.4) | 3.33 |
+| 0.2275 | 0.08 | 0.5 | 46.2 (5.0) | 0.8 (0.5) | 57.8 (19.6) | 106.2 (41.1) | 3.33 |
+| 0.2275 | 0.08 | 0.33 | 29.6 (3.8) | 1.9 (4.0) | 69.9 (20.1) | 106.4 (43.2) | 3.33 |
+| 0.23 | 0.14 | 1 | 83.3 (7.5)\* | 34.0 (1.9) | 7.1 (1.7) | 23.8 (5.2) | 1.82\* |
+| 0.23 | 0.14 | 0.67 | 73.1 (5.8) | 32.5 (2.5) | 11.1 (3.2)\* | 24.9 (3.3) | 1.82\* |
+| 0.23 | 0.14 | 0.5 | 62.0 (5.4) | 30.2 (2.2) | 14.1 (3.4)\* | 28.3 (7.5)\* | 1.82\* |
+| 0.23 | 0.14 | 0.33 | 46.9 (3.3) | 27.5 (2.0) | 20.3 (4.1) | 32.5 (4.7)\* | 1.82\* |
+| 0.2325 | 0.16 | 1 | 90.3 (3.3) | 37.5 (2.0) | 5.4 (1.7) | 14.8 (2.5) | 1.56 |
+| 0.2325 | 0.16 | 0.67 | 76.4 (3.8) | 35.7 (2.0) | 7.5 (1.5) | 16.9 (1.9) | 1.56 |
+| 0.2325 | 0.16 | 0.5 | 68.6 (4.0) | 34.6 (1.7) | 11.0 (2.1)\* | 17.6 (3.0) | 1.56 |
+| 0.2325 | 0.16 | 0.33 | 52.8 (4.2) | 30.7 (1.2) | 16.1 (2.3) | 23.5 (2.9) | 1.56 |
+| 0.235 | 0.19 | 1 | 95.1 (4.7) | 40.8 (2.4) | 5.1 (1.7) | 10.7 (2.2) | 1.34 |
+| 0.235 | 0.19 | 0.67 | 82.1 (6.1)\* | 38.5 (1.8) | 7.7 (2.1) | 12.9 (2.4) | 1.34 |
+| 0.235 | 0.19 | 0.5 | 74.4 (5.1) | 37.2 (1.9) | 9.6 (2.2)\* | 13.9 (2.2) | 1.34 |
+| 0.235 | 0.19 | 0.33 | 57.6 (4.7) | 34.3 (1.8) | 13.5 (2.0) | 18.2 (1.8) | 1.34 |
+| 0.245 | 0.24 | 1 | 98.2 (4.0) | 49.1 (3.0) | 5.2 (0.9) | 7.7 (1.3) | 1.08 |
+| 0.245 | 0.24 | 0.67 | 90.0 (2.8) | 47.0 (2.9) | 6.6 (1.3) | 8.7 (1.0) | 1.08 |
+| 0.245 | 0.24 | 0.5 | 82.4 (3.4)\* | 43.7 (2.3)\* | 8.5 (1.7) | 10.7 (1.8) | 1.08 |
+| 0.245 | 0.24 | 0.2 | 49.6 | 35.7 | 21.1 | 21.6 | 1.08 |
+
+- **No setting we tried has all four within one sd yet.** The most is two: both errors at 0.23 nA and 0.5 mA/s, and both powers at
+  0.245 nA and 0.5 mA/s. In the second, the dual's error is 10.7% and its efficiency 4.2 %/µW.
+- **A slower climb lowers both powers, and so does a weaker drive.** Both mostly raise the errors.
+- **Below 0.23 nA beta starts under the target,** so the dual controller hardly stimulates.
+- **If the dual's current drops to zero,** it uses 0 to 14% of the power in each of the 22 settings where we ran it
+  (all but the 0.67 and 0.5 mA/s rows at 0.245 nA).
+
+The settings we had already run came out the same, number for number.
+
+### Beta in bursts
+
+The circuit's own code comes with ten burst signals, which switch the drive between 0.245 and 0.225 nA. We played them as they are, one for each
+seed in turn (`biswas2024_bursts.json`, scored by `biswas2024_bursts.py`). We didn't find in the paper how beta varied, so bursts are our guess. The last column has a constant
+drive with nearly the same mean beta.
+
+| | Paper | Constant, 0.245 nA | Bursts | Constant, 0.235 nA |
+| --- | --- | --- | --- | --- |
+| Beta without stimulation, µV | | 0.24 | 0.18 | 0.19 |
+| Power, on-off | 81 | 98.2 (4.0) | 93.9 (5.6) | 95.1 (4.7) |
+| Power, dual | 44 | 49.1 (3.0) | 40.3 (2.6) | 40.8 (2.4) |
+| Error, constant | 0.13 | 0.61 (0.53) | 0.88 (0.57) | 0.87 |
+| Error, on-off | 11 | 5.2 (0.9) | 5.8 (1.9) | 5.1 (1.7) |
+| Error, dual | 30 | 7.7 (1.3) | 13.4 (3.2) | 10.7 (2.2) |
+| Efficiency, constant | 1.8 | 1.08 (0.04) | 1.78 (0.13) | 1.34 |
+| Efficiency, on-off | 6.5 | 1.03 (0.10) | 1.72 (0.30) | 1.31 |
+| Efficiency, dual | 8.57 | 3.5 (0.2) | 7.4 (0.6) | 5.4 |
+
+We set out to compare seven of these, all but beta and the error with constant stimulation. Six matter, and all six come closer. The error with constant stimulation moves away.
+Bursts also lower the mean beta, and that alone gives about the same powers. What the bursts add is efficiency and a larger error for the
+dual controller. We haven't run bursts together with a slower climb, or with a dual controller that drops to zero.

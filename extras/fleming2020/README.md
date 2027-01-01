@@ -706,9 +706,8 @@ unit the axis has is an open question, so the peak height isn't part of the scor
 
 ## Biswas & An 2024 panels (neuromorphic LIF controllers)
 
-Entry: `extras.fleming2020.biswas2024_panel:comparison`, for the panels
-`.pawtrace/papers/biswas2024/panels/onoff-lif.yaml` and `dual-lif.yaml` (private pawtrace
-project). The paper (arXiv 2407.17756) runs an on-off and a dual LIF amplitude controller on this
+Entry: `extras.fleming2020.biswas2024_panel:comparison`, for the on-off and dual panels of our
+pawtrace project. The paper (arXiv 2407.17756) runs an on-off and a dual LIF amplitude controller on this
 circuit for 30 s and compares them with DBS off and open-loop DBS at 2.5 mA.
 
 - **Thin glue:** the controllers (`controllers/parkinsons/biswas2024/lif.py`), the runs and the
@@ -716,18 +715,21 @@ circuit for 30 s and compares them with DBS off and open-loop DBS at 2.5 mA.
   module hands the core runner the self-tuning entry's `FlemingPlant` factory with a 30 s run
   length and its own model folders (`runs/fleming2020/biswas2024/model/`). Runs are saved in
   `runs/biswas2024/` and reused by both panels.
-- **Drive:** the constant beta level ("high", 0.245 nA). The paper doesn't say how beta varies;
-  the authors' burst modulation isn't available on the stepping plant (see § Drive levels).
+- **Drive:** the constant beta level ("high", 0.245 nA), our choice. The model's burst modulation isn't
+  available on the stepping plant (see § Drive levels). The [GPU version](twin/studies/README.md#beta-in-bursts) can play it.
 - **Biomarker:** the script's own beta ARV, read as uV with `to_uV = 1000`. The core's readout
   (`adapters/beta_arv.py`) computes the same biomarker from an LFP stream and reproduces the
   PESD dataset, which the paper's lab generated from this model, to about 1e-4.
 - **One run per process:** each 30 s run takes hours on this model, so run the controllers side by
-  side, one process each, from one background job, then let `pawtrace run` score the saved runs:
+  side, one process each, from one background job, then print the scores of the saved runs:
 
 ```bash
-uv run python -m extras.fleming2020.biswas2024_panel \
-    --panel .pawtrace/papers/biswas2024/panels/dual-lif.yaml --config paper_only --seed 0 --only onoff_lif
+uv run python -m extras.fleming2020.biswas2024_panel --seed 0 --only onoff_lif
+uv run python -m extras.fleming2020.biswas2024_panel --table 0-9
 ```
 
-Labels: `off`, `open_loop`, `onoff_lif`, `dual_lif`, `dual_lif_reset` (the dual panel's second
-reading of the decrease).
+The scores so far are on [the controllers' page](../../controllers/parkinsons/biswas2024/README.md#where-it-stands). `--panel` runs a
+panel file's settings instead.
+
+Labels: `off`, `open_loop`, `onoff_lif`, `dual_lif`, `dual_lif_reset` (the dual
+controller whose current drops to zero instead of ramping down).

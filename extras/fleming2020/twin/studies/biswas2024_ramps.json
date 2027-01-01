@@ -1,0 +1,5 @@
+[
+ {"name": "first-pass", "controllers": ["off", "open_loop"]},
+ {"name": "D0.2450-T7.5", "set": {"tau_m_s": 7.5}, "controllers": ["onoff_lif", "dual_lif"]},
+ {"name": "D0.2450-T10", "set": {"tau_m_s": 10.0}, "controllers": ["onoff_lif", "dual_lif"]}
+]

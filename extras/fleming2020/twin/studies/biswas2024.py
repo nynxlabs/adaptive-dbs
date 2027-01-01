@@ -13,7 +13,7 @@
     twin/.venv/bin/python -I twin/studies/biswas2024.py replay --root R --neuron RUNS --neuron-seeds 0-4
 
 The design and the parity test are pre-registered in PARITY.md § Biswas & An 2024 on the twin; the gap
-tests (``--variants``) in studies/README.md § Biswas & An 2024: gap tests.
+tests (``--variants``), the drive x ramp map (``grid``) and the burst drive in studies/README.md § Biswas & An 2024.
 
 The scenario, the controllers and the measures are the core's (``adapters.scenarios.biswas2024``, written
 from the paper only), imported from ``--root`` unchanged. The run mirrors the plant runner
@@ -51,6 +51,7 @@ TWIN_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, TWIN_DIR)
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import selftuning as st  # noqa: E402  (the Table 2 runner: precision names, the paper-only root check)
+from clinical_bursts import burst_schedule, burst_signal  # noqa: E402
 
 SS_MS = 6000.0
 HIGH_NA = 0.245
@@ -60,13 +61,15 @@ FREQ_HZ, PW_MS = 130.0, 0.06
 TO_UV = 1000.0
 LABELS = ("off", "open_loop", "onoff_lif", "dual_lif", "dual_lif_reset")
 FIRST_PASS = "first-pass"
-# The panels' config (.pawtrace/papers/biswas2024/panels/dual-lif.yaml) as the NEURON runs used it.
+# The config the NEURON runs used.
 CONFIG = {"to_uV": TO_UV, "signal_units": "mV",
           "variants": {"dual_lif_reset": {"base": "dual_lif", "decrease": "reset"}}}
 BASES = {"onoff_lif": {"base": "onoff_lif"}, "dual_lif": {"base": "dual_lif"},
          "dual_lif_reset": {"base": "dual_lif", "decrease": "reset"}}
 LIF_KEYS = {"tau_m_s", "r_ohm", "i_mA", "law", "decrease", "amp_start_mA", "amplitude_range_mA"}
-RUNNER_KEYS = {"high_nA"}
+RUNNER_KEYS = {"high_nA", "bursts"}
+# ``bursts: true``: the cortical drive steps as the linked Fleming model's own modulation files say; which
+# seed gets which of its ten signals is fixed (clinical_bursts.burst_signal), so seeds 0-15 use all ten.
 # held-out judgment: the pre-registered twin seeds (PARITY.md § Biswas & An 2024 on the twin)
 JUDGMENT_SEEDS = range(100, 132)
 VERDICT = "VERDICT-heldout.json"
@@ -102,6 +105,10 @@ def variants_of(a):
         if bad:
             raise SystemExit("variant %s: unknown settings %s (LIF: %s; runner: %s)" % (
                 name, sorted(bad), sorted(LIF_KEYS), sorted(RUNNER_KEYS)))
+        if not isinstance(sets.get("bursts", False), bool):
+            raise SystemExit("variant %s: bursts is true or false" % name)
+        if sets.get("bursts") and not {"off", "open_loop"} <= set(v.get("controllers") or a.controllers):
+            raise SystemExit("variant %s changes the drive: it needs its own off and open_loop copies" % name)
         if name == FIRST_PASS and sets:
             raise SystemExit("the first-pass variant takes no settings")
         ctrls = list(v.get("controllers") or a.controllers)
@@ -193,6 +200,8 @@ def twin_measures(root, out, allow_code=False):
     bz, fs = root_modules(root, allow_code)
     res, drive = {}, {}
     for path in sorted(glob.glob(os.path.join(out, "seeds*", "table.npz"))):
+        with open(os.path.join(os.path.dirname(path), "table.json")) as fh:
+            burst = {v["name"] for v in json.load(fh).get("variants", []) if v["set"].get("bursts")}
         with np.load(path) as z:
             labels = [parse_label(x) for x in z["labels"]]
             hi = z["high_nA"] if "high_nA" in z.files else np.full(len(labels), HIGH_NA)
@@ -200,7 +209,8 @@ def twin_measures(root, out, allow_code=False):
             for i, (c, s, v) in enumerate(labels):
                 if (v, s, c) in res:
                     raise SystemExit("%s/%d@%s is in two chunks" % (c, s, v))
-                if drive.setdefault((v, s), float(hi[i])) != float(hi[i]):
+                key = (float(hi[i]), v in burst)
+                if drive.setdefault((v, s), key) != key:
                     raise SystemExit("variant %s has two drive levels" % v)
                 res[(v, s, c)] = result_of(bz, fs, c, s, arr["x1_in"][i], arr["mu"][i], arr["amp"][i],
                                            arr["beta_end"][i], float(hi[i]))
@@ -220,7 +230,7 @@ def reference(res, drive, v, s, ref):
     if FIRST_PASS in have:
         return res[(FIRST_PASS, s, ref)]
     if len(have) != 1:
-        raise SystemExit("%s/%d@%s: %s copies at %.4g nA to score it with: %s" % (
+        raise SystemExit("%s/%d@%s: %s copies at its drive (%s) to score it with: %s" % (
             ref, s, v, "no" if not have else "several", drive[(v, s)], have))
     return res[(have[0], s, ref)]
 
@@ -262,7 +272,8 @@ def code_state(root):
 def run_key(a, labels, plan, jax):
     code = hashlib.sha256()
     for p in sorted(glob.glob(os.path.join(TWIN_DIR, "fleming_twin", "*.py"))) + [
-            os.path.abspath(__file__), os.path.join(TWIN_DIR, "studies", "selftuning.py")]:
+            os.path.abspath(__file__), os.path.join(TWIN_DIR, "studies", "selftuning.py"),
+            os.path.join(TWIN_DIR, "studies", "clinical_bursts.py")]:
         code.update(os.path.relpath(p, TWIN_DIR).encode() + b"\0")
         with open(p, "rb") as fh:
             code.update(fh.read() + b"\0")
@@ -354,6 +365,11 @@ def run(a):
     code0 = code_state(a.root)  # what the run imported; checked again at the end
     ctrls = make_controllers(bz, labels, vsets)
     high = np.array([float(sets.get("high_nA", HIGH_NA)) for sets in vsets])
+    end_ms = SS_MS + 2020.0 + 1000.0 * a.duration_s
+    schedules = None
+    if any(sets.get("bursts") for sets in vsets):  # (then every copy is scheduled: one compiled program)
+        schedules = [burst_schedule(burst_signal(s), h, end_ms) if sets.get("bursts") else ([0.0], [h])
+                     for (_, s, _), sets, h in zip(labels, vsets, high)]
     n = int(round(a.duration_s / PERIOD_S))
     if abs(n * PERIOD_S - a.duration_s) > 1e-9:
         raise SystemExit("--duration-s must be a whole number of 20 ms calls")
@@ -368,6 +384,7 @@ def run(a):
                           jnp.stack([jax.random.fold_in(jax.random.PRNGKey(s), 10) for _, s, _ in labels]))
         del ss
         tw.bias = jnp.asarray(high, dtype)  # the drive holds from the steady state on
+        tw.set_bias_schedule(schedules)
         loop = batch.ClosedLoop(tw, SS_MS)
         obs = loop.start()
         mus = np.zeros(B)
@@ -375,6 +392,7 @@ def run(a):
     else:
         s_ = ck.read_json("runner.json")
         tw = ckpt.load_twin(ck.path, s_["twin"])
+        tw.set_bias_schedule(schedules)  # (rebuilt from the variants, which the checkpoint's key holds)
         loop = ckpt.load_loop(tw, ck.path, s_["loop"])
         if loop.train.ss_ms != SS_MS or tw.B != B or s_["k"] != ck.step:
             raise SystemExit("checkpoint %s doesn't fit this run" % ck.id)
@@ -600,7 +618,7 @@ def compare(a):
 
 # ---------------------------------------------------------------- gap tests (phase 2)
 
-# The paper's printed values (§IV text; spec claim.mse, claim.power, claim.se). Dual reset is compared
+# The paper's printed values (§IV text). Dual reset is compared
 # with the dual's. Open loop's 0.13 % MSE is a bar label only and isn't used.
 PRINTED = {("mse_pct_rectified", "onoff_lif"): 11.0, ("mse_pct_rectified", "dual_lif"): 30.0,
            ("power_pct_pulse", "onoff_lif"): 81.0, ("power_pct_pulse", "dual_lif"): 44.0,
@@ -608,9 +626,9 @@ PRINTED = {("mse_pct_rectified", "onoff_lif"): 11.0, ("mse_pct_rectified", "dual
            ("se_printed_uW_pulse", "dual_lif"): 8.57}
 GAP_METRICS = ("mse_pct_rectified", "power_pct_pulse", "se_printed_uW_pulse")
 LIF = ("onoff_lif", "dual_lif", "dual_lif_reset")
-QUESTIONS = (("B1", "tau_m unit (gap.lif_tau_unit)"), ("B2", "Eq. (2) law (gap.lif_law)"),
-             ("B3", "starting current (gap.lif_initial)"), ("B4", "cortical drive (gap.beta_drive)"))
-PESD_OFF_UV = 0.18  # PESD's parkinsonian ARV (ledger gap.pesd): picks B4's matched level
+QUESTIONS = (("B1", "tau_m unit"), ("B2", "Eq. (2) law"),
+             ("B3", "starting current"), ("B4", "cortical drive"))
+PESD_OFF_UV = 0.18  # PESD's parkinsonian ARV (adapters/datasets/pesd.py): picks B4's matched level
 
 
 def printed(metric, c):
@@ -677,16 +695,16 @@ def gaps(a):
         report["questions"][q] = dict(gt.print_question("%s %s" % (q, title), results, lines), extra=extra)
     # re-scores of the first pass (no new runs)
     rs_q = {}
-    rs_q["B5"] = ("dual decrease: ramp (first pass) vs reset (gap.lif_decrease)", {"B5-reset": [
+    rs_q["B5"] = ("dual decrease: ramp (first pass) vs reset", {"B5-reset": [
         gap_judge(m, "dual_lif", column(fp, m, "dual_lif"), column(fp, m, "dual_lif_reset"), sd_of(m, "dual_lif"),
                   printed(m, "dual_lif")) for m in GAP_METRICS]})
-    rs_q["B6"] = ("MSE error: rectified (first pass) vs signed (gap.mse_error)", {"B6-signed": [
+    rs_q["B6"] = ("MSE error: rectified (first pass) vs signed", {"B6-signed": [
         gap_judge("mse_pct_rectified", c, column(fp, "mse_pct_rectified", c), column(fp, "mse_pct_signed", c),
                   sd_of("mse_pct_rectified", c), printed("mse_pct_rectified", c)) for c in LIF]})
     se_forms = {"B7-%s-%s" % (num, den): "se_%s_%s" % (num, den) for num in ("printed", "suppression")
                 for den in ("uW_pulse", "uW_envelope", "pct_of_open_loop", "fraction_of_open_loop")}
     se_forms.pop("B7-printed-uW_pulse")
-    rs_q["B7"] = ("SE reading: printed numerator over uW pulse (first pass) vs the other seven (gap.se_reading)", {
+    rs_q["B7"] = ("SE reading: printed numerator over uW pulse (first pass) vs the other seven", {
         name: [gap_judge("se_printed_uW_pulse", c, column(fp, "se_printed_uW_pulse", c), column(fp, key, c),
                          sd_of("se_printed_uW_pulse", c), printed("se_printed_uW_pulse", c))
                for c in ("open_loop",) + LIF] for name, key in se_forms.items()})
@@ -754,9 +772,11 @@ def grid(a):
         if vs != seeds:
             raise SystemExit("variant %s ran on seeds %s, the first pass on %s" % (v, vs, seeds))
         ms = [tm[(v, s)] for s in seeds]
-        head = [grid_cell(ms, m, c) for m, c in GRID_HEADLINE]
-        other = [grid_cell(ms, m, c) for m, c in GRID_OTHER]
-        info = [grid_cell(ms, m, c) for m, c in GRID_INFO]
+        head, other, info = ([grid_cell(ms, m, c) for m, c in nums if c in ms[0]]  # (a cell scores what it ran)
+                             for nums in (GRID_HEADLINE, GRID_OTHER, GRID_INFO))
+        if not head:
+            print("\n%s  drive %.4f nA: reference copies only (%s), not a cell" % (v, hi, ", ".join(sorted(ms[0]))))
+            continue
         n_hit = sum(r["hit"] for r in head)
         report["cells"].append(dict(variant=v, high_nA=hi, tau_m_s=tau, headline=head, other=other, info=info,
                                     headline_hits=n_hit, hits_all_four=n_hit == 4,
@@ -789,6 +809,8 @@ def grid_repeat(tm, sets, old, old_sets, seeds):
             if (twins[0], s) not in old:
                 continue
             for m, c in GRID_HEADLINE + GRID_OTHER + GRID_INFO:
+                if c not in tm[(v, s)]:
+                    continue
                 x, y = tm[(v, s)][c][m], old[(twins[0], s)][c][m]
                 rows.append(dict(variant=v, other=twins[0], seed=s, metric=m, controller=c, diff=float(x - y)))
     worst = max(rows, key=lambda r: abs(r["diff"])) if rows else None

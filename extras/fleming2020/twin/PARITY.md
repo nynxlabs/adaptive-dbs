@@ -691,8 +691,8 @@ pre-roll, `to_uV` 1000).
 - **NEURON development set: seeds 0-4.** Looked at before this was written (per-seed means and sds
   of the measures below, scored with the core's `measures()`). We use them to debug the twin runner.
 - **NEURON held-out set: seeds 5-9.** Not looked at per seed. What we have seen of them: the pooled
-  10-seed means in the brief that started this work (values not published yet). They are
-  judged once, below.
+  10-seed means in the brief that started this work (on-off power 97.3 % of open loop, on-off MSE
+  5.5 %, dual power 50.1 %, dual SE 3.45 %/uW). They are judged once, below.
 - **Twin development: seeds 0-15** (steady-state keys 1000 + s, as every twin study), double-single,
   against NEURON 0-4. Development may fix bugs in the twin runner or its scoring. It may not change
   the twin's model code, the deltas, the metrics or the test.
@@ -730,7 +730,7 @@ welch_ci`), equivalent when the interval is inside +-delta:
 inconclusive otherwise. Computed once, by `studies/biswas2024.py compare --held-out-final <commit>`,
 which refuses NEURON seeds 5-9 without the frozen commit, refuses a twin run from another commit, and
 refuses to run again once its verdict file exists.
-- **Pass:** phase 2 (the gap tests, `studies/README.md` § Biswas & An 2024: gap tests) runs.
+- **Pass:** phase 2 (the gap tests, `studies/README.md` § Biswas & An 2024) runs.
 - **Fail:** no phase 2 on the twin; we report the failing metrics and stop.
 - **Inconclusive:** we report every interval and wait for the maintainers' call before phase 2. No
   more NEURON seeds and no second judgment without a new pre-registration.
@@ -758,8 +758,7 @@ controllers).
   and takes 0.04 s.
 - **Clean-context review** of the runner: 7 findings, all fixed (the held-out guards and the runs'
   provenance; a3f6791).
-- **Frozen for the judgment: a3f6791**, run from its own worktree (`.worktrees/fleming-biswas-run`,
-  which also serves as `--root`), so later commits can't reach the GPU job.
+- **Frozen for the judgment: a3f6791**, run from its own checkout (which also serves as `--root`), so later commits can't reach the GPU job.
 - **One GPU job** (`parity/biswas_gpu.sh`), queued behind the gap sweep: the development batch (twin
   seeds 0-15), then the judgment batch (100-131), then the float64 spot check (100-107). The judgment
   batch runs before we look at the development batch, to save a second wait for the GPU. The
@@ -774,16 +773,16 @@ controllers).
 Twin seeds 0-4 in float64 on the CPU (a3f6791's code; five 5-copy chunks, `runs/biswas-dev-f64-cpu/`,
 2 threads each, 2.6-3.7 h of wall time per seed) against NEURON's development seeds 0-4, with the
 pre-registered test (`compare --neuron-seeds 0-4`): **all 19 primary numbers inside their deltas**, the
-widest relative to its delta being the dual LIF's power (twin minus NEURON, 90 % interval
-[-9.2, +5.2] points against +-12.4). The dual reset's MSE difference runs highest (interval
-[+1.0, +12.2] against +-14.9). This look found nothing to fix in the runner. It is development only, n = 5 on each side, and decides nothing; the
+widest relative to its delta being the dual LIF's power (twin 47.6 % of open loop, NEURON 49.5 %,
+90 % interval of the difference [-9.2, +5.2] points against +-12.4). The dual reset's MSE difference runs highest
+(66.3 % and 59.8 % of off, interval [+1.0, +12.2] against +-14.9). This look found nothing to fix in the runner. It is development only, n = 5 on each side, and decides nothing; the
 double-single development batch and the judgment are the GPU job's. (Four of the chunks record
 `code_changed_during_run`: documentation commits landed in this worktree, their `--root`, while they
 ran; the twin code and `adapters/`, `controllers/` were unchanged.)
 
 ### Results: the twin passes on the held-out set (dec 19 2026)
 
-`parity/biswas_gpu.sh` on a3f6791 (`runs/biswas-parity/` in the `fleming-biswas-run` worktree), RTX
+`parity/biswas_gpu.sh` on a3f6791 (`runs/biswas-parity/`), RTX
 3070, every stage rc 0: the development batch (twin seeds 0-15, 80 copies, 4,844 s), the judgment
 batch (twin seeds 100-131, 160 copies, 6,314 s) and the float64 spot check (seeds 100-107, 40 copies,
 4,354 s). Each chunk records a clean twin and `--root` at a3f6791, unchanged during its run.
@@ -794,8 +793,16 @@ inside their deltas, nothing to fix in the runner. Then the judgment, once.
 **The judgment: pass.** Twin seeds 100-131 (`f64+cableds`) against the held-out NEURON seeds 5-9,
 all 19 primary numbers equivalent (`heldout-ds/VERDICT-heldout.json`):
 
-The per-number twin and NEURON values are not published yet; the intervals here and below
-are twin minus NEURON.
+| number (twin / NEURON) | off | open loop | on-off LIF | dual LIF | dual reset |
+|---|---|---|---|---|---|
+| beta, uV | 0.2399 / 0.2394 | 0.0580 / 0.0587 | 0.0530 / 0.0536 | 0.0910 / 0.0918 | 0.194 / 0.196 |
+| current, mA | | | 2.43 / 2.42 | 1.73 / 1.75 | 0.768 / 0.769 |
+| power, % of open loop | | | 98.3 / 97.5 | 49.7 / 50.6 | 13.9 / 13.9 |
+| MSE, % of off (rectified) | | 0.66 / 0.72 | 4.6 / 6.1 | 7.2 / 8.6 | 64.3 / 68.1 |
+| SE, %/uW (pulse) | | 1.09 / 1.09 | 1.02 / 1.01 | 3.46 / 3.35 | 26.6 / 26.5 |
+
+The intervals here and below are twin minus NEURON. The scores beside the paper's are on
+[the controllers' page](../../../controllers/parkinsons/biswas2024/README.md#where-it-stands).
 
 The widest intervals relative to their deltas are the on-off and dual MSE (twin 1.5 and 1.4 points
 lower, 90 % intervals [-3.1, +0.1] and [-2.9, +0.1] against +-5) and the dual reset's MSE ([-9.1,
@@ -814,4 +821,4 @@ the 2.02 s pre-roll), took 6,314 s on the GPU: 197 s per seed. NEURON took about
 5 seeds x 5 controllers on this machine, about 8.4 h per seed: the twin is about 150x faster per seed.
 The float64 spot check took 544 s per seed at 40 copies.
 
-The gap tests (`studies/README.md` § Biswas & An 2024: gap tests) run next, as pre-registered.
+The gap tests (`studies/README.md` § Biswas & An 2024) ran next, as pre-registered.

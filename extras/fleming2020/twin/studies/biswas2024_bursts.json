@@ -1,0 +1,4 @@
+[
+ {"name": "first-pass", "controllers": ["off", "open_loop"]},
+ {"name": "bursts", "set": {"bursts": true}, "controllers": ["off", "open_loop", "onoff_lif", "dual_lif"]}
+]
