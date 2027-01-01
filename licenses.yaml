@@ -53,6 +53,16 @@ components:
     spec: detorakis2015
     rights: {license: CC-BY-4.0, ai_tools: allowed}
 
+  - id: plant.dovzhenok2012
+    name: STN-GPe-feedback loop model of parkinsonian tremor (Dovzhenok & Rubchinsky 2012)
+    kind: plant
+    mode: own
+    license: Apache-2.0
+    credit: "Model: Dovzhenok & Rubchinsky (2012), PLoS ONE 7:e41598 (CC BY 4.0). Our implementation, written from the paper; adapters/dovzhenok2012_panels.py runs its conditions. The stimulation input is our addition: the paper has none."
+    path: plants/parkinsons/dovzhenok2012/
+    spec: dovzhenok2012
+    rights: {license: CC-BY-4.0, ai_tools: allowed}
+
   - id: plant.kromer2023
     name: STN-GPe network with cortically evoked responses (Kromer, Bokil & Tass 2023)
     kind: plant

@@ -147,6 +147,7 @@ tuning are never used for the final result. We've used these up:
 | Popovych, Lysyansky & Tass 2017 | the unstimulated networks, and choosing wave-free ones; 701–708 for a closer look at the weak one; 0 for exploring | 0, 401–408, 701–708 |
 | Popovych, Lysyansky, Rosenblum, Pikovsky & Tass 2017 | the unstimulated network, on the same networks as the row above | 401–405 |
 | Kromer et al. 2023 | firing rates, responses to a pulse, cut inputs; the rest for tests and timing | 0, 1–7, 900–901 |
+| Dovzhenok & Rubchinsky 2012 | the four states and the dopamine sweep; 5–9 for a later try that isn't here yet | 0–9 |
 | Wilson & Moehlis 2015 | shares per cluster; 0–9 for building | 0–12 |
 | Dastin-van Rijn & Widge 2025 | the search and the variance test; 26122 for exploring, the rest for tests and timing | 0–9, 12, 101, 26122 |
 | Lindahl & Hellgren Kotaleski 2016 | the whole network, striatal inhibition, action trials; 9000 and up for short trials and the second simulator | 501–503, 9000, 9101–9103, 9400–9402 |

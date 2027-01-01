@@ -65,6 +65,17 @@ The STN and GPe, spread out in space. Small, and stimulated with light instead o
 | --- | --- | --- |
 | [Detorakis et al. 2015](../controllers/parkinsons/detorakis2015/README.md) | light in proportion to activity, at each point in space | being checked |
 
+### Dovzhenok & Rubchinsky 2012
+
+Three spiking cells: one in the STN, one in the GPe, and one that stands for the rest of the loop through the thalamus and cortex. It's
+about tremor, 4 to 8 beats per second, rather than beta. Small: a simulated second takes about 0.2 seconds on one processor core.
+
+- [The circuit](../plants/parkinsons/dovzhenok2012/README.md): **being checked**. Going off the paper, 13 of our 17 checks pass so far, but
+  our version doesn't show the tremor yet ([scores so far](../plants/parkinsons/dovzhenok2012/README.md#scores-so-far)).
+
+The paper doesn't stimulate it, so it has no controller of its own. We added a simple input, so you can
+[try yours](compare.md).
+
 ### Fleming, Dunn & Lowery 2020
 
 Single spiking cells, with the fibers DBS acts on. Controllers can change the strength of the
