@@ -350,17 +350,6 @@ width, and gives one noisy score. It's a quick place to try a controller that le
 | --- | --- | --- |
 | [Dastin-van Rijn & Widge 2025](../controllers/parkinsons/dastin2025/README.md) | learns good settings by trying them, in sessions of 150 trials. 8 of 16 and 7 of 10 checks pass so far, and some of the misses come from [our own misreadings](../controllers/parkinsons/dastin2025/README.md#what-we-got-wrong) | being checked |
 
-### Huang et al. 2026, parts only
-
-Not a circuit yet. The paper has 200 spiking cells of 11 types, from the cortex to the thalamus, and compares steady 130 Hz DBS with
-regular pulses of visual input. We have the single cells, the synapses' gates and the stimulation pulses, each on its own. We haven't found how the
-cells' signals add up, so we haven't joined them.
-
-- [The parts](../plants/parkinsons/huang2026/README.md): **runs**. Each piece works alone, and nothing has been compared with the paper yet
-  ([what's missing](../plants/parkinsons/huang2026/README.md#whats-missing)).
-
-No controller can run on it.
-
 ### Moehlis, Zimet & Rajabi 2025
 
 One hundred identical spiking cells that pull each other into step, with some noise. Like the Zimet circuit, it's
@@ -400,6 +389,7 @@ Pieces of published circuits that don't run as a whole yet. We don't count them 
 | Paper | What's here | What's missing |
 | --- | --- | --- |
 | [Girard et al. 2021](../plants/parkinsons/girard2021/README.md) | a basal ganglia network of a healthy macaque, made to study how it chooses between actions: how its cells connect, the single cells, and two scores for how clearly one option wins | the values of any one of its fifteen versions, and the delays |
+| [Huang et al. 2026](../plants/parkinsons/huang2026/README.md) | a network of 200 spiking cells of 11 types, from the cortex to the thalamus, made to compare steady 130 Hz DBS with regular pulses of visual input: the single cells, the synapses' gates, the connection table and the stimulation pulses | how the cells' signals add up, which cell connects to which, and the random input to the cortex |
 | [Wang et al. 2026](../plants/parkinsons/wang2026/README.md) | a network of nine cell groups, from the cortex to the thalamus plus the PPN, a brainstem area involved in movement and sleep: the wiring, the cortical cells, the synapse waveforms, the DBS pulses, and measures that work on any circuit that records single cells | the other seven cell groups, and how its synapses become currents |
 
 ## Measures
