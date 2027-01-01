@@ -58,7 +58,7 @@ We looked at this after scoring. It fits the runs, but no run tested it.
 
 ## Limits
 
-- One simple rule with twelve settings. Other controllers may do better.
+- One simple rule with twelve settings. Other controllers may do better. We tried [one that allows for its own effect](onoff-own-effect.md).
 - One network. The bursts are switched from outside, by one recipe, and every gap lasts 0.3 s.
 - **The LFP here has no stimulation artifact and no recording noise,** so this is an easy case for a controller that reads beta.
 - We set the levels on seeds with the same average beta as the scored ones. In a person that drifts.

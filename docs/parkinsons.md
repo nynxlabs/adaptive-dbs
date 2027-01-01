@@ -109,6 +109,7 @@ we hold them against constant stimulation of the same power. We ran a third rule
 
 In [another study of our own](../extras/fleming2020/twin/studies/burst-timing.md) we asked whether it matters when the pulses come, if beta comes in bursts. It can, but the answer depends on how strong the pulses are and on which beta is counted.
 A simple on-off controller that had to [find the bursts by itself](../extras/fleming2020/twin/studies/onoff-low-power.md) wasn't 3 points better than a rhythm that never looks at beta, the margin we'd asked for.
+[A second one](../extras/fleming2020/twin/studies/onoff-own-effect.md), which allows for its own effect on beta, came out 1.7 points better, and we can't tell if that reaches 3.
 
 [Studies on the GPU version](../extras/fleming2020/twin/studies/README.md) have their own table.
 

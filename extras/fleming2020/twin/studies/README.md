@@ -21,6 +21,7 @@ same as on the [Parkinson's page](../../../../docs/parkinsons.md).
 | [Siddique et al. 2026](../../../../controllers/parkinsons/siddique2026/README.md#where-it-stands) | the paper's comparison of four controllers, with a constant drive and with bursts | being checked | `siddique2026.py` |
 | [Burst timing](burst-timing.md) | when beta comes in bursts, do pulses that follow them on time remove more beta than late ones, a constant or a blind rhythm of the same power? the answer depends on the peak and on which beta is counted | being checked | `predictive_timing.py`, `predictive_timing_low.py`, `timing_lfp.py`, and two checks on the original model |
 | [An on-off controller at low power](onoff-low-power.md) | can a simple controller find the bursts by itself, and beat a constant and a blind rhythm of the same power? | being checked | `onoff_low_power.py`, `onoff_low_power_queue.sh` |
+| [A controller that allows for its own effect](onoff-own-effect.md) | does it help the on-off controller to keep in mind what it has just been giving? | being checked | `onoff_own_effect.py`, `onoff_own_effect_queue.sh` |
 
 The self-tuning paper is Fleming, Orłowski, Lowery & Chaillet (2020).
 

@@ -164,6 +164,7 @@ tuning are never used for the final result. We've used these up:
 | [Clinical rules on the Fleming twin](extras/fleming2020/twin/studies/clinical-rules.md), our own study | setting the rules; steady beta; the same for bursts; the slow change; 900 and up for tests of our code | 400–407; 420–435; 470–479, 480–499; 640–659; 900–939 |
 | [Burst timing on the Fleming twin](extras/fleming2020/twin/studies/burst-timing.md), our own study | the two peaks, and choosing a blind rhythm; the low-power test; on the original model; 900 and up for a wiring check | 440–449; 450–469; 0, 1, 202–205; 900–909 |
 | [On-off control at low power on the Fleming twin](extras/fleming2020/twin/studies/onoff-low-power.md), our own study | tuning; the scored runs; a stop-and-go-on check | 500–509; 520–559; 511 |
+| [A controller that allows for its own effect, on the Fleming twin](extras/fleming2020/twin/studies/onoff-own-effect.md), our own study | tuning; the scored runs; a stop-and-go-on check | 560–569; 580–619; 620–629 |
 
 **6. Report what happened.** A failed gate, a null result or a rebuild that doesn't match its paper
 is a result: report it as clearly as a success, with the seeds and settings. Never loosen a
