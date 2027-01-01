@@ -1,5 +1,6 @@
-"""Shared parts of the small circuits' parity runs (holgado2010/parity, detorakis2015/parity): run
-metadata, result files, the one-ulp floor, the pre-registered equivalence test and the speed loop.
+"""Shared parts of the small circuits' parity runs (holgado2010/parity, detorakis2015/parity,
+adapters/grado2018_parity.py for van Albada 2009): run metadata, result files, the one-ulp floor,
+the pre-registered equivalence test and the speed loop.
 The rules themselves are in each plant's PARITY.md."""
 from __future__ import annotations
 
@@ -64,7 +65,8 @@ def nudge(a: np.ndarray, rng: np.random.Generator) -> None:
 
 
 def same_noise_verdict(diff: float, floor: float) -> dict[str, Any]:
-    """PARITY.md (a): the largest difference against max(1e-6 spk/s, 10 x the one-ulp floor)."""
+    """PARITY.md (a): the largest difference against max(1e-6, 10 x the one-ulp floor), in the
+    plant's own unit (spk/s, or mV for van Albada 2009)."""
     bound = max(1e-6, 10.0 * floor)
     return {"max_abs_diff": diff, "floor": floor, "bound": bound, "pass": bool(diff <= bound)}
 

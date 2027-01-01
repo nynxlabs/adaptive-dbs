@@ -232,6 +232,7 @@ The average activity of nine groups of cells. A good first one:
 [a short example](../plants/parkinsons/vanalbada2009/README.md#try-it) runs in about a second.
 
 - [The circuit](../plants/parkinsons/vanalbada2009/README.md): **being checked**. Our first scores are on its page.
+- [GPU version](../plants/parkinsons/vanalbada2009/PARITY.md): **matches the original**, our own processor version, over 256 noise runs.
 
 | Runs on it | What it does | State |
 | --- | --- | --- |

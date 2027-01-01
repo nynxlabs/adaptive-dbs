@@ -746,7 +746,7 @@ components:
     note: "Pulls in llvmlite (BSD-2-Clause, with LLVM under Apache-2.0 WITH LLVM-exception)."
 
   - id: dep.jax
-    name: "JAX 0.12.1 with the CUDA 12 plugin (the core's optional `gpu` dependency group: the Kumaravelu 2016, Holgado 2010 and Detorakis 2015 plants' GPU backends; and extras/fleming2020/twin: the GPU twin of the Fleming 2020 circuit)"
+    name: "JAX 0.12.1 with the CUDA 12 plugin (the core's optional `gpu` dependency group: the Kumaravelu 2016, Holgado 2010, Detorakis 2015 and van Albada 2009 plants' GPU backends; and extras/fleming2020/twin: the GPU twin of the Fleming 2020 circuit)"
     kind: library
     mode: linked
     license: Apache-2.0

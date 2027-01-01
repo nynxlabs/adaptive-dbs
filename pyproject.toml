@@ -34,8 +34,8 @@ dev = [
     # and the signal readouts
     "adaptive-dbs[signal]",
 ]
-# JAX backends (backend "jax") of the Kumaravelu, Holgado and Detorakis plants
-# (plants/parkinsons/{kumaravelu2016/jaxnet,holgado2010/jaxrate,detorakis2015/jaxfield}.py).
+# JAX backends (backend "jax") of the Kumaravelu, Holgado, Detorakis and van Albada plants
+# (plants/parkinsons/{kumaravelu2016/jaxnet,holgado2010/jaxrate,detorakis2015/jaxfield,vanalbada2009/jaxfield}.py).
 # Optional: the core installs CPU-only and never imports jax. `uv sync --group gpu`.
 # JAX 0.12 needs Python >= 3.12, hence the marker (the core still supports 3.11).
 gpu = [

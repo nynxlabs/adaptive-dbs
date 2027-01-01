@@ -22,6 +22,7 @@ your plant, or only your numbers.
 | `beta_arv.py` | the beta ARV readout from an LFP stream (Chebyshev band-pass centred on the spectral peak, rectified, averaged over an epoch), every detail a keyword; needs the `signal` extra (scipy) |
 | `beta_p2p.py` | the beta peak-to-peak readout of Join et al. 2025, streaming: causal windowed-sinc FIR band-pass (13-30 Hz), gain compensation, max - min over a sliding 1/13 s window; numpy only |
 | `join2026_panels.py` | the pawtrace panel entries for Join et al. 2025: the three scenarios (open and closed loop, iP controller, Holgado plant) and the iP / sampled-PI checks |
+| `grado2018_jax.py`, `grado2018_parity.py` | the phase-triggered loop of Grado et al. 2018 on the van Albada plant's optional JAX backend, and the runs that check both against our NumPy versions |
 | `phase_response.py` | `PhaseResponse`: a neuron's phase response curve as a Fourier series, which a plant hands to a phase-based controller |
 | `zimet2025_panels.py` | the pawtrace panel entries for Zimet et al. 2025: neuron pairs, large beta, and the population under event-based stimulation |
 | `moehlis2026_panels.py` | the pawtrace panel entries for Moehlis et al. 2026: neuron pairs with and without charge balance, and even and uneven populations under event-triggered stimulation |

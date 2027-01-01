@@ -1,4 +1,5 @@
-"""JAX settings shared by the small circuits' optional JAX backends (Holgado 2010, Detorakis 2015). Import this before jax.
+"""JAX settings shared by the small circuits' optional JAX backends (Holgado 2010, Detorakis 2015,
+van Albada 2009). Import this before jax.
 
 The same settings plants/parkinsons/kumaravelu2016/jaxnet.py makes for itself, so a process that
 uses several backends gets one consistent setup whichever is imported first:

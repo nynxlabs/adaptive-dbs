@@ -1,6 +1,6 @@
 # plants/parkinsons/vanalbada2009
 
-**in progress. a difference here may well be ours, not the paper's.**
+> **in progress. a difference here may well be ours, not the paper's.**
 
 The van Albada & Robinson (2009) mean-field model of the basal ganglia-thalamocortical system,
 rebuilt from the papers (Paper I: equations, parameters, fixed points; Paper II: dynamics and
@@ -45,6 +45,27 @@ for name, state in (("healthy", healthy()), ("Parkinson's", full_parkinsonian())
 healthy: STN 28.2, GPi 68.5 spikes/s
 Parkinson's: STN 36.0, GPi 111.6 spikes/s
 ```
+
+## Many settings and seeds at once (optional JAX backend)
+
+`build(params, n, backend="jax")` gives `BGTCSJax` (`jaxfield.py`, `uv sync --group gpu`): the same model on a
+CPU or GPU, with one `Params` and one noise seed per lane if you like, and a compiled time loop. NumPy
+stays the default and the reference.
+
+**It matches our own NumPy version** in float64 and float32: 31 of 31 measures over 256 noise runs, and within
+1e-12 mV at every step when both get the same noise in float64. That compares two versions of ours with each other,
+not with the papers, and none of the scores below come from it. The rules, results and speeds are in
+[PARITY.md](PARITY.md).
+
+```python
+from plants.parkinsons.vanalbada2009 import build, full_parkinsonian
+
+plant = build(full_parkinsonian(), 64, backend="jax", seeds=range(64))   # platform="cpu" | "gpu", dtype="float64" | "float32"
+v_gpi = plant.run(20_000, record_every=5)["p1"]                          # (4000, 64), mV
+```
+
+A closed loop goes in as `control(state, V, k)`, a JAX function. `adapters/grado2018_jax.py` does this for the
+phase-triggered stimulation of Grado et al. (2018). Their sweep and optimizer trials still run on NumPy.
 
 ## Where we filled gaps
 

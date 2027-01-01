@@ -13,7 +13,8 @@ runs (pawtrace panels `grado-baseline`, `grado-fig7`, `grado-table1`).
 - **Inner loop** (`inner.py`): an αSWIFT filter (slow minus fast complex-exponential windows)
   estimates beta power and phase from the LFP each step. `PhasePowerStimulator` sends a pulse
   when the phase crosses the trigger phase and the power is above the threshold.
-  `ContinuousStimulator` is the continuous-DBS comparison.
+  `ContinuousStimulator` is the continuous-DBS comparison. `inner_jax.py` is the same loop as JAX functions, for the
+  [GPU version of the circuit](../../../plants/parkinsons/vanalbada2009/PARITY.md). None of the scores below use it.
 - **Outer loop** (`optimizers/`): three ask/tell minimizers over (trigger phase, power
   threshold, amplitude), each scored on 10 s of measured beta power after 10 s of settling.
   - `GPLCB`: Gaussian process with a lower-confidence-bound acquisition (needs the `bo` extra,
