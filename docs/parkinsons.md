@@ -41,6 +41,17 @@ takes about 5 seconds on one processor core.
 
 The paper's stimulation is always on, so it has no controller of its own. You can [try yours](compare.md).
 
+### Bahadori-Jahromi et al. 2023
+
+Single spiking cells: 481 of them, in the striatum, GPe, STN, GPi and thalamus. A simulated second takes about 9 seconds on one processor core.
+
+- [The circuit](../plants/parkinsons/bahadori2023/README.md): **being checked**. We didn't find ten of its values in the paper, so we
+  searched for them. With the best ones so far, 4 of our 12 checks pass ([scores so far](../plants/parkinsons/bahadori2023/README.md#scores-so-far)).
+
+| Runs on it | What it does | State |
+| --- | --- | --- |
+| [Bahadori-Jahromi et al. 2023](../controllers/parkinsons/bahadori2023/README.md) | sets the strength of the stimulation in proportion to how far beta is above a target; not compared with the paper yet | runs |
+
 ### Detorakis et al. 2015
 
 The STN and GPe, spread out in space. Small, and stimulated with light instead of electric pulses.

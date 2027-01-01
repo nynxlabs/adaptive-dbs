@@ -365,6 +365,26 @@ components:
     credit: "Sermon, Starr, Denison & Duchet (2024)"
     note: "CC BY (checked from metadata before opening). Read for facts about the Sermon et al. 2024 model only: how that group scales its coupling sum."
 
+  - id: plant.bahadori2023
+    name: Bahadori-Jahromi 2023 basal ganglia-thalamus spiking network
+    kind: plant
+    mode: own
+    license: Apache-2.0
+    credit: "Model: Bahadori-Jahromi, Salehi, Madadi Asl & Valizadeh (2023), Front Hum Neurosci 16:1013155 (CC BY 4.0). Our implementation, written from the paper and its supplement; adapters/bahadori2023_panels.py runs its protocols."
+    path: plants/parkinsons/bahadori2023/
+    spec: bahadori2023
+    rights: {license: CC-BY-4.0, ai_tools: allowed}
+
+  - id: controller.bahadori2023
+    name: Proportional amplitude control on beta amplitude, settings of Bahadori-Jahromi et al. 2023 (Eq. 19-21)
+    kind: controller
+    mode: own
+    license: Apache-2.0
+    credit: "Method: Bahadori-Jahromi, Salehi, Madadi Asl & Valizadeh (2023), Front Hum Neurosci 16:1013155 (CC BY 4.0). Our shared proportional controller with the paper's settings."
+    path: controllers/parkinsons/bahadori2023/
+    spec: bahadori2023
+    rights: {license: CC-BY-4.0, ai_tools: allowed}
+
   - id: controller.ravivarapu
     name: SEA-DBS controller (Ravivarapu et al.)
     kind: controller

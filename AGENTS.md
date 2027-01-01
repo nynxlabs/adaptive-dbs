@@ -139,6 +139,7 @@ tuning are never used for the final result. We've used these up:
 | Pavlides et al. 2015 | the refit's chains, for each model | 0–199 |
 | Ahmadipour et al. 2026 | every run of the network; 0–9 for tests of our code | 0–9, 401–404 |
 | Sermon et al. 2024 | all the panels; the self-coupling check | 0–2, 20–22 |
+| Bahadori-Jahromi et al. 2023 | the search for missing values; the unstimulated network | 9000; 0–2 |
 | Ortone et al. 2023 | firing rates, the helper check, and tests of our code | 0–3, 10–13, 200–203, 900–901, 1000–1031 |
 | Popovych & Tass 2019 | the unstimulated network, and choosing wave-free ones; 0–9 for exploring, 10–21 for counting waves | 0–21, 301–303, 311–325 |
 | Kromer et al. 2023 | firing rates, responses to a pulse, cut inputs; the rest for tests and timing | 0, 1–7, 900–901 |

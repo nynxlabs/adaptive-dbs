@@ -42,6 +42,7 @@ your plant, or only your numbers.
 | `chen2026_panels.py` | the pawtrace panel entries for Chen et al. 2026: constant and stepped beta targets. They refuse to run on the real circuit until its open settings are settled |
 | `su2019_panels.py` | the pawtrace panel entries for Su et al. 2019 and Zhu et al. 2021: constant and moving beta targets, the linear model behind Su's gains, and the error of Zhu's controllers. They refuse to run until a config names the circuit |
 | `sermon2024_panels.py` | the pawtrace panel entries for Sermon et al. 2024: how the evoked activity's frequency falls during stimulation, across stimulation rates, strengths, sessions and bursts, and two-cell and altered-model checks |
+| `bahadori2023_panels.py` | the pawtrace panel entries for Bahadori-Jahromi et al. 2023: the unstimulated network, its proportional controller against constant stimulation, and the search for the values we didn't find in the paper |
 | `mixed_model.py` | F-tests for a linear model with one random intercept (Satterthwaite's degrees of freedom) |
 | `datasets/pesd.py` | the PESD dataset (CC0, linked, cloned by you): loader and the check of our readout against its own ARV |
 | `scenarios/biswas2024.py` | the 30 s controller comparison of Biswas & An 2024 (off, open loop 2.5 mA, on-off and dual LIF) on any amplitude plant, through `run_scenario`; MSE, power and suppression efficiency in every reading the paper leaves open |
