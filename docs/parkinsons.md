@@ -122,6 +122,17 @@ Chen's, Su's and Zhu's papers name this circuit, and a follow-up paper says Nguy
 the SEA-DBS paper doesn't name its circuit, and a person still has to read Mehregan's, because it
 isn't open to AI tools. Nguyen's needs a person to read it too.
 
+### Mirkhani et al. 2025
+
+Two hundred simple oscillators that pull each other into step, with some noise, fitted by the paper to beta in 13 rats. A
+model of the rhythm itself, with no brain areas in it. Small enough for a laptop.
+
+- [The circuit](../plants/parkinsons/mirkhani2025/README.md): **being checked**. Our first scores are on its page.
+
+| Runs on it | What it does | State |
+| --- | --- | --- |
+| [Mirkhani et al. 2025](../controllers/parkinsons/mirkhani2025/README.md) | gives one pulse each time the rhythm reaches a chosen point in its cycle | being checked |
+
 ### Moehlis, Zimet & Rajabi 2026
 
 One hundred spiking cells that pull each other into step, with some noise. They're the cells of the Zimet circuit, and here

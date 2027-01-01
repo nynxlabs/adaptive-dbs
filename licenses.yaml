@@ -272,6 +272,27 @@ components:
     rights: {license: CC-BY-4.0, ai_tools: allowed}
     credit: "Yuan & Li (2022), Sci Rep 12:13938, doi:10.1038/s41598-022-18267-9"
 
+  - id: plant.mirkhani2025
+    name: Kuramoto beta population (Mirkhani et al. 2025)
+    kind: plant
+    mode: own
+    license: Apache-2.0
+    credit: "Model and fitted values: Mirkhani, McNamara, Oliviers, Sharott, Duchet & Bogacz (2025), J Neurosci 45:e2269242025 (CC BY 4.0). Our implementation, written from the paper and its Extended Data."
+    path: plants/parkinsons/mirkhani2025/
+    spec: mirkhani2025
+    rights: {license: CC-BY-4.0, ai_tools: allowed}
+    note: "Crossref lists CC BY-NC-SA 4.0. We go by the article's own statement, CC BY 4.0, which PubMed Central and bioRxiv also give."
+
+  - id: controller.mirkhani2025
+    name: Phase-locked pulses at a target phase (Mirkhani et al. 2025)
+    kind: controller
+    mode: own
+    license: Apache-2.0
+    credit: "Method: Mirkhani, McNamara, Oliviers, Sharott, Duchet & Bogacz (2025), J Neurosci 45:e2269242025 (CC BY 4.0). Our implementation, written from the paper."
+    path: controllers/parkinsons/mirkhani2025/
+    spec: mirkhani2025
+    rights: {license: CC-BY-4.0, ai_tools: allowed}
+
   - id: paper.so2012
     name: So, Kent & Grill 2012 (cited by the plant for synapse conventions)
     kind: paper
