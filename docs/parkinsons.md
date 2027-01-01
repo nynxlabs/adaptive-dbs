@@ -123,6 +123,18 @@ Chen's, Su's and Zhu's papers name this circuit, and a follow-up paper says Nguy
 the SEA-DBS paper doesn't name its circuit, and a person still has to read Mehregan's, because it
 isn't open to AI tools. Nguyen's needs a person to read it too.
 
+### Lindahl & Hellgren Kotaleski 2016
+
+Single spiking cells: 80,000 of them, in the striatum, GPe, STN and SNr. The paper asks which of the changes that come with losing dopamine
+make the network fire in step, and how it chooses between two actions. The largest circuit here: a simulated second takes up to 50 seconds on one
+processor core, and a smaller copy is much faster.
+
+- [The circuit](../plants/parkinsons/lindahl2016/README.md): **being checked**. Going off the paper, 22 of 28 checks on the whole network pass
+  so far ([all scores so far](../plants/parkinsons/lindahl2016/README.md#how-far-we-got)). Some of its runs haven't been done yet.
+
+No controller runs here yet, so you can [try yours](compare.md). The paper's stimulation is a steady current into one brain area, not pulses, so a
+controller sets how strong that current is.
+
 ### Mirkhani et al. 2025
 
 Two hundred simple oscillators that pull each other into step, with some noise, fitted by the paper to beta in 13 rats. A

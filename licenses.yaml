@@ -272,6 +272,17 @@ components:
     rights: {license: CC-BY-4.0, ai_tools: allowed}
     credit: "Yuan & Li (2022), Sci Rep 12:13938, doi:10.1038/s41598-022-18267-9"
 
+  - id: plant.lindahl2016
+    name: Basal ganglia spiking network with and without dopamine (Lindahl & Hellgren Kotaleski 2016)
+    kind: plant
+    mode: own
+    license: Apache-2.0
+    credit: "Model: Lindahl & Hellgren Kotaleski (2016), eNeuro 3(6):ENEURO.0156-16.2016 (CC BY 4.0). Our implementation, written from the paper; adapters/lindahl2016_panels.py runs its conditions."
+    path: plants/parkinsons/lindahl2016/
+    spec: lindahl2016
+    rights: {license: CC-BY-4.0, ai_tools: allowed}
+    note: "Crossref lists CC BY-NC-SA 4.0. We go by the article's own statement, CC BY 4.0, which PubMed Central and Unpaywall also give."
+
   - id: plant.mirkhani2025
     name: Kuramoto beta population (Mirkhani et al. 2025)
     kind: plant
