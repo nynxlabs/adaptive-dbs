@@ -115,6 +115,17 @@ components:
     until: we reach the code stage for this paper and its license has been checked
     note: "Not opened. The address is the one the paper prints."
 
+  - id: plant.hahn2010
+    name: Parts of an STN, GPe and GPi network under DBS (Hahn & McIntyre 2010), not a circuit you can run yet
+    kind: plant
+    mode: own
+    license: Apache-2.0
+    credit: "Model: Hahn & McIntyre (2010), J Comput Neurosci 28:425, read as the author manuscript PMC2881193. Our implementation of some of its equations, written from the paper."
+    path: plants/parkinsons/hahn2010/
+    spec: hahn2010
+    rights: {license: publisher-copyright, ai_tools: allowed}
+    note: "Facts only, written in our own words. The publisher holds the paper's copyright; PubMed Central allows text mining of this copy."
+
   - id: plant.koelman2019
     name: Phase-locking measures, and parts of the STN-GPe network, of Koelman & Lowery 2019 (not a runnable plant)
     kind: plant
