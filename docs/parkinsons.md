@@ -169,6 +169,19 @@ and the paper's controllers try to pull them apart. A simulated second takes abo
 | --- | --- | --- |
 | [Popovych & Tass 2019](../controllers/parkinsons/popovych2019/README.md) | steady pulses, or pulses sized by how the signal changed over a short delay; either can switch on and off with the signal. We haven't run its comparisons yet | runs |
 
+### Sermon et al. 2024
+
+Fifty simple oscillators that pull on each other. Each stands for a cell, and the pull weakens as its synapses run out of the packets of
+transmitter they release. Made to study the fast ringing, 200 to 400 times per second, that STN stimulation sets off, and why it slows down over minutes.
+Small: a simulated second takes about 0.03 seconds on one processor core.
+
+- [The circuit](../plants/parkinsons/sermon2024/README.md): **being checked**. Going off the paper, 25 of our 39 checks pass so far
+  ([scores so far](../plants/parkinsons/sermon2024/README.md#scores-so-far)).
+
+| Runs on it | What it does | State |
+| --- | --- | --- |
+| [Sermon et al. 2024](../controllers/parkinsons/sermon2024/README.md) | switches stimulation on and off at set times, or in short bursts; it doesn't read the brain | being checked |
+
 ### Sheheitli et al. 2026
 
 Single spiking cells: 5,000 in the STN that excite each other, or a loop of 5,000 STN and 2,000 GPe cells. Made to study how cells that

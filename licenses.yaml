@@ -286,6 +286,35 @@ components:
     rights: {license: CC-BY-4.0, ai_tools: allowed}
     credit: "Method: Zhu, Wang, Li, Liu & Grill (2021), Front Neurosci 15:750806, doi:10.3389/fnins.2021.750806 (CC BY 4.0). Our implementation, written from the paper; adapters/su2019_panels.py runs it."
 
+  - id: plant.sermon2024
+    name: Sermon 2024 phase-oscillator model of evoked resonant neural activity, with vesicle depletion
+    kind: plant
+    mode: own
+    license: Apache-2.0
+    credit: "Model: Sermon, Wiest, Tan, Denison & Duchet (2024), Neurobiol Dis 199:106565 (CC BY 4.0). Our implementation, written from the paper and its supplement; adapters/sermon2024_panels.py runs its protocols."
+    path: plants/parkinsons/sermon2024/
+    spec: sermon2024
+    rights: {license: CC-BY-4.0, ai_tools: allowed}
+
+  - id: controller.sermon2024
+    name: Scheduled open-loop DBS, for the on/off sessions and bursts of Sermon et al. 2024 (§2.7, §3.5)
+    kind: controller
+    mode: own
+    license: Apache-2.0
+    credit: "Protocols: Sermon, Wiest, Tan, Denison & Duchet (2024), Neurobiol Dis 199:106565 (CC BY 4.0). Our implementation."
+    path: controllers/parkinsons/sermon2024/
+    spec: sermon2024
+    rights: {license: CC-BY-4.0, ai_tools: allowed}
+
+  - id: paper.sermon2024b
+    name: "Sermon, Starr, Denison & Duchet 2024 (Brain Stimul. 17:488; the same group's phase-oscillator model of half-harmonic entrainment)"
+    kind: paper
+    mode: reference
+    license: CC-BY-4.0
+    source: https://pmc.ncbi.nlm.nih.gov/articles/PMC7615964/
+    credit: "Sermon, Starr, Denison & Duchet (2024)"
+    note: "CC BY (checked from metadata before opening). Read for facts about the Sermon et al. 2024 model only: how that group scales its coupling sum."
+
   - id: controller.ravivarapu
     name: SEA-DBS controller (Ravivarapu et al.)
     kind: controller
