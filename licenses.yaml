@@ -53,6 +53,16 @@ components:
     spec: detorakis2015
     rights: {license: CC-BY-4.0, ai_tools: allowed}
 
+  - id: plant.kromer2023
+    name: STN-GPe network with cortically evoked responses (Kromer, Bokil & Tass 2023)
+    kind: plant
+    mode: own
+    license: Apache-2.0
+    credit: "Model: Kromer, Bokil & Tass (2023), Front Neuroinform 17:1217786 (CC BY 4.0). Our implementation, written from the paper; adapters/kromer2023_panels.py runs its experiments."
+    path: plants/parkinsons/kromer2023/
+    spec: kromer2023
+    rights: {license: CC-BY-4.0, ai_tools: allowed}
+
   - id: controller.detorakis2015
     name: Proportional closed-loop field stimulation (Detorakis et al. 2015, Eq. 2, 5, 6)
     kind: controller

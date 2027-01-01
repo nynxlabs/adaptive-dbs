@@ -74,6 +74,16 @@ rewrote it for graphics cards.
 
 [Studies on the GPU version](../extras/fleming2020/twin/studies/README.md) have their own table.
 
+### Kromer, Bokil & Tass 2023
+
+Single spiking cells: 100 in the STN and 300 in the GPe, on a line. The paper sends pulses to the cortex and asks what the responses say
+about how the cells are wired. Small enough for a laptop.
+
+- [The circuit](../plants/parkinsons/kromer2023/README.md): **being checked**. Three of our six sets of runs are done, and 15 of
+  their 27 checks pass so far ([results so far](../plants/parkinsons/kromer2023/README.md#where-it-stands)). The other three haven't been run.
+
+No controller runs here yet, so you can [try yours](compare.md). It can set when the cortical pulses come, not how strong they are.
+
 ### Kumaravelu et al. 2016
 
 Single spiking cells, from cortex to thalamus.
