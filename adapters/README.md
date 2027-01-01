@@ -55,6 +55,7 @@ your plant, or only your numbers.
 | `bahadori2023_panels.py` | the pawtrace panel entries for Bahadori-Jahromi et al. 2023: the unstimulated network, its proportional controller against constant stimulation, and the search for the values we didn't find in the paper |
 | `dastin2025.py`, `dastin2025_panels.py` | the test surfaces of Dastin-van Rijn & Widge 2025 (random responses to amplitude and pulse width, with a safety limit and a chosen effect size), and the pawtrace panel entries: the search on 240 of them, and the model's variance at the edges |
 | `cole2024.py` | the subject model of Cole et al. 2024 (a memory score against amplitude, fitted to data you give it) and its scores for a search: final error, overshoot, samples to converge. We don't have the paper's data, so nothing has been run |
+| `leblois2006_panels.py` | the pawtrace panel entries for Leblois et al. 2006: the reduced model's four regimes, and the full network at rest; the sweep over dopamine and the movement input haven't been run yet |
 | `lindahl2016_panels.py` | the pawtrace panel entries for Lindahl & Hellgren Kotaleski 2016: single cells, the network with and without dopamine, striatal rates by source of inhibition, and choosing between two actions. Undoing, scaling or silencing one part hasn't been run yet |
 | `mixed_model.py` | F-tests for a linear model with one random intercept (Satterthwaite's degrees of freedom) |
 | `datasets/pesd.py` | the PESD dataset (CC0, linked, cloned by you): loader and the check of our readout against its own ARV |

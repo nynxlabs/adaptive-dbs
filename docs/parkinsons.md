@@ -144,6 +144,19 @@ Chen's, Su's and Zhu's papers name this circuit, and a follow-up paper says Nguy
 the SEA-DBS paper doesn't name its circuit, and a person still has to read Mehregan's, because it
 isn't open to AI tools. Nguyen's needs a person to read it too.
 
+### Leblois et al. 2006
+
+The average activity of two small loops, each through the cortex, striatum, STN, GPi and thalamus, or the same two loops as 10,000 noisy cells. The
+paper asks how the loops choose between two actions, and how that choice is lost and a slow rhythm of about 11 Hz appears as dopamine falls. That
+rhythm is below beta. A simulated second takes about 0.2 seconds for the small version and 9 for the large one, on one processor core.
+
+- [The circuit](../plants/parkinsons/leblois2006/README.md): **being checked**. Going off the paper, 8 of our 12 checks pass on the small version, and
+  3 of 9 on the large one at rest ([scores so far](../plants/parkinsons/leblois2006/README.md#scores-so-far)). The large one hasn't been
+  run with less dopamine, or choosing between actions, yet.
+
+The paper doesn't stimulate it, so it has no controller of its own. We added a simple input, so you can
+[try yours](compare.md).
+
 ### Lindahl & Hellgren Kotaleski 2016
 
 Single spiking cells: 80,000 of them, in the striatum, GPe, STN and SNr. The paper asks which of the changes that come with losing dopamine

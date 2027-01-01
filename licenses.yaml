@@ -131,6 +131,17 @@ components:
     spec: kromer2023
     rights: {license: CC-BY-4.0, ai_tools: allowed}
 
+  - id: plant.leblois2006
+    name: Two-circuit basal ganglia rate model with competing loops (Leblois et al. 2006)
+    kind: plant
+    mode: own
+    license: Apache-2.0
+    credit: "Model: Leblois, Boraud, Meissner, Bergman & Hansel (2006), J Neurosci 26:3567-3583 (CC BY-NC-SA 4.0). Our implementation, written from the paper; adapters/leblois2006_panels.py runs its conditions. The stimulation input is our addition: the paper has none."
+    path: plants/parkinsons/leblois2006/
+    spec: leblois2006
+    rights: {license: CC-BY-NC-SA-4.0, ai_tools: allowed}
+    note: "Facts only, written in our own words: equations, values and numbers. None of its text or figures is copied."
+
   - id: controller.detorakis2015
     name: Proportional closed-loop field stimulation (Detorakis et al. 2015, Eq. 2, 5, 6)
     kind: controller
