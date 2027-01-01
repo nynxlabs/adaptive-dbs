@@ -33,3 +33,4 @@ def test_packages_import():
     import plants.parkinsons.sheheitli2026  # noqa: F401
     import plants.parkinsons.tse2026  # noqa: F401
     import plants.parkinsons.ortone2023  # noqa: F401
+    import plants.parkinsons.pavlides2015  # noqa: F401

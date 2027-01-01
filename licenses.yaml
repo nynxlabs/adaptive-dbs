@@ -92,6 +92,26 @@ components:
     spec: ortone2023
     rights: {license: CC-BY-4.0, ai_tools: allowed}
 
+  - id: plant.pavlides2015
+    name: Resonance and feedback models of parkinsonian beta (Pavlides, Hogan & Bogacz 2015)
+    kind: plant
+    mode: own
+    license: Apache-2.0
+    credit: "Model: Pavlides, Hogan & Bogacz (2015), PLOS Comput Biol 11(12):e1004609 (CC BY 4.0). Our implementation, written from the paper; adapters/pavlides2015_panels.py and pavlides2015_fit.py run its conditions and its fit. The stimulation is our addition: the paper has none."
+    path: plants/parkinsons/pavlides2015/
+    spec: pavlides2015
+    rights: {license: CC-BY-4.0, ai_tools: allowed}
+
+  - id: code.pavlides2015
+    name: Pavlides, Hogan & Bogacz 2015 model code (ModelDB 184491)
+    kind: code
+    mode: excluded
+    license: unknown
+    source: http://modeldb.yale.edu/184491
+    credit: Pavlides, Hogan & Bogacz
+    until: we reach the code stage for this paper and its license has been checked
+    note: "Not opened. The address is the one the paper prints."
+
   - id: plant.zimet2025
     name: Phase pairs and coupled Hodgkin-Huxley-type population (Zimet, Rajabi & Moehlis 2025)
     kind: plant

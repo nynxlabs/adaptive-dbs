@@ -122,6 +122,17 @@ beta rhythm, and asks what happens to them as dopamine is lost. A simulated seco
 The paper doesn't stimulate it, so it has no controller of its own. We added a simple input, so you can
 [try yours](compare.md).
 
+### Pavlides, Hogan & Bogacz 2015
+
+The average activity of four groups of cells: the STN, the GPe and two in the cortex. Small. It comes as two models: in one the
+cortex makes the beta rhythm and the STN and GPe follow it, and in the other the STN also feeds back to the cortex.
+
+- [The circuit](../plants/parkinsons/pavlides2015/README.md): **being checked**. Going off the paper, 33 of our 38 checks pass so far
+  ([scores](../plants/parkinsons/pavlides2015/README.md#how-far-we-got)).
+
+The paper doesn't stimulate it, so it has no controller of its own. We added a simple input, so you can
+[try yours](compare.md).
+
 ### Sheheitli et al. 2026
 
 Single spiking cells: 5,000 in the STN that excite each other, or a loop of 5,000 STN and 2,000 GPe cells. Made to study how cells that
