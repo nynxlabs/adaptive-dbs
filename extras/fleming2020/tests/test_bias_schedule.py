@@ -12,6 +12,7 @@ import pytest
 HERE = Path(__file__).resolve().parents[1]
 VENV, TWIN = HERE / ".venv" / "bin" / "python", HERE / "twin" / ".venv" / "bin" / "python"
 sys.path.insert(0, str(HERE.parents[1]))
+from extras.fleming2020 import burst_runs as br  # noqa: E402
 from extras.fleming2020 import siddique2026_neuron as nc  # noqa: E402
 from extras.fleming2020.plant import FlemingPlant, check_bias_schedule  # noqa: E402
 
@@ -35,7 +36,7 @@ def test_every_step_carries_the_twins_bias(tmp_path):
     z = np.load(tmp_path / "twin.npz")
     mine = {str(s): nc.burst_schedule(s) for s in range(10)}
     for s, (t, v) in enumerate(json.loads(str(z["times"]))):
-        assert mine[str(s)] == tuple(zip(t, v))                 # the two runners read the same signal
+        assert mine[str(s)] == br.burst_schedule(s) == tuple(zip(t, v))     # every runner reads the same signal
     (tmp_path / "s.json").write_text(json.dumps(mine))
     subprocess.run([VENV, "-I", HERE / "tests" / "bias_schedule_neuron.py", tmp_path / "s.json", tmp_path / "nrn.npz"], check=True)
     n = np.load(tmp_path / "nrn.npz")
@@ -65,15 +66,16 @@ def test_the_schedule_reaches_the_model_process():
     assert "--bias-schedule" in b.driver_command(Path("o"), Path("s")) and "--bias-schedule" not in a.driver_command(Path("o"), Path("s"))
 
 
-def test_the_judge_refuses_a_signal_played_wrong(tmp_path, monkeypatch):
+@pytest.mark.parametrize("runner", [nc, br])
+def test_the_judge_refuses_a_signal_played_wrong(tmp_path, monkeypatch, runner):
     signal = ((0.0, 0.245), (6100.0, 0.225), (9000.4, 0.245), (39000.0, 0.225))
-    monkeypatch.setattr(nc, "burst_schedule", lambda seed: signal)
+    monkeypatch.setattr(runner, "burst_schedule", lambda seed: signal)
     good = [[6100.0, 0.225, 6100.0000001], [9000.4, 0.245, 9000.3999999]]
     f = tmp_path / "h.json"
 
     def check(rows):
         f.write_text(json.dumps([{"bias_switches": rows[:1]}, {"bias_switches": rows[1:]}]))
-        nc.check_bursts_played(f, 0)
+        runner.check_bursts_played(f, 0)
     check(good)
     for bad in (good[:1], good + [good[1]], [good[0], [9000.4, 0.225, 9000.4]], [good[0], [9000.4, 0.245, 9000.41]]):
         with pytest.raises(SystemExit):

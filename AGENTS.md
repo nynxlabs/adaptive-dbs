@@ -162,6 +162,7 @@ tuning are never used for the final result. We've used these up:
 | Shi, Du & Wang 2021 | the GPe at three levels of striatal input; 1 is set aside for the two main experiments; 2 for a later try that isn't here yet; 3–8 and 103 for tests of our code | 0–8, 103 |
 | So, Kent & Grill 2012 | the network; 1 and 2 for a later try that isn't here yet; 3–7 for tests of our code | 0–7 |
 | [Clinical rules on the Fleming twin](extras/fleming2020/twin/studies/clinical-rules.md), our own study | setting the rules; steady beta; the same for bursts; the slow change; 900 and up for tests of our code | 400–407; 420–435; 470–479, 480–499; 640–659; 900–939 |
+| [Burst timing on the Fleming twin](extras/fleming2020/twin/studies/burst-timing.md), our own study | the two peaks, and choosing a blind rhythm; the low-power test; on the original model; 900 and up for a wiring check | 440–449; 450–469; 0, 1, 202–205; 900–909 |
 
 **6. Report what happened.** A failed gate, a null result or a rebuild that doesn't match its paper
 is a result: report it as clearly as a success, with the seeds and settings. Never loosen a

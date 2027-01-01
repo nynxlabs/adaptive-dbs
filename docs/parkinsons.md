@@ -107,6 +107,8 @@ Siddique et al.'s controller passes 8 of 10 checks in the loop, and 0 of 2 on it
 Little's and Bronte-Stewart's rules come from studies in people, so there's no simulated result to match. In [our own study](../extras/fleming2020/twin/studies/clinical-rules.md)
 we hold them against constant stimulation of the same power. We ran a third rule there too. It isn't published yet, so that comparison isn't complete. When beta changes slowly, the answer depends on which beta is counted.
 
+In [another study of our own](../extras/fleming2020/twin/studies/burst-timing.md) we asked whether it matters when the pulses come, if beta comes in bursts. It can, but the answer depends on how strong the pulses are and on which beta is counted.
+
 [Studies on the GPU version](../extras/fleming2020/twin/studies/README.md) have their own table.
 
 | Planned on it | What it does | State |

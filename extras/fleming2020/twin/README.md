@@ -76,7 +76,9 @@ controllers clip). The authors' own `Controllers.py` classes work on it unchange
 - **A drive that changes:** `Twin.set_bias_schedule` steps the cortical drive at given times. `studies/clinical_bursts.py` and
   `studies/biswas2024.py` (`"bursts": true` in a variant) play the authors' shipped burst signals through it, and `studies/clinical_slow.py` switches it every 30 s.
   `studies/siddique2026.py` plays the bursts too, and its runs agree with NEURON on the 20 numbers we compared
-  ([results](../../../controllers/parkinsons/siddique2026/README.md#the-same-runs-in-the-original-simulator)). The other studies' runs haven't been compared with it.
+  ([results](../../../controllers/parkinsons/siddique2026/README.md#the-same-runs-in-the-original-simulator)). In the
+  [burst-timing study](studies/burst-timing.md#in-the-original-model) NEURON plays the same signals, and the one lead it checks holds on both. The other studies' runs
+  haven't been compared with it.
 - **Batch size:** a copy's run shouldn't depend on how many copies share its batch, so nothing in a
   step mixes copies, and the LFP is summed cell by cell in a fixed order rather than as a dot (whose
   summation order XLA picks per shape). `parity/batch_identity.py` checks it bit for bit on the Table 2

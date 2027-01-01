@@ -125,6 +125,8 @@ set and checks every new branch is gated):
   controller classes: `update(state_value, current_time)` returning mA, `get_label()` and the four
   history getters the script writes at the end. It can also set the cortical bias current (the
   drive level) at a controller call.
+- **A drive that changes between calls** (`FLEMING_BIAS_SCHEDULE`, `FlemingPlant(bias_schedule=...)`): the cortical bias takes each value from its
+  own 0.01 ms step on, as the twin's `set_bias_schedule` does. The [burst-timing study](twin/studies/burst-timing.md) plays the shipped burst signals this way.
 - **Bounded memory** (`FLEMING_BOUNDED_MEMORY=1`). The script builds its DBS vectors at dt
   resolution for the whole run: one for the cortical collaterals and one per GPe neuron, each with
   its own time vector, so 202 vectors of 8 bytes per 0.01 ms, about 21 GB at 130 s. With the flag

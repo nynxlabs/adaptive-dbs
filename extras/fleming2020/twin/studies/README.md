@@ -19,6 +19,7 @@ same as on the [Parkinson's page](../../../../docs/parkinsons.md).
 | [Clinical rules with bursts](clinical-rules.md#beta-in-bursts) | the same, while beta comes in bursts, and against each rule's own amplitudes played blind | being checked | `clinical_bursts.py`, `clinical_bursts_queue.sh`, `clinical_band.py` |
 | [Clinical rules with a slow change](clinical-rules.md#beta-that-changes-slowly) | the same, while the drive switches every 30 s; the answer depends on which beta is counted | being checked | `clinical_slow.py`, `clinical_slow_queue.sh`, `clinical_band.py` |
 | [Siddique et al. 2026](../../../../controllers/parkinsons/siddique2026/README.md#where-it-stands) | the paper's comparison of four controllers, with a constant drive and with bursts | being checked | `siddique2026.py` |
+| [Burst timing](burst-timing.md) | when beta comes in bursts, do pulses that follow them on time remove more beta than late ones, a constant or a blind rhythm of the same power? the answer depends on the peak and on which beta is counted | being checked | `predictive_timing.py`, `predictive_timing_low.py`, `timing_lfp.py`, and two checks on the original model |
 
 The self-tuning paper is Fleming, Orłowski, Lowery & Chaillet (2020).
 
