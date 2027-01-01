@@ -442,6 +442,16 @@ components:
     spec: west2022
     rights: {license: CC-BY-4.0, ai_tools: allowed}
 
+  - id: plant.wang2026
+    name: Parts of a cortex-basal ganglia-thalamus-PPN network, not a whole circuit (Wang et al. 2026)
+    kind: plant
+    mode: own
+    license: Apache-2.0
+    credit: "Model and measures: Wang, Xu, Liu et al. (2026), Brain Sciences 16(11):1173 (CC BY 4.0). Our implementation of parts of it, written from the paper alone."
+    path: plants/parkinsons/wang2026/
+    spec: wang2026
+    rights: {license: CC-BY-4.0, ai_tools: allowed}
+
   - id: controller.west2022
     name: Phase-locked sinusoidal stimulation during beta bursts (West et al. 2022)
     kind: controller

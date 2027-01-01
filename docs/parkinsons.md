@@ -400,6 +400,7 @@ Pieces of published circuits that don't run as a whole yet. We don't count them 
 | Paper | What's here | What's missing |
 | --- | --- | --- |
 | [Girard et al. 2021](../plants/parkinsons/girard2021/README.md) | a basal ganglia network of a healthy macaque, made to study how it chooses between actions: how its cells connect, the single cells, and two scores for how clearly one option wins | the values of any one of its fifteen versions, and the delays |
+| [Wang et al. 2026](../plants/parkinsons/wang2026/README.md) | a network of nine cell groups, from the cortex to the thalamus plus the PPN, a brainstem area involved in movement and sleep: the wiring, the cortical cells, the synapse waveforms, the DBS pulses, and measures that work on any circuit that records single cells | the other seven cell groups, and how its synapses become currents |
 
 ## Measures
 
