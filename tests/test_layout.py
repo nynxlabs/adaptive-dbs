@@ -20,6 +20,7 @@ def test_packages_import():
     import controllers.parkinsons.mirkhani2025  # noqa: F401
     import controllers.parkinsons.moehlis2025  # noqa: F401
     import controllers.parkinsons.moehlis2026  # noqa: F401
+    import controllers.parkinsons.mohammed2020  # noqa: F401
     import controllers.parkinsons.nguyen2025  # noqa: F401
     import controllers.parkinsons.popovych2017  # noqa: F401
     import controllers.parkinsons.popovych2017pulsatile  # noqa: F401

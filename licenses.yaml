@@ -740,6 +740,16 @@ components:
     rights: {license: CC-BY-NC-SA-4.0, ai_tools: allowed}
     credit: "Method: Biswas & An (2024). Our implementation from the paper's equations and tables; the comparison and its measures are in adapters/scenarios/biswas2024.py, the beta ARV readout in adapters/beta_arv.py."
 
+  - id: controller.mohammed2020
+    name: Parts of a fuzzy controller that reads a parkinsonian state estimate (Mohammed, Bayford & Demosthenous 2020), not a working controller
+    kind: controller
+    mode: own
+    license: Apache-2.0
+    path: controllers/parkinsons/mohammed2020/
+    spec: mohammed2020
+    rights: {license: CC-BY-4.0, ai_tools: allowed}
+    credit: "Method: Mohammed, Bayford & Demosthenous (2020), Front Neurosci 14:499, doi:10.3389/fnins.2020.00499 (CC BY 4.0). Our implementation of parts of it, written from the paper; the two rule tables are its Tables 1 and 2, retyped."
+
   - id: data.pesd
     name: PESD, Parkinson's Electrophysiological Signal Dataset (Brain-Inspired AI Lab, Michigan Tech)
     kind: data

@@ -392,6 +392,7 @@ Pieces of published controllers that we can't run the way their papers do yet. W
 | Paper | What's here | What's missing |
 | --- | --- | --- |
 | [Cole et al. 2024](../controllers/parkinsons/cole2024/README.md) | a search for a good stimulation amplitude that tries to avoid unsafe ones, and its scores. Made in healthy rats, and not about Parkinson's in particular | the rats' scores its simulated subjects are fitted to, and the search's settings |
+| [Mohammed, Bayford & Demosthenous 2020](../controllers/parkinsons/mohammed2020/README.md) | pieces of a controller that estimates how parkinsonian the brain signal looks, and turns the DBS frequency up or down with if-then rules: the rule tables, the frequency bands and two scores for a detector | the patients' signals, the trained estimators, and most of the rules' fuzzy sets as numbers |
 
 ## Measures
 
